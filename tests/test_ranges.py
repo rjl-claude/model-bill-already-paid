@@ -139,10 +139,12 @@ def test_a_saved_range_source_whose_fingerprint_differs_is_refused(tmp_path):
 
 
 def test_the_eea_price_is_the_file_report_no_1s_release_read():
-    # the saved EEA package is byte for byte the input the v4-s43 run file records
+    # the saved EEA package is byte for byte the input the pinned run file records
     import hashlib
     import json
-    run = json.loads((ROOT / "reference" / "engine" / "v4-s43-run.json").read_text())
+
+    import yaml
+    run = json.loads((ROOT / yaml.safe_load((ROOT / "reference/model_pin.yaml").read_text())["run_file"]).read_text())
     pinned = run["meta"]["input_checksums"][
         "data/raw/eea/s18a-EUETS_emissions_allowances_surplus_prices_2005-2020_data-package.zip"]
     data = (ROOT / "reference" / "sources" / "eea-euets-emissions-allowances-prices-2005-2020.zip").read_bytes()

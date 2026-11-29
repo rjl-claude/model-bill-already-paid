@@ -51,8 +51,9 @@ def test_m2_the_headline_range_from_the_three_estimated_lines_each_changed_on_it
         lo = figs[f"all.headline.{m}"] + figs[f"carbon.range.low.headline.{m}"] - figs[f"carbon.headline.{m}"]
         hi = figs[f"all.headline.{m}"] + figs[f"carbon.range.high.headline.{m}"] - figs[f"carbon.headline.{m}"]
         if m == "real":
-            # 1.6.1: the headline is £6.22bn higher (the generators' share and its VAT), so £253.9bn to £264.0bn
-            assert round(lo / 1e9, 1) == 253.9 and round(hi / 1e9, 1) == 264.0
+            # 1.6.1: the headline is £6.22bn higher (the generators' share and its VAT), so £253.9bn to £264.0bn;
+            # 1.8.0: £0.77bn lower (the grid line on the onshore-only share), so £253.1bn to £263.3bn
+            assert round(lo / 1e9, 1) == 253.1 and round(hi / 1e9, 1) == 263.3
         # the Capacity Market's low share, changed alone, moves the headline less than early carbon prices
         assert figs[f"capacity_market.range.low.headline.{m}"] - figs[f"capacity_market.headline.{m}"] > (
             lo - figs[f"all.headline.{m}"])
@@ -175,7 +176,9 @@ def test_m6f_suppliers_energy_saving_schemes_beside_the_figure(figs):
     pinned release holds it (EEC to GBIS, the lower end of each range), gross: No. 1's own line nets off the 2001
     scheme's level, which a gross count does not. Households pay them all, so VAT is on the whole."""
     import json
-    run = json.loads((ROOT / "reference/engine/v4-s43-run.json").read_text())
+
+    import yaml
+    run = json.loads((ROOT / yaml.safe_load((ROOT / "reference/model_pin.yaml").read_text())["run_file"]).read_text())
     gross = {}
     for y in YEARS:
         nz10 = next(r for r in run["bills"][str(y)]["netzero"] if r["id"] == "NZ10")["national_gbp_m_nominal"]

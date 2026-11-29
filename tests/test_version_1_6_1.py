@@ -52,7 +52,7 @@ def test_against_1_6_0_only_the_balancing_part_and_what_holds_it_move(figs, v160
         assert k in moved, k
     for k in ("generators_share.tnuos.headline.real", "generators_share.unsubsidised_share.2015.central",
               "option.no_generators_share.headline.real", "generators_share.2024.cash", "bridge.no1_extra_cost.headline.real"):
-        assert (v161[k] == v160[k]) if v1_8_0.moved(k) else (k not in moved), k
+        assert _same(v161[k], v160[k]) if v1_8_0.moved(k) else (k not in moved), k
 
 
 def test_the_bridge_step_is_now_only_the_subsidised_stations_part(figs):

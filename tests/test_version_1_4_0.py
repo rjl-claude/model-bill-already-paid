@@ -32,10 +32,12 @@ def test_12e_the_headline_without_grid_and_balancing_and_their_vat(figs):
     assert round(figs["option.no_grid_balancing.headline.real"] / 1e9, 1) == 235.6
     # 1.6.1: the generators' share of grid and balancing charges (£6.10bn) and its VAT go too, so £23.0bn less; the
     # case itself does not move
-    assert round(figs["option.no_grid_balancing.less_than_headline.real"] / 1e9, 1) == 23.0
+    # 1.8.0: the grid line on the onshore-only share is £2.45bn lower and the generators' share £1.69bn higher, so
+    # £22.2bn less (re-typed on purpose from 23.0); the case itself moves in the last binary digits only
+    assert round(figs["option.no_grid_balancing.less_than_headline.real"] / 1e9, 1) == 22.2
     # cash: £190.94bn at 1.4.0; 1.5.0 moves £28m from balancing to constraint payments, so £190.97bn, printing £191.0bn
     assert round(figs["option.no_grid_balancing.headline.cash"] / 1e9, 1) == 191.0
-    assert round(figs["option.no_grid_balancing.less_than_headline.cash"] / 1e9, 1) == 19.0   # 1.6.1: was 13.9
+    assert round(figs["option.no_grid_balancing.less_than_headline.cash"] / 1e9, 1) == 18.3   # 1.6.1: 19.0; 1.8.0
     for m in ("real", "cash"):
         assert _close(figs[f"option.no_grid_balancing.headline.{m}"]
                       + figs[f"option.no_grid_balancing.less_than_headline.{m}"], figs[f"all.headline.{m}"])
@@ -137,9 +139,10 @@ def test_13b_the_headline_at_the_bracket_carries_vat_with_carbon(figs):
         for m in ("real", "cash"):
             assert _close(figs[f"carbon.pass_through.headline.{bound}.{m}"],
                           figs[f"all.headline.{m}"] + figs[f"carbon.pass_through.swing.{bound}.{m}"])
-    # 1.6.1: the headline is £6.22bn higher (the generators' share and its VAT): £234.41bn to £273.43bn
-    assert round(figs["carbon.pass_through.headline.low.real"] / 1e9, 2) == 234.41
-    assert round(figs["carbon.pass_through.headline.high.real"] / 1e9, 2) == 273.43
+    # 1.6.1: the headline is £6.22bn higher (the generators' share and its VAT): £234.41bn to £273.43bn; 1.8.0: £0.77bn
+    # lower (the grid line on the onshore-only share): £233.64bn to £272.66bn
+    assert round(figs["carbon.pass_through.headline.low.real"] / 1e9, 2) == 233.64
+    assert round(figs["carbon.pass_through.headline.high.real"] / 1e9, 2) == 272.66
 
 
 def test_13b_pass_through_joins_the_headline_range_and_sets_both_ends(figs):
@@ -149,8 +152,8 @@ def test_13b_pass_through_joins_the_headline_range_and_sets_both_ends(figs):
     for bound in ("low", "high"):
         for m in ("real", "cash"):
             assert _close(figs[f"range.{bound}.headline.{m}"], figs[f"carbon.pass_through.headline.{bound}.{m}"])
-    assert round(figs["range.low.headline.real"] / 1e9, 1) == 234.4    # 1.6.1: was 228.2
-    assert round(figs["range.high.headline.real"] / 1e9, 1) == 273.4   # 1.6.1: was 267.2
+    assert round(figs["range.low.headline.real"] / 1e9, 1) == 233.6    # 1.6.1: 234.4 (was 228.2); 1.8.0: 233.6
+    assert round(figs["range.high.headline.real"] / 1e9, 1) == 272.7   # 1.6.1: 273.4 (was 267.2); 1.8.0: 272.7
 
 
 def test_13b_words_name_the_sources_and_the_judgement(figs):

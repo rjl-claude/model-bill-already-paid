@@ -85,7 +85,7 @@ def test_on_the_v4_s43_pin_the_step_moves_nothing_and_the_figures_are_1_7_0_s(mo
     2025 source that named a decision has lost it)."""
     doc = figures.frozen_results(v43_root)
     assert account.regrid(doc, v43_root) == doc
-    monkeypatch.setattr(figures, "_stations_share", lambda out, run: None)
+    monkeypatch.setattr(figures, "_stations_share", lambda out, run, root: None)
     figs = _build(v43_root)
     assert set(figs) == set(v170)
     assert [k for k in v170 if figs[k] != v170[k]] == ["generators_share.2025.source"]

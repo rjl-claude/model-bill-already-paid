@@ -60,10 +60,29 @@ def test_balancing_is_now_counted_whole_less_only_the_subsidised_stations_part(f
         assert math.isclose(three + u * figs[f"generators_share.bsuos.{y}.cash"], expect, abs_tol=1.0), y
 
 
-def test_the_grid_part_is_1_6_0s(figs, v160):
+def _go5_change(y):
+    """£ cash: v4-s47's GO5 less v4-s43's (the onshore-only share from 2010), read from the two run files."""
+    import json
+    runs = [json.loads((ROOT / f"reference/engine/{v}-run.json").read_text()) for v in ("v4-s47", "v4-s43")]
+    new, old = (next(i for i in r["bills"][str(y)]["gasonly"] if i["id"] == "GO5")["national_gbp_m_nominal"]
+                for r in runs)
+    return (new - old) * 1e6
+
+
+def _grid_change(figs, y, m):
+    """The grid line's change at 1.8.0, y and m: the alternative's rise, with a minus, priced as the grid line is."""
+    cash = -_go5_change(y)
+    return cash if m == "cash" else cash * figs[f"tnuos.raw.{y}.real"] / figs[f"tnuos.raw.{y}.cash"]
+
+
+def test_the_grid_part_is_1_6_0s_plus_the_change_in_the_alternative(figs, v160):
+    """1.8.0: the alternative's grid loses the onshore network's share alone from 2010 while the charge as paid loses
+    the whole share, so the grid part is 1.6.0's plus the alternative's rise, every year (re-typed on purpose: it
+    was 1.6.0's exactly)."""
     for y in YEARS:
         for m in ("cash", "real"):
-            assert figs[f"generators_share.tnuos.{y}.{m}"] == v160[f"generators_share.tnuos.{y}.{m}"], (y, m)
+            want = v160[f"generators_share.tnuos.{y}.{m}"] - _grid_change(figs, y, m)
+            assert figs[f"generators_share.tnuos.{y}.{m}"] == pytest.approx(want, rel=1e-9, abs=1e-3), (y, m)
 
 
 @pytest.fixture(scope="module")
@@ -143,19 +162,23 @@ def test_the_line_is_the_share_above_the_alternative_times_the_unsubsidised_shar
 
 
 def test_vat_is_charged_on_households_share_of_the_new_line(figs, old):
-    """VAT moves by exactly 5% of households' share of the line each year (decision 0027), 2025 included."""
+    """VAT moves by exactly 5% of households' share of the line each year (decision 0027), 2025 included; from 1.8.0
+    also by 5% of households' share of the grid line's change."""
     for y in range(2002, 2026):
         for m in ("cash", "real"):
-            added = 0.05 * figs[f"vat.domestic_share.{y}"] * figs[f"generators_share.{y}.{m}"]
+            added = 0.05 * figs[f"vat.domestic_share.{y}"] * (figs[f"generators_share.{y}.{m}"] + _grid_change(figs, y, m))
             assert figs[f"vat.{y}.{m}"] == pytest.approx(old[f"vat.{y}.{m}"] + added, rel=1e-12, abs=1e-3), (y, m)
 
 
 def test_the_headline_without_the_line_is_1_5_0s(figs, old):
     """The counting option without the new line and its VAT gives 1.5.0's headline, so the paper can print the old
-    basis; the headline is higher by the line and its VAT."""
+    basis; the headline is higher by the line and its VAT. From 1.8.0 that option is 1.5.0's headline moved by the grid
+    line's change and its VAT, 2002-2024."""
     for m in ("cash", "real"):
-        assert figs[f"option.no_generators_share.headline.{m}"] == pytest.approx(old[f"all.headline.{m}"], rel=1e-13)
-        assert figs[f"all.headline.{m}"] > old[f"all.headline.{m}"] + figs[f"generators_share.headline.{m}"] - 1
+        grid = sum(_grid_change(figs, y, m) * (1 + 0.05 * figs[f"vat.domestic_share.{y}"]) for y in range(2002, 2025))
+        assert figs[f"option.no_generators_share.headline.{m}"] == pytest.approx(old[f"all.headline.{m}"] + grid,
+                                                                                rel=1e-12)
+        assert figs[f"all.headline.{m}"] > old[f"all.headline.{m}"] + grid + figs[f"generators_share.headline.{m}"] - 1
         assert figs[f"all.2025.{m}"] > old[f"all.2025.{m}"]
 
 

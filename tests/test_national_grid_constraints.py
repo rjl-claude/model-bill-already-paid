@@ -87,6 +87,13 @@ def test_the_three_balancing_lines_still_add_to_the_same_total_each_year(frozen,
             assert math.isclose(before, after, rel_tol=1e-12, abs_tol=1e-3), (y, m)
 
 
+def _grid_1_8_0(figs, old, m):
+    """What 1.8.0 adds to the headline and the indirect layer: the grid line's change on the onshore-only share
+    (tests/test_regrid.py) and the VAT on it, 2002-2024."""
+    return sum((figs[f"tnuos.{y}.{m}"] - old[f"tnuos.{y}.{m}"]) * (1 + 0.05 * figs[f"vat.domestic_share.{y}"])
+               for y in range(2002, 2025))
+
+
 def _gs(figs, m):
     """What 1.6.0's new line adds to the headline and the indirect layer: the generators' share and its VAT."""
     return figs[f"all.headline.{m}"] - figs[f"option.no_generators_share.headline.{m}"]
@@ -95,10 +102,12 @@ def _gs(figs, m):
 def test_the_headline_does_not_move(figs, old):
     """(1.6.0's new line apart, which adds to the indirect layer: tests/test_version_1_6_0.py)"""
     for m in ("cash", "real"):
-        assert math.isclose(figs[f"all.headline.{m}"] - _gs(figs, m), old[f"all.headline.{m}"], rel_tol=1e-13)
+        # 1.8.0: option.no_generators_share holds the grid line's change too, so _gs is the line and its VAT alone
+        grid = _grid_1_8_0(figs, old, m)
+        assert math.isclose(figs[f"all.headline.{m}"] - _gs(figs, m) - grid, old[f"all.headline.{m}"], rel_tol=1e-12)
         moved = figs[f"direct.headline.{m}"] - old[f"direct.headline.{m}"]
-        assert math.isclose(moved, old[f"indirect.headline.{m}"] - figs[f"indirect.headline.{m}"] + _gs(figs, m),
-                            rel_tol=1e-9)
+        assert math.isclose(moved, old[f"indirect.headline.{m}"] - figs[f"indirect.headline.{m}"] + _gs(figs, m)
+                            + grid, rel_tol=1e-9)
     # £229.5m in place of the £195.63m 1.4.0 held for the six years
     assert abs((figs["direct.headline.cash"] - old["direct.headline.cash"]) / 1e6 - (229.5 - 195.631658)) < 1e-6
 

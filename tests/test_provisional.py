@@ -117,8 +117,9 @@ def test_carbon_2025_is_no1s_provisional_2025_from_its_pinned_release(figs):
 def test_tnuos_2025_is_the_published_charge_above_no1s_gas_led_alternative(figs):
     # register v4-s43, TNUOS 2025 (NESO final TNUoS reports 2024-25 and 2025-26, calendarised) £4,862.375m, less
     # the generators' share (rb.TNUOS.generators_share_out 2025, -£1,111.503m, 0024); the alternative is the run
-    # file's 2025 GO5, generators' share removed, £1,878.839m
-    raw, alt = (4862.375 - 1111.5026648984158) * 1e6, 1878.8393989736628e6
+    # file's 2025 GO5, power stations' share removed: 1.8.0, v4-s47's (the onshore network's share), £2,205.692m;
+    # re-typed on purpose from v4-s43's £1,878.839m (the whole share)
+    raw, alt = (4862.375 - 1111.5026648984158) * 1e6, 2205.691754962925e6
     assert math.isclose(figs["tnuos.raw.2025.cash"], raw, rel_tol=1e-12)
     assert math.isclose(figs["tnuos.alternative.2025.cash"], alt, rel_tol=1e-12)
     assert math.isclose(figs["tnuos.2025.cash"], raw - alt, rel_tol=1e-12)
@@ -128,10 +129,19 @@ def test_tnuos_2025_is_the_published_charge_above_no1s_gas_led_alternative(figs)
 
 def test_the_tnuos_reading_gives_1_0_0s_charge_and_alternative_in_every_closed_year(frozen):
     from billpaid import provisional
+    from billpaid import account
     t = _schemes(frozen)["tnuos"]["extras"]
     raw, alt = provisional.tnuos_parts(ROOT)
     for r in t["raw_annual"]:
         assert math.isclose(raw[r["year"]], r["cost"], rel_tol=1e-12, abs_tol=1e-3), r["year"]
+    # 1.8.0: the frozen file's alternative is v4-s43's; from 2010 v4-s47's differs (the onshore network's share), so
+    # the frozen years are 1.0.0's to 2009 and, put back on the pinned run file by the account's first step, after
+    for r in t["road_annual"]:
+        if r["year"] <= 2009:
+            assert math.isclose(alt[r["year"]], r["cost"], rel_tol=1e-12, abs_tol=1e-3), r["year"]
+        else:
+            assert alt[r["year"]] > r["cost"], r["year"]
+    t = _schemes(account.regrid(frozen, ROOT))["tnuos"]["extras"]
     for r in t["road_annual"]:
         assert math.isclose(alt[r["year"]], r["cost"], rel_tol=1e-12, abs_tol=1e-3), r["year"]
 
@@ -162,11 +172,12 @@ def test_vat_2025_adds_vat_on_the_filled_lines_to_1_0_0s_vat_on_the_rest(frozen,
 
 
 def test_the_vat_rule_gives_1_0_0s_vat_in_every_closed_year(frozen, figs):
-    from billpaid import provisional
+    from billpaid import account, provisional
     base = _schemes(frozen)["vat"]["extras"]["base_lines"]
+    regridded = account.regrid(frozen, ROOT)   # 1.8.0: the grid line, and the VAT on it, on the pinned run file
     for y in range(2002, 2025):
         lines = {line: figs[f"{line}.{y}.cash"] for line in base if f"{line}.{y}.cash" in figs}
-        assert math.isclose(provisional.vat(lines, figs[f"vat.domestic_share.{y}"]), _row(frozen, "vat", y)["cost_gbp"],
+        assert math.isclose(provisional.vat(lines, figs[f"vat.domestic_share.{y}"]), _row(regridded, "vat", y)["cost_gbp"],
                             rel_tol=1e-9, abs_tol=1e-3), y
 
 
@@ -191,8 +202,9 @@ def test_the_2025_total_and_its_measured_modelled_and_estimated_parts(frozen, fi
         # 1.6.0: and the generators' share, estimated (ADR 0264)
         assert math.isclose(parts["estimated"], _row(frozen, "constraint_turnup", 2025)[
             "cost_gbp_2024" if m == "real" else "cost_gbp"] + figs[f"generators_share.2025.{m}"], rel_tol=1e-12)
-    # 2025 stays out of the headline (ADR 0035, 0226): the 2002-2024 sum (1.6.1: £258.6bn with the generators' share)
-    assert round(figs["all.headline.real"] / 1e9, 1) == 258.6
+    # 2025 stays out of the headline (ADR 0035, 0226): the 2002-2024 sum (1.6.1: £258.6bn with the generators' share;
+    # 1.8.0: £257.9bn, the grid line on the onshore-only share)
+    assert round(figs["all.headline.real"] / 1e9, 1) == 257.9
 
 
 def test_each_2025_line_names_its_source(figs):
