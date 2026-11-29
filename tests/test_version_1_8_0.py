@@ -114,3 +114,85 @@ def test_planted_an_unlisted_new_key_is_refused(doc, v170):
 def test_planted_a_missing_key_is_refused(doc, v170):
     figs = _planted(doc, lambda f: f.pop("vat.2016.cash"))
     assert v1_8_0.faults(figs, v170["figures"], _pin(), SOURCES) == ["listed vat.2016.cash", "missing vat.2016.cash"]
+
+
+# The figures docs/figures.md types, each from its key (lessons: a typed figure goes stale unless a test holds it).
+def _bn(v):
+    return f"£{v / 1e9:,.2f}bn"
+
+
+def _bn1(v):
+    return f"£{v / 1e9:,.1f}bn"
+
+
+def _m(v):
+    return f"£{v / 1e6:,.1f}m"
+
+
+def _money(v):
+    return f"£{v:,.0f}"
+
+
+DOC_FIGURES = [  # (key or keys added up, format, the words around it in docs/figures.md)
+    ("generators_share.headline.cash", _bn, "**The total, 2002-2024** (1.8.0): {}"),
+    ("generators_share.headline.real", _bn, "cash, {} in 2024 prices (`generators_share.headline.<m>`)"),
+    ("generators_share.tnuos.headline.cash", _bn, "Grid part {} cash"),
+    ("generators_share.tnuos.headline.real", _bn, "Grid part £5.39bn cash, {} in 2024 prices"),
+    ("generators_share.bsuos.headline.cash", _bn, "balancing part {} cash"),
+    ("generators_share.bsuos.headline.real", _bn, "balancing part £3.71bn cash, {} in 2024 prices"),
+    ("generators_share.range.low.headline.real", _bn, "Range {} to"),
+    ("generators_share.range.high.headline.real", _bn, "to {} in 2024 prices (£5.88bn"),
+    ("generators_share.range.low.headline.cash", _bn, "in 2024 prices ({} to"),
+    ("generators_share.range.high.headline.cash", _bn, "to {} cash). The headline"),
+    ("all.headline.real", _bn1, "The headline is {} in 2024 prices (1.5.0"),
+    ("all.headline.cash", _bn1, "and {} cash (1.5.0"),
+    ("per_household.year_by_year.headline.real", _money, "year by year, {} (1.5.0"),
+    ("own_bills.per_household.headline.real", _money, "own bills {} (1.5.0"),
+    ("generators_share.2025.cash", _m, "2025 (provisional): {} cash. (These"),
+    (("generators_share.tnuos.headline.real", "generators_share.bsuos.headline.real"), _bn,
+     "the generators' share above the alternative is {} in 2024 prices"),
+    (("generators_share.tnuos.headline.cash", "generators_share.bsuos.headline.cash"), _bn, "in 2024 prices ({} cash): exactly"),
+    ("generators_share.headline.real", _bn, "The line is {}. The only gap"),
+    ("bridge.generators_share.headline.real", _bn, "with a subsidy, {} in 2024 prices"),
+    ("bridge.generators_share.headline.cash", _bn, "in 2024 prices ({} cash), which the line"),
+    ("tnuos.2025.cash", _m, "| `tnuos` | {} |"),
+    ("tnuos.raw.2025.cash", _m, "generators' share, {} (`tnuos.raw.2025`)"),
+    ("tnuos.alternative.2025.cash", _m, "alternative's {} (`tnuos.alternative.2025`"),
+    ("all.headline.real", _bn1, "the headline £258.6bn to {}"),
+    ("tnuos.headline.real", _bn1, "the grid line £14.6bn to {} (`tnuos.headline.real`)"),
+    ("generators_share.headline.real", _bn1, "the generators' share £6.1bn to {}; Report"),
+    ("bridge.no1_extra_cost.headline.real", _bn1, "end stays {} to a tenth"),
+    ("tnuos.2025.real", _m, "the grid line £1,802.8m to {}, the"),
+    ("generators_share.2025.real", _m, "the generators' share £313.4m to {}, all"),
+    ("all.2025.real", _bn, "all lines £24.28bn to {}."),
+]
+
+
+def test_every_figure_the_docs_type_is_its_key(doc):
+    docs = (ROOT / "docs/figures.md").read_text()
+    f = doc["figures"]
+    for keys, fmt, words in DOC_FIGURES:
+        value = sum(f[k] for k in keys) if isinstance(keys, tuple) else f[keys]
+        assert words.format(fmt(value)) in docs, (keys, words.format(fmt(value)))
+
+
+def test_the_docs_tables_are_the_keys(doc):
+    """The generators' share table ("Version 1.6.2", the current account of the line) and the bridge's headline
+    walk, row by row from the keys."""
+    docs = (ROOT / "docs/figures.md").read_text()
+    f = doc["figures"]
+    for y in range(2002, 2026):
+        g = lambda k: f[k] / 1e6   # noqa: E731
+        u = [f[f"generators_share.unsubsidised_share.{y}.{e}"] for e in ("low", "central", "high")]
+        row = (f"| {y}{' (provisional)' if y == 2025 else ''} | {g(f'generators_share.tnuos.{y}.cash'):.1f} | "
+               f"{g(f'generators_share.bsuos.{y}.cash'):.1f} | {u[0]:.3f} / {u[1]:.3f} / {u[2]:.3f} | "
+               f"{g(f'generators_share.{y}.cash'):.1f} | {g(f'generators_share.range.low.{y}.real'):.1f} / "
+               f"{g(f'generators_share.{y}.real'):.1f} / {g(f'generators_share.range.high.{y}.real'):.1f} |")
+        assert row.replace("| -0.0 ", "| 0.0 ") in docs, row
+    for step in ("no2_money_paid", "ro", "fit", "ccl", "vat", "generators_share", "energy_saving_schemes",
+                 "power_before_carbon", "no1_extra_cost"):
+        cash, real = (f"{f[f'bridge.{step}.headline.{m}'] / 1e9:.1f}".replace("-", "−") for m in ("cash", "real"))
+        assert f"| `{step}` | {cash} | {real} |" in docs, step
+    alike = [f[f"bridge.{s}.headline.{m}"] for s in ("cfd_renewable", "capacity_market", "carbon", "tnuos", "balancing")
+             for m in ("cash", "real")]
+    assert all(abs(v) < 0.05e9 for v in alike) and "| the five lines counted alike | 0.0 | 0.0 |" in docs

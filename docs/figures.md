@@ -7,7 +7,7 @@ Version 1.1.0, parts 1 to 4 (aios-harness#222, #223, #224 and #225, Report No. 2
 - One flat JSON file, `{"figures": {key: value}, "meta": {...}}`, keyed like model-bill-still-to-come's.
 - Built by `uv run --frozen python -m billpaid figures` (default output `results/figures.json`, with its fingerprint beside it in `figures.json.sha256`). Code: `src/billpaid/figures.py`, for the bridge `src/billpaid/bridge.py`, for 2025 `src/billpaid/provisional.py`, and for the ranges `src/billpaid/ranges.py`. Tests: `tests/test_figures.py`, `tests/test_bridge.py`, `tests/test_provisional.py`, `tests/test_ranges.py`.
 - Built from the frozen results file the paper pins, not from a new run: `results/clock.json` as committed at `2a63b034` (the robot's file of 9 Nov 2026, model 1.0.0, sha256 `738ac005…`, pinned in `report-series/model-register.yaml`). The command refuses that file if its fingerprint differs.
-- Each key for 2002-2024 is a 1.0.0 value, or a sum, ratio or product of them by 1.0.0's own rules (CPIH pricing, the Capacity Market range); no new method. Two parts add a new method: 2025 (below, "2025, the provisional year") and the ranges of the estimated lines (below, "The ranges"). The tests check every key against the 1.0.0 table it comes from, so no 1.0.0 value moves, and check that the model still writes `results/clock.json` exactly as before.
+- Each key for 2002-2024 is a 1.0.0 value, or a sum, ratio or product of them by 1.0.0's own rules (CPIH pricing, the Capacity Market range), except where a later version puts a 1.0.0 value back on a primary record or on Report No. 1's pinned release: wind constraint payments (1.2.0 and 1.5.0), the generators' share (a new line, 1.6.0), and the grid line's gas-led alternative (1.8.0: "Version 1.8.0" below). Two parts add a new method: 2025 (below, "2025, the provisional year") and the ranges of the estimated lines (below, "The ranges"). The tests check every key against the 1.0.0 table it comes from or name what each version moves.
 - `meta` names the model and version, the file it was built from (path, commit, sha256, version, date), the headline years, and every key template with its meaning.
 
 ## The years
@@ -53,7 +53,7 @@ Every key in the file matches exactly one of these templates (tested):
 - `carbon.<part>.headline.<m>`: the same, 2002-2024.
 - `<grid>.<side>.<year>.<m>`: grid (TNUoS) and balancing (BSUoS): the whole charge as paid (`raw`) and what the gas-led alternative would have paid (`alternative`). TNUoS counts raw minus alternative; for BSUoS, raw minus alternative is the BSUoS line plus constraint turn-up plus wind constraint payments (both tested every year).
 - `<grid>.<side>.headline.<m>`: the same, 2002-2024.
-- `<grid>.alternative.<year>.basis`: the alternative's basis that year (modelled: the gas model, engine v4-s43).
+- `<grid>.alternative.<year>.basis`: the alternative's basis that year (modelled: the gas model, its pinned release).
 - `capacity_market.raw.<year>.<m>`: the Capacity Market levy paid in full.
 - `capacity_market.raw.headline.<m>`: the same, 2002-2024.
 - `capacity_market.netzero_share.<year>.<end>`: the share of the levy net zero caused, central, low and high (0 to 1). The line is the levy times the central share.
@@ -79,7 +79,7 @@ Every key in the file matches exactly one of these templates (tested):
 - `bridge.<step>.label`: the step's row label for the bridge table, in the series glossary's words.
 - `bridge.<step>.kind`: `total` (the two ends), `same`, `counted_differently` or `no1_only`.
 - `bridge.steps`: the steps' names in the walk's order, comma-separated.
-- `bridge.no1.version`: the Report No. 1 release the bridge reads (`v4-s43`).
+- `bridge.no1.version`: the Report No. 1 release the bridge reads (`v4-s47` from 1.8.0; `v4-s43` before).
 - `bridge.no1.sha256`: that release's run file's fingerprint (the one pinned in `report-series/model-register.yaml`).
 - `<ranged>.range.<bound>.<year>.<m>`: an estimated line at its low or high, each year it has a range (below, "The ranges"): turn-up 2015-2025, carbon 2005-2012.
 - `<ranged>.range.<bound>.headline.<m>`: 2002-2024, each year with a range at its low or high, the other years central.
@@ -103,8 +103,8 @@ Part 4 (#225) gives a range to each estimated line that has none in 1.0.0 (below
 
 Part 2 (aios-harness#223; ADR 0222, 0036, 0037). The two reports answer different questions: No. 2 counts money paid (gross, scheme by scheme); No. 1 counts extra cost (net: Britain's whole electricity bill less the gas-led alternative's). The bridge walks from one figure to the other so the paper can print the table by key and never adds or subtracts the two reports itself. The figures must never be added, and neither confirms the other (0037).
 
-- **The two ends.** `bridge.no2_money_paid` is `all` (the eleven lines; twelve from 1.6.0). `bridge.no1_extra_cost` is No. 1's yearly figure, read from its pinned release: the gas model's v4-s43 run file, `reference/engine/v4-s43-run.json` (`gap.<year>.national_gbp_m_nominal`), pinned in `reference/model_pin.yaml` and refused if its fingerprint differs. Its 2002-2024 total in 2024 prices is No. 1's published headline, £140.3bn (tested against No. 1's own figures file).
-- **Each step is a No. 1 line less the No. 2 lines it answers to**, both frozen; nothing is modelled here. No. 1's lines are its run file's own (`bills.<year>`): NZ lines are the actual bill, GO lines the gas-led alternative's.
+- **The two ends.** `bridge.no2_money_paid` is `all` (the eleven lines; twelve from 1.6.0). `bridge.no1_extra_cost` is No. 1's yearly figure, read from its pinned release's run file (`reference/model_pin.yaml`: `run_file`, from 1.8.0 `reference/engine/v4-s47-run.json`; `gap.<year>.national_gbp_m_nominal`), refused if its fingerprint differs. Its 2002-2024 total in 2024 prices is No. 1's published headline, £140.3bn (tested against No. 1's own figures file).
+- **Each step is a No. 1 line less the No. 2 lines it answers to**; nothing is modelled here. No. 2's lines are the figures file's own; where No. 2 reads a line from No. 1's release (the grid line's gas-led alternative, from 1.8.0), it reads the same run file, so the step is zero. No. 1's lines are its run file's own (`bills.<year>`): NZ lines are the actual bill, GO lines the gas-led alternative's.
 - **Prices.** `cash` is £ as paid. `real` is 2024 prices: No. 2's lines as 1.0.0 prices them, No. 1's cash priced by this model's CPIH, which is the index No. 1 uses (so its headline is reproduced exactly).
 - **It adds up.** `no2_money_paid` plus the eleven steps equals `no1_extra_cost`, to a tenth of a penny, every year and in the headline, in cash and in 2024 prices: tested, and the build refuses to write a walk that does not. It also refuses a walk that leaves a No. 2 line out or counts one twice. The sums run in the walk's fixed order over the frozen file, so a rerun gives the same digits (aios-harness#252, the last-digit difference between two `results` runs, does not reach it: the bridge never reruns the model).
 
@@ -125,21 +125,22 @@ The steps, in order:
 | `energy_saving_schemes` | NZ10 | none | Suppliers' energy-saving schemes on electricity bills (EEC to GBIS): No. 1 counts them, No. 2 does not. |
 | `power_before_carbon` | NZ1 − NZ1c − GO1 − GO1k (− GEN from 1.6.0) | none | The cost of power itself, before carbon: actual less the gas-led alternative's. The largest step and a saving in every year but 2008: what the policies took off the price of power, which a gross figure does not net off. |
 
-The headline walk, 2002-2024, from the 9 Nov frozen file and v4-s43 (£bn; run `python -m billpaid figures` for the keys):
+The headline walk, 2002-2024, as 1.8.0 holds it (£bn; `bridge.<step>.headline.<m>`; the table is tested against the keys):
 
 | Step | Cash | 2024 prices |
 |---|---|---|
-| `no2_money_paid` | 204.9 | 252.4 |
+| `no2_money_paid` | 209.3 | 257.9 |
 | the five lines counted alike | 0.0 | 0.0 |
 | `ro` | −5.9 | −7.2 |
 | `fit` | −0.4 | −0.4 |
 | `ccl` | −14.5 | −20.0 |
-| `vat` | −1.2 | −1.4 |
+| `vat` | −1.3 | −1.5 |
+| `generators_share` | 2.7 | 3.2 |
 | `energy_saving_schemes` | 7.1 | 9.2 |
-| `power_before_carbon` | −79.4 | −92.2 |
+| `power_before_carbon` | −86.4 | −100.7 |
 | `no1_extra_cost` | 110.5 | 140.3 |
 
-Where the generators' share that No. 1 counts sits: inside No. 1's power-price step (`power_before_carbon`). No. 1 removes the generators' share from its grid and balancing lines on both roads, and counts the part the policies added through each road's market price (No. 1 §10.3). That is why the grid and balancing steps are zero (added 1.2.0, as the outline's Table B.1 beat asks). From 1.6.0 that part has its own step, `generators_share`, taken out of the power step, because No. 2 now counts part of it ("Version 1.6.2").
+Where the generators' share that No. 1 counts sits: inside No. 1's power-price step (`power_before_carbon`). No. 1 removes power stations' share from its grid and balancing lines on both roads (on the gas-led alternative's grid, from v4-s47, the onshore network's share alone from 2010, as that road has no offshore wind), and counts the part the policies added through each road's market price (No. 1 §10.3). That is why the grid and balancing steps are zero (added 1.2.0, as the outline's Table B.1 beat asks). From 1.6.0 that part has its own step, `generators_share`, taken out of the power step, because No. 2 now counts part of it ("Version 1.6.2").
 
 Not in the bridge: 2025. No. 1's release has a provisional 2025 and No. 2 now has its 2025 lines (part 3), but the walk still stops at 2024 with the headline: widening it is not part 3's work (`bridge.YEARS` is the one place to widen it). Its RO step would carry the difference between No. 1's 2025-26 estimate (obligation x buy-out price, £8,007.8m) and Ofgem's outturn used here (£7,946.2m).
 
@@ -160,10 +161,10 @@ VAT is recomputed by 1.0.0's rule (5% of households' share, the engine's 2025 sh
 | Line | 2025 figure | Source | Basis |
 |---|---|---|---|
 | `ro` | £7,946.2m | Ofgem, "ROCs presented and Redistribution of Buy-Out Funds 2025 to 2026" (2 Nov 2026), UK total: 109,924,800 ROCs presented x £67.06 buy-out price + £574,621,217 redistributed, Ofgem's scheme value (ROCs presented x worth of a ROC). Provisional: the late-payment fund is not yet paid out (2024-25: £7.4m). The same reading of the 2024-25 page gives £7,695.9m against Ofgem's £7,706.3m (0.14% low). No mutualisation: the shortfalls were below the thresholds. | measured |
-| `fit` | £1,877.6m | Ofgem FiT quarterly reports 61-64, the four levelisations of 2025-26, as the shared cost register (v4-s43) holds them. Provisional: before Ofgem's annual reconciliation (the register labels it estimated for that reason). | measured |
+| `fit` | £1,877.6m | Ofgem FiT quarterly reports 61-64, the four levelisations of 2025-26, as the shared cost register (release v4-s43, kept at 1.8.0) holds them. Provisional: before Ofgem's annual reconciliation (the register labels it estimated for that reason). | measured |
 | `ccl` | £796.2m | HMRC Environmental Taxes Bulletin, 31 Mar 2026 (the latest edition), Table 1b, electricity, calendar 2025, as the register holds it. Provisional in HMRC's table. | measured |
-| `carbon` | £6,860.6m | Report No. 1's release v4-s43 (its run file), carbon in the wholesale price 2025, of which £1,328.0m tax collected on power (`carbon.tax_collected.2025`). Provisional there: CPS about £428m (No. 1 decision 0054) and UK ETS auctions from ICE report 278 (0079), to be replaced by HMRC's and DESNZ's figures. | modelled |
-| `tnuos` | £1,872.0m | The register's TNUoS 2025 (NESO final TNUoS reports 2024-25 and 2025-26, calendarised) less the generators' share, £3,750.9m (`tnuos.raw.2025`), above the gas-led alternative's £1,878.8m (`tnuos.alternative.2025`, No. 1's GO5 2025, generators' share removed). | modelled |
+| `carbon` | £6,860.6m | Report No. 1's pinned release (its run file; v4-s47 from 1.8.0, unchanged from v4-s43 here), carbon in the wholesale price 2025, of which £1,328.0m tax collected on power (`carbon.tax_collected.2025`). Provisional there: CPS about £428m (No. 1 decision 0054) and UK ETS auctions from ICE report 278 (0079), to be replaced by HMRC's and DESNZ's figures. | modelled |
+| `tnuos` | £1,545.2m | The register's TNUoS 2025 (NESO final TNUoS reports 2024-25 and 2025-26, calendarised) less the generators' share, £3,750.9m (`tnuos.raw.2025`), above the gas-led alternative's £2,205.7m (`tnuos.alternative.2025`, No. 1's GO5 2025, power stations' share of the onshore network removed). | modelled |
 | `sizewell_c` | £85.4m | LCCC data portal, Actual Nuclear RAB ILR/TRA, December 2025: what suppliers paid of the levy, which began on 1 Dec 2025 (interim levy rate £3.494/MWh on 24.4 TWh of eligible demand). Provisional: settlement runs continue. Direct layer: a levy paid to one generator, like the RO. | measured |
 
 **The total.** `all.2025.measured` counts the measured lines (CfD, constraints, RO, FiT, CCL, Sizewell C), `all.2025.modelled` the modelled ones (Capacity Market, carbon, TNUoS, BSUoS, VAT), `all.2025.estimated` constraint turn-up, the one line 1.0.0 itself calls an estimate. From the 11 Nov 2026 build (2024 prices): all £23.96bn = measured £13.16bn + modelled £9.76bn + estimated £1.04bn (2024: £21.70bn). Every 2025 figure is provisional; the paper says so wherever 2025 appears (spec, story 18).
@@ -417,7 +418,7 @@ Power stations pay part of the grid (TNUoS) and balancing (BSUoS) charges. Up to
 ### The method, step by step
 
 1. **The generators' share of the cost above the gas-led alternative, each year 2002-2025, signed.** It is the line counted with the generators' share in, less the line counted with it out (a year below the alternative stays negative, as the other lines do).
-   - Grid: (the whole TNUoS charge − the alternative's charge with the share in) − (the charge less the share − the alternative's charge less the share). The whole charge is the shared cost register's TNUOS series; the charge less the share is what the model already counts (the register's own row `rb.TNUOS.generators_share_out` taken off). The alternative with the share in is Report No. 1's Clock export (`v4-s43.json`, `grid`); without it, its run file (GO5). This equals Report No. 1's own figure for the net-zero part of the generators' TNUoS (`fleet.<year>.gen_nz_charge.tnuos_gbp_m`) to the pound, every year (tested).
+   - Grid: (the whole TNUoS charge − the alternative's charge with the share in) − (the charge less the share − the alternative's charge less the share). The whole charge is the shared cost register's TNUOS series; the charge less the share is what the model already counts (the register's own row `rb.TNUOS.generators_share_out` taken off). The alternative with the share in is Report No. 1's Clock export (`grid`); without it, its run file (GO5), which from 1.8.0 (v4-s47) takes off the onshore network's share alone from 2010, while the charge as paid loses the whole share: so the grid part also holds the share of offshore wind farms' links to shore. This equals Report No. 1's own figure for the net-zero part of the generators' TNUoS (`fleet.<year>.gen_nz_charge.tnuos_gbp_m`) to the pound, every year (tested).
    - Balancing: the generators' share of the **whole** BSUoS charge above the alternative, switch-off payments and turn-up included. The share of the charge generators paid (the register's row `rb.BSUOS.generators_share_out` over the BSUOS series: 50% to 2012, falling to 47% in 2021-22, nil from April 2023 under CMP308) times the whole charge, less the alternative's share (Clock export `balancing` less run file GO4). The model's balancing lines (switch-off payments, turn-up and the BSUoS line) count the whole charge less the generators' whole share, so this part is counted nowhere else, and switch-off payments and turn-up stay counted once, in their own lines. It equals Report No. 1's own figure (`gen_nz_charge.bsuos_gbp_m`) to the pound, every year; the three balancing lines plus this part, after the subsidised part is taken off, equal the whole charge above the alternative less only the subsidised stations' part (both tested).
 2. **The part not paid out of subsidy.** Each year's figure times the share of that year's power from stations with no subsidy: 1 − (output eligible for the RO + CfD output + Feed-in Tariff output) ÷ all output.
    - RO and all output: DESNZ, DUKES 2026, Table 6.2, the rows "Total generation from sources eligible for the Renewable Obligation" and "Total electricity generation", GWh, calendar years (saved as `reference/sources/desnz-dukes-2026-table-6.2.xlsx`, pinned in `reference/generators_share.yaml`). The table's note on the RO row (note 12) says only "See the Renewables methodology note for the definition and the coverage"; the model takes the row as its label gives it.
@@ -448,28 +449,28 @@ A range on capacity rather than output (TNUoS is charged mostly on capacity) was
 | 2007 | 49.0 | 37.8 | 0.950 / 0.960 / 0.960 | 83.3 | 131.6 / 132.9 / 132.9 |
 | 2008 | 60.4 | 40.8 | 0.944 / 0.954 / 0.954 | 96.5 | 147.1 / 148.7 / 148.7 |
 | 2009 | 68.8 | 121.8 | 0.933 / 0.944 / 0.944 | 180.0 | 268.9 / 272.1 / 272.1 |
-| 2010 | 73.9 | -0.7 | 0.931 / 0.940 / 0.940 | 68.8 | 100.6 / 101.6 / 101.6 |
-| 2011 | 91.0 | -3.2 | 0.904 / 0.915 / 0.916 | 80.3 | 112.7 / 114.1 / 114.2 |
-| 2012 | 128.3 | -34.9 | 0.887 / 0.895 / 0.898 | 83.6 | 114.7 / 115.7 / 116.2 |
-| 2013 | 167.1 | -38.5 | 0.851 / 0.861 / 0.867 | 110.7 | 148.3 / 149.8 / 151.0 |
-| 2014 | 229.3 | 65.6 | 0.809 / 0.819 / 0.830 | 241.7 | 318.5 / 322.5 / 326.6 |
-| 2015 | 239.1 | 111.2 | 0.754 / 0.784 / 0.799 | 274.7 | 351.1 / 365.0 / 372.1 |
-| 2016 | 187.0 | 269.6 | 0.755 / 0.785 / 0.806 | 358.4 | 453.7 / 471.6 / 484.0 |
-| 2017 | 137.2 | 221.0 | 0.708 / 0.743 / 0.767 | 266.2 | 325.1 / 341.5 / 352.6 |
-| 2018 | 128.6 | 166.9 | 0.670 / 0.708 / 0.733 | 209.1 | 248.2 / 262.2 / 271.5 |
-| 2019 | 127.0 | 356.3 | 0.634 / 0.679 / 0.706 | 327.9 | 377.7 / 404.3 / 420.6 |
-| 2020 | 112.6 | 631.8 | 0.569 / 0.624 / 0.654 | 464.8 | 517.3 / 567.3 / 594.0 |
-| 2021 | 257.4 | 627.4 | 0.602 / 0.654 / 0.680 | 578.4 | 634.5 / 688.8 / 717.0 |
-| 2022 | 329.2 | 869.9 | 0.584 / 0.658 / 0.685 | 788.9 | 771.9 / 870.1 / 905.4 |
-| 2023 | 423.9 | 309.0 | 0.533 / 0.636 / 0.664 | 465.8 | 403.8 / 481.4 / 503.2 |
-| 2024 | 456.4 | 0.0 | 0.495 / 0.610 / 0.639 | 278.6 | 225.9 / 278.6 / 291.4 |
-| 2025 (provisional) | 551.4 | 0.0 | 0.479 / 0.590 / 0.617 | 325.4 | 254.3 / 313.4 / 327.8 |
+| 2010 | 78.3 | -0.7 | 0.931 / 0.940 / 0.940 | 73.0 | 106.7 / 107.7 / 107.7 |
+| 2011 | 122.4 | -3.2 | 0.904 / 0.915 / 0.916 | 109.1 | 153.0 / 154.9 / 155.1 |
+| 2012 | 168.1 | -34.9 | 0.887 / 0.895 / 0.898 | 119.2 | 163.5 / 165.0 / 165.7 |
+| 2013 | 225.7 | -38.5 | 0.851 / 0.861 / 0.867 | 161.1 | 215.8 / 218.1 / 219.8 |
+| 2014 | 298.0 | 65.6 | 0.809 / 0.819 / 0.830 | 298.0 | 392.7 / 397.6 / 402.6 |
+| 2015 | 321.9 | 111.2 | 0.754 / 0.784 / 0.799 | 339.6 | 434.0 / 451.3 / 460.0 |
+| 2016 | 289.6 | 269.6 | 0.755 / 0.785 / 0.806 | 439.0 | 555.8 / 577.7 / 592.9 |
+| 2017 | 259.3 | 221.0 | 0.708 / 0.743 / 0.767 | 357.0 | 435.9 / 457.9 / 472.8 |
+| 2018 | 271.8 | 166.9 | 0.670 / 0.708 / 0.733 | 310.4 | 368.5 / 389.2 / 403.1 |
+| 2019 | 303.3 | 356.3 | 0.634 / 0.679 / 0.706 | 447.5 | 515.5 / 551.7 / 574.0 |
+| 2020 | 326.6 | 631.8 | 0.569 / 0.624 / 0.654 | 598.5 | 666.0 / 730.4 / 764.8 |
+| 2021 | 473.7 | 627.4 | 0.602 / 0.654 / 0.680 | 719.8 | 789.6 / 857.2 / 892.2 |
+| 2022 | 553.3 | 869.9 | 0.584 / 0.658 / 0.685 | 936.3 | 916.1 / 1032.7 / 1074.5 |
+| 2023 | 693.1 | 309.0 | 0.533 / 0.636 / 0.664 | 636.9 | 552.0 / 658.2 / 688.1 |
+| 2024 | 781.6 | 0.0 | 0.495 / 0.610 / 0.639 | 477.0 | 386.8 / 477.0 / 499.1 |
+| 2025 (provisional) | 878.2 | 0.0 | 0.479 / 0.590 / 0.617 | 518.3 | 405.0 / 499.1 / 522.1 |
 
 The generators' share of BSUoS is nil from April 2023 (CMP308), so 2024 and 2025 have a grid part only.
 
-**The total, 2002-2024:** £4.96bn cash, £6.10bn in 2024 prices (`generators_share.headline.<m>`). Grid part £3.31bn cash, £4.05bn in 2024 prices; balancing part £3.71bn cash, £4.46bn in 2024 prices, both before the subsidised part is taken off. Range £5.67bn to £6.29bn in 2024 prices (£4.58bn to £5.13bn cash). With its VAT (£0.11bn), the headline is £258.6bn in 2024 prices (1.5.0: £252.4bn) and £209.9bn cash (1.5.0: £204.9bn). Per household in Great Britain, year by year, £9,590 (1.5.0: £9,358); on households' own bills £3,425 (1.5.0: £3,335). 2025 (provisional): £325.4m cash.
+**The total, 2002-2024** (1.8.0): £6.39bn cash, £7.79bn in 2024 prices (`generators_share.headline.<m>`). Grid part £5.39bn cash, £6.50bn in 2024 prices; balancing part £3.71bn cash, £4.46bn in 2024 prices, both before the subsidised part is taken off. Range £7.21bn to £8.04bn in 2024 prices (£5.88bn to £6.60bn cash). The headline is £257.9bn in 2024 prices (1.5.0: £252.4bn) and £209.3bn cash (1.5.0: £204.9bn). Per household in Great Britain, year by year, £9,562 (1.5.0: £9,358); on households' own bills £3,414 (1.5.0: £3,335). 2025 (provisional): £518.3m cash. (These figures are tested against their keys.)
 
-**Against Report No. 1.** Before the subsidised part is taken off, the generators' share above the alternative is £8.52bn in 2024 prices (£7.02bn cash): exactly Report No. 1's own figure for the net-zero part of the generators' share (decision 0167 expected about £8.5bn). The line is £6.10bn. The only gap is the part paid by stations with a subsidy, £2.41bn in 2024 prices (£2.06bn cash), which the line leaves out because the subsidies are counted.
+**Against Report No. 1.** Before the subsidised part is taken off, the generators' share above the alternative is £10.96bn in 2024 prices (£9.10bn cash): exactly Report No. 1's own figure for the net-zero part of the generators' share. The line is £7.79bn. The only gap is the part paid by stations with a subsidy, £3.17bn in 2024 prices (£2.71bn cash), which the line leaves out because the subsidies are counted. (Tested against their keys.)
 
 ### The bridge
 
@@ -496,7 +497,40 @@ No 1.5.0 key is dropped. 407 values move, all because they hold the new line or 
 - Every unsubsidised station is taken to get its share back through the price of power in full.
 - A station on two schemes (an RO phase and a CfD extension, say) is metered separately, so no output is counted twice.
 - 2025: FIT output for April to December carries 2024-25's (Ofgem's 2025-26 report is not yet published); DUKES 2026's 2025 figures and LCCC's 2025 settlement are used as they stand. 2025 is provisional and never in the headline.
-- `results/clock.json`, the Clock's file, is not changed: the paper's figures are built from the frozen results file, and the Clock's own build takes the line at the Clock's release (ADR 0228, ADR 0264).
+- The Clock's results file carries the line from 1.7.0, through the same account as the paper's figures file ("Version 1.7.0").
+
+## Version 1.8.0: power stations' share taken off the gas-led alternative's grid for the onshore network only
+
+### What was wrong
+
+Power stations pay part of the high-voltage grid charge. Both roads took that share off their grid at the actual system's share. From 2010 the actual system's share holds what offshore wind farms pay for their own links to shore, and the gas-led alternative has no offshore wind. From 1.8.0 the alternative's grid loses the onshore network's share alone: power stations' part less the revenue from offshore local tariffs, over the charge to collect less the offshore revenue, each charging year (April to March), taken onto calendar years by a quarter and three quarters. Report No. 1's release v4-s47 makes the change; this version reads it by its pin.
+
+Four charging years do not print the revenue from offshore local tariffs (`tnuos.alternative.stations_share.estimated_charging_years`). In each, that revenue is taken as 75% of the year's printed offshore revenue, by NESO's own rule (`tnuos.alternative.stations_share.rule`), and the share is labelled estimated, as is each calendar year that takes part of one of them (`tnuos.alternative.stations_share.estimated_years`). In the charging years that print both, the ratio runs from `tnuos.alternative.stations_share.offshore_local_ratio.printed_min` to `.printed_max` (0.73 to 0.79). The grid line's basis stays modelled.
+
+### How the grid years reach the figures file
+
+The figures file is built from the frozen 9 Nov results file, whose grid years 2002-2024 hold the alternative of their day. The one account (`billpaid.account`) now first puts them back on the pinned run file by the model's own rules: the grid line is the charge as paid less the run file's alternative (GO5); its 2024 prices by the calendar rule; the VAT line moves by 5% of households' share of the change; each line's total moves with its years. A year whose alternative already equals the run file's is left as it is, so on each morning's results file, which reads the alternative from the pinned run file already, the step does nothing; on v4-s43 it moves nothing either (both tested). 2025 reads the run file directly, as before.
+
+### What moves
+
+The grid line falls and the gas-led alternative's grid rises by the same amount each year from 2010; the generators' share line rises, because the charge as paid still loses the whole share; VAT, the totals and everything made from them follow. Every key that moves, and its value, is listed in `docs/1.8.0-against-1.7.0.md`; `tests/v1_8_0.py` names them, by exact name, and `tests/test_version_1_8_0.py` holds each to the value it was measured at before the release, and every other key to 1.7.0's. Besides those: the release the bridge reads (`bridge.no1.version`, `bridge.no1.sha256`), the three 2025 sources that name it, and 16 keys that differ from 1.7.0's in the last binary digits only, where Report No. 1's lines they are made from move and cancel (the power step in seven years, and the case with no grid and balancing counted; a relative 1e-15).
+
+The sizes, 2002-2024 in 2024 prices (tested against their keys): the headline £258.6bn to £257.9bn; the grid line £14.6bn to £12.1bn (`tnuos.headline.real`); the generators' share £6.1bn to £7.8bn; Report No. 1's extra cost at the bridge's end stays £140.3bn to a tenth of a billion (it falls by £1.7m). 2025 (provisional): the grid line £1,802.8m to £1,488.1m, the generators' share £313.4m to £499.1m, all lines £24.28bn to £24.15bn.
+
+### The keys
+
+- `tnuos.alternative.stations_share.<year>`: power stations' share taken off the gas-led alternative's grid that year, 0 to 1, 2002-2025: the actual charge's share to 2009, the onshore network's from 2010.
+- `tnuos.alternative.stations_share.<year>.basis`: measured or estimated.
+- `tnuos.raw.stations_share.<year>`: power stations' whole share, as Report No. 1 takes it off the actual system's grid, 0 to 1, 2002-2025.
+- `tnuos.alternative.stations_share.estimated_years`, `tnuos.alternative.stations_share.estimated_charging_years`: the estimated years in words.
+- `tnuos.alternative.stations_share.rule_ratio` (0.75) and `tnuos.alternative.stations_share.rule` (NESO's sentence and its document).
+- `tnuos.alternative.stations_share.offshore_local_ratio.printed_min`, `tnuos.alternative.stations_share.offshore_local_ratio.printed_max`.
+
+Each is read from the pinned run file's `stations_share` block; the share-included grid of Report No. 1's Clock export times one less the printed share is the alternative the grid line uses, every year (tested). There is no `tnuos.<year>.basis` key: the headline's measured, modelled and estimated parts read each line's basis by year, and the grid line's is modelled.
+
+### The Clock
+
+`results/clock.json` is not changed by this version. What a morning's file would show under 1.8.0 against 1.7.0 on the same data is measured by `tools/clock_against.py` and kept as `docs/1.8.0-clock-against-1.7.0.md` when made. The Clock's grid line covers 2002-2024 while its generators' share line runs to 2025, so 2025's rise in the generators' share has no 2025 grid fall beside it on the Clock.
 
 ## Version 1.7.0: the Clock counts the bill as the paper does
 
