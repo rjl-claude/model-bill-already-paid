@@ -521,12 +521,13 @@ The sizes, 2002-2024 in 2024 prices (tested against their keys): the headline £
 
 - `tnuos.alternative.stations_share.<year>`: power stations' share taken off the gas-led alternative's grid that year, 0 to 1, 2002-2025: the actual charge's share to 2009, the onshore network's from 2010.
 - `tnuos.alternative.stations_share.<year>.basis`: measured or estimated.
-- `tnuos.raw.stations_share.<year>`: power stations' whole share, as Report No. 1 takes it off the actual system's grid, 0 to 1, 2002-2025.
+- `tnuos.raw.stations_share.<year>`: the share this model takes off the charge as paid, 0 to 1, 2002-2025: the shared cost register's power stations' part over the whole charge. The charge as paid loses its share charging year by charging year, so it can differ from Report No. 1's calendar-year figure by up to about 0.28 points (2021: 21.05% against 20.77%).
+- `tnuos.whole_charge.stations_share.<year>`: Report No. 1's whole share by the calendar rule, 0 to 1, 2002-2025: the like-for-like figure beside the gas-led alternative's share.
 - `tnuos.alternative.stations_share.estimated_years`, `tnuos.alternative.stations_share.estimated_charging_years`: the estimated years in words.
 - `tnuos.alternative.stations_share.rule_ratio` (0.75) and `tnuos.alternative.stations_share.rule` (NESO's sentence and its document).
 - `tnuos.alternative.stations_share.offshore_local_ratio.printed_min`, `tnuos.alternative.stations_share.offshore_local_ratio.printed_max`.
 
-Each is read from the pinned run file's `stations_share` block; the share-included grid of Report No. 1's Clock export times one less the printed share is the alternative the grid line uses, every year (tested). There is no `tnuos.<year>.basis` key: the headline's measured, modelled and estimated parts read each line's basis by year, and the grid line's is modelled.
+Each is read from the pinned run file's `stations_share` block, but the share off the charge as paid, read from the pinned register (tested: its row over the charge, every year); the share-included grid of Report No. 1's Clock export times one less the printed share is the alternative the grid line uses, every year (tested). There is no `tnuos.<year>.basis` key: the headline's measured, modelled and estimated parts read each line's basis by year, and the grid line's is modelled.
 
 ### The Clock
 

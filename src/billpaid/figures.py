@@ -228,8 +228,16 @@ KEYS = {
     "tnuos.alternative.stations_share.<year>.basis": ("that share's basis that year: measured, or estimated where "
                                                       "it takes a charging year whose revenue from offshore local "
                                                       "tariffs is not printed"),
-    "tnuos.raw.stations_share.<year>": ("power stations' whole share of the grid charge that year (0 to 1), as "
-                                        "Report No. 1's release takes it off the actual system's grid, 2002-2025"),
+    "tnuos.raw.stations_share.<year>": ("power stations' share taken off the charge as paid that year (0 to 1), "
+                                        "2002-2025: the shared cost register's power stations' part over the whole "
+                                        "charge, as the grid line counts it; the charge as paid loses its share "
+                                        "charging year by charging year, so it can differ from "
+                                        "tnuos.whole_charge.stations_share.<year> by up to about 0.28 points"),
+    "tnuos.whole_charge.stations_share.<year>": ("power stations' whole share of the grid charge that year (0 to 1), "
+                                                 "2002-2025, from Report No. 1's release by the calendar rule (a "
+                                                 "quarter of the charging year before and three quarters of its "
+                                                 "own): the like-for-like figure beside the gas-led alternative's "
+                                                 "share, tnuos.alternative.stations_share.<year>"),
     "tnuos.alternative.stations_share.estimated_years": "the calendar years whose share is estimated, in words",
     "tnuos.alternative.stations_share.estimated_charging_years": ("the charging years (April to March) that do not "
                                                                   "print the revenue from offshore local tariffs, "
@@ -392,7 +400,7 @@ def build(doc: dict, no1: bridge.No1Release, root: Path | None = None) -> dict[s
     generators_share.figures(out, doc, gs_table)
     _context(out, doc)
     bridge.build(out, doc, no1)
-    _stations_share(out, no1.run)
+    _stations_share(out, no1.run, root)
     provisional.build(out, doc, no1.run, root)
     ranges.build(out, doc, root)
     _bill_2025(out, doc)
@@ -405,18 +413,23 @@ def _years_in_words(years: list[str]) -> str:
     return years[0] if len(years) == 1 else f"{', '.join(years[:-1])} and {years[-1]}"
 
 
-def _stations_share(out: dict, run: dict) -> None:
-    """1.8.0: power stations' share of the grid charge as Report No. 1's pinned release takes it off, read from its
-    run file's `stations_share` block: the whole share (the real system's) and the share off the gas-led
-    alternative's grid (the onshore network's alone from 2010), each calendar year, with each year's basis, the
-    years estimated by NESO's rule, the rule and the printed years' range of the ratio it stands in for."""
+def _stations_share(out: dict, run: dict, root: Path) -> None:
+    """1.8.0: power stations' share of the grid charge. From Report No. 1's pinned run file's `stations_share`
+    block: the share off the gas-led alternative's grid (the onshore network's alone from 2010) and Report No. 1's
+    whole share by the calendar rule beside it, each calendar year, with each year's basis, the years estimated by
+    NESO's rule, the rule and the printed years' range of the ratio it stands in for. From the pinned shared cost
+    register: the share this model takes off the charge as paid, its own row over the charge."""
+    from billpaid import register as register_mod
     s = run["stations_share"]
-    alt, raw = "tnuos.alternative.stations_share", "tnuos.raw.stations_share"
+    alt, whole = "tnuos.alternative.stations_share", "tnuos.whole_charge.stations_share"
+    reg = register_mod.load_pinned(root)["register"]
+    charge, share_out = reg.series("TNUOS"), reg.adjustments("TNUOS", "rb")["rb.TNUOS.generators_share_out"]
     for y in sorted(s["normal"]["cy"], key=int):
         if int(y) <= LAST_CLOSED_YEAR + 1:
             out[f"{alt}.{y}"] = s["normal"]["cy"][y]
             out[f"{alt}.{y}.basis"] = s["basis"]["normal_cy"][y]
-            out[f"{raw}.{y}"] = s["whole"]["cy"][y]
+            out[f"{whole}.{y}"] = s["whole"]["cy"][y]
+            out[f"tnuos.raw.stations_share.{y}"] = -share_out[int(y)] / charge[int(y)]
     out[f"{alt}.estimated_years"] = _years_in_words([str(y) for y in s["estimated_cy"]])
     out[f"{alt}.estimated_charging_years"] = _years_in_words([f"{y}/{(y + 1) % 100:02d}" for y in s["estimated_fy"]])
     out[f"{alt}.rule_ratio"] = s["rule"]["ratio"]

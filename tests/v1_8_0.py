@@ -8,7 +8,7 @@ only from 2010, read from Report No. 1's release v4-s47.
 3. The three 2025 sources that name Report No. 1's release.
 4. ROUNDING: keys the measurement did not list (it listed a key only where it moved by more than a relative 1e-9)
    that differ in the last binary digits only, because Report No. 1's lines they are made from moved and cancel.
-5. NEW: the 78 new keys, by exact name.
+5. NEW: the 102 new keys, by exact name.
 No family is excused by pattern."""
 import hashlib
 import json
@@ -34,11 +34,12 @@ ROUNDING = frozenset([*(f"bridge.power_before_carbon.{y}.{m}" for y in (2010, 20
                         for m in ("cash", "real")),
                       "option.no_grid_balancing.headline.cash", "option.no_grid_balancing.headline.real"])
 _ALT, _RAW = "tnuos.alternative.stations_share", "tnuos.raw.stations_share"
+_WHOLE = "tnuos.whole_charge.stations_share"
 NEW = frozenset([*(f"{_ALT}.{y}" for y in range(2002, 2026)), *(f"{_ALT}.{y}.basis" for y in range(2002, 2026)),
-                 *(f"{_RAW}.{y}" for y in range(2002, 2026)),
+                 *(f"{_RAW}.{y}" for y in range(2002, 2026)), *(f"{_WHOLE}.{y}" for y in range(2002, 2026)),
                  f"{_ALT}.estimated_years", f"{_ALT}.estimated_charging_years", f"{_ALT}.rule_ratio", f"{_ALT}.rule",
                  f"{_ALT}.offshore_local_ratio.printed_min", f"{_ALT}.offshore_local_ratio.printed_max"])
-assert len(NEW) == 78
+assert len(NEW) == 102
 
 
 def moved(key: str) -> bool:

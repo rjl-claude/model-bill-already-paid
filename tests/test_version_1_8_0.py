@@ -4,7 +4,7 @@ offshore local tariffs estimated by NESO's own rule, read from Report No. 1's re
 
 Against the frozen 1.7.0 figures file (tag v1.7.0) and the paper's 1.6.3 (tag v1.6.3), with no family excused: only
 what tests/v1_8_0.py names may differ, each key the measurement moved to its value there (the fingerprinted fixture),
-the release's name and fingerprint to the pin's, the three 2025 sources to their words, the 78 new keys by exact name."""
+the release's name and fingerprint to the pin's, the three 2025 sources to their words, the 102 new keys by exact name."""
 import copy
 import json
 import subprocess
@@ -82,7 +82,8 @@ def test_the_meta_differs_from_1_7_0_s_only_where_1_8_0_names_it(doc, v170):
     added = set(new["keys"]) - set(old["keys"])
     assert all(old["keys"][k] == new["keys"][k] for k in old["keys"])
     assert added == {"tnuos.alternative.stations_share.<year>", "tnuos.alternative.stations_share.<year>.basis",
-                     "tnuos.raw.stations_share.<year>", "tnuos.alternative.stations_share.estimated_years",
+                     "tnuos.raw.stations_share.<year>", "tnuos.whole_charge.stations_share.<year>",
+                     "tnuos.alternative.stations_share.estimated_years",
                      "tnuos.alternative.stations_share.estimated_charging_years",
                      "tnuos.alternative.stations_share.rule_ratio", "tnuos.alternative.stations_share.rule",
                      "tnuos.alternative.stations_share.offshore_local_ratio.printed_min",
