@@ -2,8 +2,10 @@
 the bill already paid, flat and read by key, like model-bill-still-to-come's `results/figures.json`.
 
 It is built from the frozen results file the paper pins (`results/clock.json` as committed at FROZEN_REF,
-9 Nov 2026, sha256 FROZEN_SHA256), not from a new run: each key is a 1.0.0 value, or a sum, ratio or product
-of them by 1.0.0's own rules, so no 1.0.0 value can move. The keys are listed in docs/figures.md.
+9 Nov 2026, sha256 FROZEN_SHA256), not from a new run, through the one account (billpaid.account.counted): each key
+is a 1.0.0 value, or a sum, ratio or product of them by 1.0.0's own rules, except where a later version puts a
+1.0.0 value back on a primary record or on Report No. 1's pinned release (wind constraint payments, 1.2.0 and
+1.5.0; the grid line's gas-led alternative, 1.8.0). The keys are listed in docs/figures.md.
 """
 from __future__ import annotations
 
@@ -217,6 +219,30 @@ KEYS = {
                                                          "subsidy (0 to 1): central, low and high"),
     "generators_share.generation.<gen>.<year>": ("the output that share is read from, GWh: eligible for the RO, "
                                                  "CfD, Feed-in Tariffs, all renewables, all sources"),
+    "tnuos.alternative.stations_share.<year>": ("power stations' share of the grid charge taken off the gas-led "
+                                                "alternative's grid that year (0 to 1): the same share as the "
+                                                "actual charge's to 2009, and from 2010 the share of the onshore "
+                                                "network alone, offshore wind farms' charges for their own links "
+                                                "to shore left out, as the gas-led alternative has no offshore "
+                                                "wind; 2002-2025, read from Report No. 1's release"),
+    "tnuos.alternative.stations_share.<year>.basis": ("that share's basis that year: measured, or estimated where "
+                                                      "it takes a charging year whose revenue from offshore local "
+                                                      "tariffs is not printed"),
+    "tnuos.raw.stations_share.<year>": ("power stations' whole share of the grid charge that year (0 to 1), as "
+                                        "Report No. 1's release takes it off the actual system's grid, 2002-2025"),
+    "tnuos.alternative.stations_share.estimated_years": "the calendar years whose share is estimated, in words",
+    "tnuos.alternative.stations_share.estimated_charging_years": ("the charging years (April to March) that do not "
+                                                                  "print the revenue from offshore local tariffs, "
+                                                                  "in words"),
+    "tnuos.alternative.stations_share.rule_ratio": ("NESO's rule for those years: the share of offshore revenue "
+                                                    "taken as recovered from offshore local tariffs (0 to 1)"),
+    "tnuos.alternative.stations_share.rule": "that rule in words, with NESO's own sentence and its document",
+    "tnuos.alternative.stations_share.offshore_local_ratio.printed_min": ("in the charging years that print both, "
+                                                                          "the lowest ratio of the revenue from "
+                                                                          "offshore local tariffs to the offshore "
+                                                                          "revenue (one year whose offshore row "
+                                                                          "nets off the interconnectors left out)"),
+    "tnuos.alternative.stations_share.offshore_local_ratio.printed_max": "the same, the highest",
     "constraints.<year>.basis": ("the line's basis that year where it differs from the line's own: estimated in "
                                  "the spread years (their total is measured, its split between years is not)"),
 }
@@ -366,12 +392,37 @@ def build(doc: dict, no1: bridge.No1Release, root: Path | None = None) -> dict[s
     generators_share.figures(out, doc, gs_table)
     _context(out, doc)
     bridge.build(out, doc, no1)
+    _stations_share(out, no1.run)
     provisional.build(out, doc, no1.run, root)
     ranges.build(out, doc, root)
     _bill_2025(out, doc)
     outline.build(out, root, no1.run, doc)
     checks.build(out, root, doc)
     return out
+
+
+def _years_in_words(years: list[str]) -> str:
+    return years[0] if len(years) == 1 else f"{', '.join(years[:-1])} and {years[-1]}"
+
+
+def _stations_share(out: dict, run: dict) -> None:
+    """1.8.0: power stations' share of the grid charge as Report No. 1's pinned release takes it off, read from its
+    run file's `stations_share` block: the whole share (the real system's) and the share off the gas-led
+    alternative's grid (the onshore network's alone from 2010), each calendar year, with each year's basis, the
+    years estimated by NESO's rule, the rule and the printed years' range of the ratio it stands in for."""
+    s = run["stations_share"]
+    alt, raw = "tnuos.alternative.stations_share", "tnuos.raw.stations_share"
+    for y in sorted(s["normal"]["cy"], key=int):
+        if int(y) <= LAST_CLOSED_YEAR + 1:
+            out[f"{alt}.{y}"] = s["normal"]["cy"][y]
+            out[f"{alt}.{y}.basis"] = s["basis"]["normal_cy"][y]
+            out[f"{raw}.{y}"] = s["whole"]["cy"][y]
+    out[f"{alt}.estimated_years"] = _years_in_words([str(y) for y in s["estimated_cy"]])
+    out[f"{alt}.estimated_charging_years"] = _years_in_words([f"{y}/{(y + 1) % 100:02d}" for y in s["estimated_fy"]])
+    out[f"{alt}.rule_ratio"] = s["rule"]["ratio"]
+    out[f"{alt}.rule"] = s["words"]["rule"]
+    for end in ("printed_min", "printed_max"):
+        out[f"{alt}.offshore_local_ratio.{end}"] = s["offshore_local_ratio"][end]
 
 
 def _bill_2025(out: dict, doc: dict) -> None:

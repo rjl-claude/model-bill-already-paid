@@ -212,3 +212,20 @@ def test_the_figures_file_names_the_saved_sources_2025_reads(tmp_path):
     assert meta["ofgem-ro-2025-26"]["sha256"] == "5f5c64da0dbca59e4bad6574b8aa6afbb9faa1e1c9c7a7f80022356f9faf9bf5"
     assert meta["lccc-nuclear-rab-actual"]["sha256"] == "022b6598b11dad66c5441aee9a4646bd936fe2226733fa9f0c5bc36e70a1ba82"
     assert meta["ofgem-ro-2025-26"]["url"].startswith("https://www.ofgem.gov.uk/")
+
+
+def test_the_2025_sources_name_no1s_pinned_release_and_no_decision(figs):
+    """1.8.0: the three 2025 sources that read Report No. 1 take its release's name from the pin, and no source
+    names a decision (they are printed)."""
+    import yaml
+    v = yaml.safe_load((ROOT / "reference/model_pin.yaml").read_text())["engine_version"]
+    assert figs["carbon.2025.source"] == (f"Report No. 1's release {v}, carbon in the wholesale price 2025; "
+                                          "provisional there (CPS and UK ETS auction receipts not yet final)")
+    assert figs["tnuos.2025.source"] == ("NESO final TNUoS reports 2024-25 and 2025-26 (shared cost register "
+                                         f"v4-s43), above the gas-led alternative of Report No. 1's release {v}")
+    assert figs["generators_share.2025.source"] == (
+        f"The shared cost register's TNUoS and BSUoS 2025 and Report No. 1's release {v} (the gas-led "
+        "alternative), times the share of 2025's output with no subsidy (DUKES 2026 Table 6.2, LCCC; Feed-in "
+        "Tariff output for April to December 2025 carried from Ofgem's 2024-25 report, the 2025-26 one not yet "
+        "published)")
+    assert not [k for k, t in figs.items() if k.endswith(".2025.source") and ("ADR" in t or "decision" in t)]

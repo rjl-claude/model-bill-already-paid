@@ -12,7 +12,9 @@ recover it through the price of power, which the model does not count: that part
    turn-up included, less the alternative's share (1.6.1: the model's balancing lines take that whole share off the
    residual line, so it is counted nowhere else; 1.6.0 took the residual line's share only). The whole charge and the charge less the share are the pinned shared
    cost register's (the series, and the register's own row that takes the share out); the alternative with and
-   without it are Report No. 1's release v4-s43 (its Clock export and its run file).
+   without it are Report No. 1's pinned release (its Clock export and its run file). From 1.8.0 (v4-s47) the share
+   taken off the alternative's grid is the onshore network's alone from 2010, while the charge as paid loses the
+   whole share, so this line's grid part holds the difference too.
 2. The part not paid out of subsidy: that times the share of the year's power made by stations with no subsidy,
    1 - (RO-eligible + CfD + FIT output) / all output (DUKES 6.2, LCCC, Ofgem). The range: every renewable station
    counted as subsidised (low), or FIT left out, as small stations on local wires pay neither charge (high).

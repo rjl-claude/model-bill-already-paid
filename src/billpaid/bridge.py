@@ -2,8 +2,8 @@
 Report No. 2's money paid (gross, scheme by scheme) to Report No. 1's extra cost (net: two whole bills
 compared), every year 2002-2024 and the headline, each step named.
 
-Both ends are frozen: No. 2's lines are the 1.0.0 values of the frozen results file; No. 1's are read from its
-pinned release, the v4-s43 run file (reference/model_pin.yaml: run_file, run_sha256). Nothing is modelled
+No. 2's lines are the figures file's (the frozen results file through the one account, billpaid.account); No. 1's
+are read from its pinned release's run file (reference/model_pin.yaml: run_file, run_sha256). Nothing is modelled
 here: each step is a No. 1 figure less the No. 2 lines it answers to. The keys are listed in docs/figures.md.
 """
 from __future__ import annotations

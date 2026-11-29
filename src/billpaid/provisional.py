@@ -39,12 +39,12 @@ SOURCES = {
             "v4-s43); provisional: before Ofgem's annual reconciliation"),
     "ccl": ("HMRC Environmental Taxes Bulletin, 31 Mar 2026, Table 1b, electricity, calendar 2025 (shared cost "
             "register v4-s43); provisional"),
-    "carbon": ("Report No. 1's release v4-s43, carbon in the wholesale price 2025; provisional there (CPS and "
+    "carbon": ("Report No. 1's release {no1}, carbon in the wholesale price 2025; provisional there (CPS and "
                "UK ETS auction receipts not yet final)"),
     "tnuos": ("NESO final TNUoS reports 2024-25 and 2025-26 (shared cost register v4-s43), above the gas-led "
-              "alternative of Report No. 1's release v4-s43"),
+              "alternative of Report No. 1's release {no1}"),
     "vat": "1.0.0's rule on every line above, the Climate Change Levy apart",
-    "generators_share": ("ADR 0264: the shared cost register's TNUoS and BSUoS 2025 and Report No. 1's release v4-s43 "
+    "generators_share": ("The shared cost register's TNUoS and BSUoS 2025 and Report No. 1's release {no1} "
                          "(the gas-led alternative), times the share of 2025's output with no subsidy (DUKES 2026 "
                          "Table 6.2, LCCC; Feed-in Tariff output for April to December 2025 carried from Ofgem's "
                          "2024-25 report, the 2025-26 one not yet published)"),
@@ -131,7 +131,8 @@ def carbon(run: dict) -> dict[str, float]:
 
 def tnuos_parts(root: Path) -> tuple[dict[int, float], dict[int, float]]:
     """(raw, alternative), £ cash by year: the whole TNUoS charge less the generators' share, as the register
-    holds it for the Clock, and the gas-led alternative's (the engine's GO5, generators' share removed), each
+    holds it for the Clock, and the gas-led alternative's (the engine's GO5, power stations' share removed: from
+    2010 the onshore network's share alone, 1.8.0), each
     read as 1.0.0 reads them (billpaid.register)."""
     return register_line(root, "tnuos"), reg_mod.road_from_engine(root)["tnuos"]["years"]
 
@@ -184,13 +185,13 @@ def build(out: dict, doc: dict, run: dict, root: Path = ROOT) -> None:
     _put(out, doc, "vat", "vat", vat(base, share))
     out[f"vat.domestic_share.{YEAR}"] = share
     out[f"carbon.{YEAR}.basis"] = "modelled"
-    _totals(out)
+    _totals(out, run["meta"]["engine_version"])
 
 
-def _totals(out: dict) -> None:
+def _totals(out: dict, no1: str) -> None:
     """direct, indirect and all for 2025, and all's measured, modelled and estimated parts (each line's basis)."""
     for line, text in SOURCES.items():
-        out[f"{line}.{YEAR}.source"] = text
+        out[f"{line}.{YEAR}.source"] = text.replace("{no1}", no1)   # 1.8.0: the pinned release's name
         for m in MEASURES:
             v = out[f"{line}.{YEAR}.{m}"]
             for key in (f"{out[f'{line}.layer']}.{YEAR}.{m}", f"all.{YEAR}.{m}",
