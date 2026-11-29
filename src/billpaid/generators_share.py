@@ -67,7 +67,11 @@ def offshore_local(root: Path) -> dict[int, float]:
     `stations_share.cells` (£m by charging year, April to March, keyed by the year it starts), a quarter of the
     charging year before and three quarters of its own; nil in a charging year with no cell (none before 2010/11)."""
     _, mp = reg_mod.engine_export(root)
-    cells = reg_mod._run_file(root, mp)["stations_share"]["cells"]
+    run = reg_mod._run_file(root, mp)
+    if "stations_share" not in run:
+        raise ValueError(f"Report No. 1's run file {mp['run_file']} has no stations_share block (before v4-s47): no "
+                         "revenue from offshore local tariffs to read")
+    cells = run["stations_share"]["cells"]
     fy = lambda y: cells[str(y)]["offshore_local"] if str(y) in cells else 0.0  # noqa: E731
     return {y: (0.25 * fy(y - 1) + 0.75 * fy(y)) * 1e6 for y in YEARS}
 

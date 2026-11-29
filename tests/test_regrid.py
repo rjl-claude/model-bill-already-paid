@@ -86,7 +86,14 @@ def test_on_the_v4_s43_pin_the_step_moves_nothing_and_the_figures_are_1_7_0_s(mo
     doc = figures.frozen_results(v43_root)
     assert account.regrid(doc, v43_root) == doc
     monkeypatch.setattr(figures, "_stations_share", lambda out, run, root: None)
-    figs = _build(v43_root)
+    # the generators' share line's named input reads the same block for the revenue from offshore local tariffs; at
+    # its value in force (`in`) that revenue is not in the line's sum, so it is set to nil here and its keys and the
+    # other value's (tests/v1_8_0.py, OFFSHORE_LOCAL, by exact name) are left out like the block's own
+    from billpaid import generators_share
+    assert generators_share.offshore_local_setting(v43_root) == "in"
+    monkeypatch.setattr(generators_share, "offshore_local", lambda root: {y: 0.0 for y in generators_share.YEARS})
+    monkeypatch.setattr(figures, "_no_offshore_local", lambda out, other: None)
+    figs = {k: v for k, v in _build(v43_root).items() if k not in v1_8_0.OFFSHORE_LOCAL}
     assert set(figs) == set(v170)
     assert [k for k in v170 if figs[k] != v170[k]] == ["generators_share.2025.source"]
     assert v170["generators_share.2025.source"] == "ADR 0264: t" + figs["generators_share.2025.source"][1:]
