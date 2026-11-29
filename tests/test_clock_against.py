@@ -62,3 +62,14 @@ def test_the_command_writes_the_page(tmp_path):
     b.write_text(json.dumps(NEW))
     subprocess.run([sys.executable, str(ROOT / "tools/clock_against.py"), str(a), str(b), str(out)], check=True)
     assert out.read_text() == clock_against.report(OLD, NEW)
+
+
+def test_a_line_missing_from_the_new_file_is_listed_and_the_run_rate_is_what_the_clock_adds():
+    """The check of 1.8.0: the loop ran over the new file's lines only, and "the latest year's cost" is not true of
+    VAT, whose run rate is made from the base lines' run rates."""
+    dropped = json.loads(json.dumps(NEW))
+    dropped["model"]["schemes"] = [s for s in dropped["model"]["schemes"] if s["scheme_id"] != "tnuos"]
+    text = clock_against.report(OLD, dropped)
+    assert "| TNUOS (tnuos), not in 1.8.0 | £12.000bn | £0.000bn | −£12.000bn | £1,500.0m | £0.0m | −£1,500.0m |" in text
+    assert "its run rate (what the Clock adds a year, cash)" in text
+    assert "the latest year's cost" not in text

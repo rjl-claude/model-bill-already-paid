@@ -46,7 +46,7 @@ def report(old: dict, new: dict) -> str:
            f"version. Nothing here is the live Clock's figure: it is what a morning's file would show if version {b} "
            "ran in place of version " + a + ".", "",
            "## The lines that move", "",
-           f"Each line's total to date (cash, as paid) and its run rate (the latest year's cost, cash), {a} then {b}.",
+           f"Each line's total to date (cash, as paid) and its run rate (what the Clock adds a year, cash), {a} then {b}.",
            "",
            f"| Line | Total to date, {a} | {b} | Change | Run rate, {a} | {b} | Change |",
            "|---|---|---|---|---|---|---|"]
@@ -59,6 +59,12 @@ def report(old: dict, new: dict) -> str:
             continue
         out.append(f"| {s['label']} ({s['scheme_id']}) | {_bn(c0)} | {_bn(c1)} | {_bn(c1 - c0)} | {_m(r0)} | "
                    f"{_m(r1)} | {_m(r1 - r0)} |")
+    after = {s["scheme_id"] for s in new["model"]["schemes"]}
+    for s in old["model"]["schemes"]:   # a line the new version no longer has
+        if s["scheme_id"] not in after:
+            c0, r0 = s["cumulative_gbp"], s["runrate_gbp_per_year"]
+            out.append(f"| {s['label']} ({s['scheme_id']}), not in {b} | {_bn(c0)} | {_bn(0.0)} | {_bn(-c0)} | "
+                       f"{_m(r0)} | {_m(0.0)} | {_m(-r0)} |")
     out += ["", "## The Clock's total and its counter", "",
             "The direct lines and the indirect lines together, as the Clock adds them.", "",
             f"| Figure | {a} | {b} | Change |", "|---|---|---|---|"]
