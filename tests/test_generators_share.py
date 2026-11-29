@@ -25,12 +25,17 @@ def charges():
     return gs.charges(doc, ROOT)
 
 
-def test_the_grid_share_above_the_alternative_is_report_no_1s_own_figure(charges, no1):
+def test_the_grid_share_above_the_alternative_is_report_no_1s_own_figure_less_the_offshore_local_tariffs(charges, no1):
     """(whole TNUoS - the alternative with the share in) - (TNUoS less the share - the alternative without it): the
-    same, every year 2002-2025, as No. 1's net-zero part of the generators' TNUoS (£m), to a pound."""
+    same, every year 2002-2025, as No. 1's net-zero part of the generators' TNUoS (£m), to a pound, with the input at
+    `in`; in force (`out`, decision 0297) less the revenue from offshore local tariffs (re-typed on purpose: it was
+    No. 1's figure itself)."""
+    doc, _, _ = figures.elexon_record.apply(figures.frozen_results(ROOT), ROOT, figures.LAST_CLOSED_YEAR)
+    kept_in = gs.charges(doc, ROOT, "in")
     for y in YEARS:
-        assert math.isclose(charges[y]["tnuos"], no1["fleet"][str(y)]["gen_nz_charge"]["tnuos_gbp_m"] * 1e6,
-                            abs_tol=1.0), y
+        no1_tnuos = no1["fleet"][str(y)]["gen_nz_charge"]["tnuos_gbp_m"] * 1e6
+        assert math.isclose(kept_in[y]["tnuos"], no1_tnuos, abs_tol=1.0), y
+        assert math.isclose(charges[y]["tnuos"], no1_tnuos - charges[y]["offshore_local"], abs_tol=1.0), y
 
 
 def test_the_balancing_share_is_the_whole_charges_share_above_the_alternative(charges, no1):
@@ -77,11 +82,12 @@ def _grid_change(figs, y, m):
 
 def test_the_grid_part_is_1_6_0s_plus_the_change_in_the_alternative(figs, v160):
     """1.8.0: the alternative's grid loses the onshore network's share alone from 2010 while the charge as paid loses
-    the whole share, so the grid part is 1.6.0's plus the alternative's rise, every year (re-typed on purpose: it
-    was 1.6.0's exactly)."""
+    the whole share, so the grid part is 1.6.0's plus the alternative's rise, every year, less the revenue from
+    offshore local tariffs (decision 0297; re-typed on purpose: it was 1.6.0's exactly, then 1.6.0's plus the rise)."""
     for y in YEARS:
         for m in ("cash", "real"):
-            want = v160[f"generators_share.tnuos.{y}.{m}"] - _grid_change(figs, y, m)
+            want = (v160[f"generators_share.tnuos.{y}.{m}"] - _grid_change(figs, y, m)
+                    - figs[f"generators_share.offshore_local.{y}.{m}"])
             assert figs[f"generators_share.tnuos.{y}.{m}"] == pytest.approx(want, rel=1e-9, abs=1e-3), (y, m)
 
 
@@ -149,11 +155,12 @@ def v160():
 
 
 def test_the_line_is_the_share_above_the_alternative_times_the_unsubsidised_share(figs, no1):
-    """2024 by hand: No. 1's generators' TNUoS £456.41m (BSUoS nil since CMP308) times 1 - (72,260.35 + 31,136.45 +
-    8,062.5) / 286,027.5332, about £278.6m cash. An indirect line, labelled estimated, low confidence."""
+    """2024 by hand: No. 1's generators' TNUoS (BSUoS nil since CMP308) less the revenue from offshore local tariffs
+    (£670.17m, decision 0297; re-typed on purpose: it was No. 1's figure whole) times 1 - (72,260.35 + 31,136.45 +
+    8,062.5) / 286,027.5332, about £68.0m cash. An indirect line, labelled estimated, low confidence."""
     u = 1 - (72260.35 + 31136.45 + 8062.5) / 286027.5332
     assert figs["generators_share.2024.cash"] == pytest.approx(
-        no1["fleet"]["2024"]["gen_nz_charge"]["tnuos_gbp_m"] * 1e6 * u, rel=1e-5)
+        (no1["fleet"]["2024"]["gen_nz_charge"]["tnuos_gbp_m"] - 670.1696531689812) * 1e6 * u, rel=1e-5)
     assert (figs["generators_share.basis"], figs["generators_share.layer"],
             figs["generators_share.confidence"]) == ("estimated", "indirect", "low")
     for y in YEARS:
@@ -179,14 +186,20 @@ def test_the_headline_without_the_line_is_1_5_0s(figs, old):
         assert figs[f"option.no_generators_share.headline.{m}"] == pytest.approx(old[f"all.headline.{m}"] + grid,
                                                                                 rel=1e-12)
         assert figs[f"all.headline.{m}"] > old[f"all.headline.{m}"] + grid + figs[f"generators_share.headline.{m}"] - 1
-        assert figs[f"all.2025.{m}"] > old[f"all.2025.{m}"]
+        # re-typed on purpose (decision 0297): 2025 was higher than 1.5.0's; with the cable charges out it is lower.
+        # It differs from 1.5.0's by the new line, the grid line's change and the VAT's change only
+        lines = ("generators_share", "tnuos", "vat")
+        assert figs[f"all.2025.{m}"] == pytest.approx(old[f"all.2025.{m}"] + figs[f"generators_share.2025.{m}"]
+                                                      + sum(figs[f"{k}.2025.{m}"] - old[f"{k}.2025.{m}"]
+                                                            for k in lines[1:]), rel=1e-12)
 
 
 def test_the_line_has_its_range_and_its_parts(figs, no1):
     """Each year at the low and high unsubsidised share, the headline at each end, and the parts: the generators'
     share above the alternative by charge (TNUoS is No. 1's own figure), the unsubsidised share, the output (GWh).
-    2024 by hand: low 0.495 and high 0.639 of £456.41m."""
-    tn = no1["fleet"]["2024"]["gen_nz_charge"]["tnuos_gbp_m"] * 1e6
+    2024 by hand: low 0.495 and high 0.639 of No. 1's figure less the offshore local tariffs (decision 0297; re-typed on
+    purpose: it was No. 1's figure whole)."""
+    tn = (no1["fleet"]["2024"]["gen_nz_charge"]["tnuos_gbp_m"] - 670.1696531689812) * 1e6
     assert figs["generators_share.tnuos.2024.cash"] == pytest.approx(tn, abs=1.0)
     assert figs["generators_share.range.low.2024.cash"] == pytest.approx(tn * (1 - 144484.73 / 286027.5332), rel=1e-6)
     assert figs["generators_share.range.high.2024.cash"] == pytest.approx(

@@ -15,13 +15,14 @@ recover it through the price of power, which the model does not count: that part
    without it are Report No. 1's pinned release (its Clock export and its run file). From 1.8.0 (v4-s47) the share
    taken off the alternative's grid is the onshore network's alone from 2010, while the charge as paid loses the
    whole share, so this line's grid part holds the difference too.
-   The grid part read two ways, by the named input `offshore_local_tariffs` in reference/generators_share.yaml:
-   `in` (the value in force) keeps in it the revenue from offshore local tariffs, which the register's generators'
-   row holds (NESO counts it inside the revenue recovered from generation); `out` takes that revenue off it, since
-   only offshore wind farms pay those tariffs and each has a subsidy. The revenue each calendar year is the pinned
-   run file's `stations_share.cells` (NESO's printed figure, or 75% of the offshore row where none is printed), a
-   quarter of the charging year before and three quarters of its own. billpaid.figures prints the other value's
-   results beside the line (`option.no_offshore_local.*`).
+   The grid part read two ways, by the named input `offshore_local_tariffs` in reference/generators_share.yaml.
+   The register's generators' row holds the revenue from offshore local tariffs (NESO counts it inside the revenue
+   recovered from generation), which only offshore wind farms pay, for their own links to shore; they are built
+   under the Renewables Obligation or a Contract for Difference. `out` (the value in force, Richard's ruling of 29 Nov
+   2026, report-series ADR 0297) takes that revenue off the grid part; `in` keeps it. The revenue each calendar year
+   is the pinned run file's `stations_share.cells` (NESO's printed figure, or 75% of the offshore row where none is
+   printed), a quarter of the charging year before and three quarters of its own. billpaid.figures prints the line
+   with it kept in beside the line (`option.with_offshore_local.*`).
 2. The part not paid out of subsidy: that times the share of the year's power made by stations with no subsidy,
    1 - (RO-eligible + CfD + FIT output) / all output (DUKES 6.2, LCCC, Ofgem). The range: every renewable station
    counted as subsidised (low), or FIT left out, as small stations on local wires pay neither charge (high).
@@ -51,7 +52,7 @@ def _pin(root: Path) -> dict:
     return yaml.safe_load((root / PIN).read_text())
 
 
-OFFSHORE_LOCAL = ("in", "out")   # the named input's two values; the first is the line as measured in 1.8.0
+OFFSHORE_LOCAL = ("in", "out")   # the named input's two values (in force: reference/generators_share.yaml)
 
 
 def offshore_local_setting(root: Path) -> str:
@@ -203,8 +204,8 @@ def _real(doc: dict, y: int, cash: float) -> float:
 def table(doc: dict, root: Path, offshore_local_tariffs: str | None = None) -> dict[int, dict]:
     """{year: everything the figures file prints of the line}: the share above the alternative (tnuos, bsuos, £
     cash), the output (GWh), the unsubsidised share (central, low, high) and the line at each (£ cash); the revenue
-    from offshore local tariffs and its part at the central unsubsidised share (offshore_local_in_line: what the line
-    holds of it while its grid part keeps it in)."""
+    from offshore local tariffs and that revenue times the central unsubsidised share (offshore_local_unsubsidised:
+    what the line would hold of it, were it kept in the grid part)."""
     c, gen = charges(doc, root, offshore_local_tariffs), generation(doc, root)
     u = unsubsidised_share(gen)
     out = {}
@@ -212,7 +213,7 @@ def table(doc: dict, root: Path, offshore_local_tariffs: str | None = None) -> d
         share = c[y]["tnuos"] + c[y]["bsuos"]
         ends = sorted((share * u[y]["low"], share * u[y]["high"]))   # a year below the alternative is negative
         out[y] = {**c[y], "generation": gen[y], "unsubsidised": u[y],
-                  "offshore_local_in_line": c[y]["offshore_local"] * u[y]["central"],
+                  "offshore_local_unsubsidised": c[y]["offshore_local"] * u[y]["central"],
                   "central": share * u[y]["central"], "low": ends[0], "high": ends[1]}
     return out
 
@@ -260,7 +261,7 @@ def figures(out: dict, doc: dict, t: dict) -> None:
         money = {**{f"{LINE}.{g}": r[g] for g in GRIDS},
                  **{f"{LINE}.range.{b}": r[b] for b in ("low", "high")},
                  f"{LINE}.offshore_local": r["offshore_local"],
-                 f"{LINE}.offshore_local.in_line": r["offshore_local_in_line"]}
+                 f"{LINE}.offshore_local.unsubsidised": r["offshore_local_unsubsidised"]}
         for key, cash in money.items():
             for m, v in (("cash", cash), ("real", deflate(y, cash))):
                 out[f"{key}.{y}.{m}"] = v

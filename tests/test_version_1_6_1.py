@@ -57,9 +57,12 @@ def test_against_1_6_0_only_the_balancing_part_and_what_holds_it_move(figs, v160
 
 def test_the_bridge_step_is_now_only_the_subsidised_stations_part(figs):
     """No. 1's generators' share less the line is the subsidised stations' part of it, every year: the share above
-    the alternative (grid and balancing) times the subsidised share of output."""
+    the alternative (grid and balancing) times the subsidised share of output; from 1.8.0 (decision 0297) plus the
+    revenue from offshore local tariffs, which the line takes off its grid part (re-typed on purpose: it was the
+    subsidised part alone)."""
     for y in range(2002, 2025):
         for m in ("cash", "real"):
             share = figs[f"generators_share.tnuos.{y}.{m}"] + figs[f"generators_share.bsuos.{y}.{m}"]
-            sub = share * (1 - figs[f"generators_share.unsubsidised_share.{y}.central"])
+            sub = (share * (1 - figs[f"generators_share.unsubsidised_share.{y}.central"])
+                   + figs[f"generators_share.offshore_local.{y}.{m}"])
             assert math.isclose(figs[f"bridge.generators_share.{y}.{m}"], sub, rel_tol=1e-9, abs_tol=1.0), (y, m)

@@ -203,8 +203,9 @@ def test_the_2025_total_and_its_measured_modelled_and_estimated_parts(frozen, fi
         assert math.isclose(parts["estimated"], _row(frozen, "constraint_turnup", 2025)[
             "cost_gbp_2024" if m == "real" else "cost_gbp"] + figs[f"generators_share.2025.{m}"], rel_tol=1e-12)
     # 2025 stays out of the headline (ADR 0035, 0226): the 2002-2024 sum (1.6.1: £258.6bn with the generators' share;
-    # 1.8.0: £257.9bn, the grid line on the onshore-only share)
-    assert round(figs["all.headline.real"] / 1e9, 1) == 257.9
+    # 1.8.0: £257.9bn, the grid line on the onshore-only share; then £254.6bn, offshore wind farms' own cable charges
+    # out of the generators' share line, decision 0297, re-typed on purpose)
+    assert round(figs["all.headline.real"] / 1e9, 1) == 254.6
 
 
 def test_each_2025_line_names_its_source(figs):

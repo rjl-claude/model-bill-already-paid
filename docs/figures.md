@@ -121,7 +121,7 @@ The steps, in order:
 | `fit` | NZ3 | `fit` | No. 1 counts by calendar year, No. 2 by scheme year (the same levelisation cost). |
 | `ccl` | NZ8 | `ccl` | No. 2 counts electricity's whole levy (UK). No. 1 counts only what is above the levy at its 2001 rate, which the gas-led alternative would also have paid, Great Britain only. |
 | `vat` | NZ11 − GO7 | `vat` | No. 1 charges 5% on households' share of the extra cost (so on the saving in power too), No. 2 on households' share of the money paid. |
-| `generators_share` (1.6.0) | GEN: the run file's `fleet.<year>.gen_nz_charge.gbp_m` | `generators_share` | No. 1 counts the whole net-zero part of the generators' share, inside its price of power; No. 2 only the part stations with no subsidy pay, so the step is the subsidised stations' part ("Version 1.6.2"). |
+| `generators_share` (1.6.0) | GEN: the run file's `fleet.<year>.gen_nz_charge.gbp_m` | `generators_share` | No. 1 counts the whole net-zero part of the generators' share, inside its price of power; No. 2 only the part stations with no subsidy pay, offshore wind farms' charges for their own links to shore left out, so the step is the subsidised stations' part and those charges ("Version 1.6.2"). |
 | `energy_saving_schemes` | NZ10 | none | Suppliers' energy-saving schemes on electricity bills (EEC to GBIS): No. 1 counts them, No. 2 does not. |
 | `power_before_carbon` | NZ1 − NZ1c − GO1 − GO1k (− GEN from 1.6.0) | none | The cost of power itself, before carbon: actual less the gas-led alternative's. The largest step and a saving in every year but 2008: what the policies took off the price of power, which a gross figure does not net off. |
 
@@ -129,13 +129,13 @@ The headline walk, 2002-2024, as 1.8.0 holds it (£bn; `bridge.<step>.headline.<
 
 | Step | Cash | 2024 prices |
 |---|---|---|
-| `no2_money_paid` | 209.3 | 257.9 |
+| `no2_money_paid` | 206.5 | 254.6 |
 | the five lines counted alike | 0.0 | 0.0 |
 | `ro` | −5.9 | −7.2 |
 | `fit` | −0.4 | −0.4 |
 | `ccl` | −14.5 | −20.0 |
 | `vat` | −1.3 | −1.5 |
-| `generators_share` | 2.7 | 3.2 |
+| `generators_share` | 5.4 | 6.3 |
 | `energy_saving_schemes` | 7.1 | 9.2 |
 | `power_before_carbon` | −86.4 | −100.7 |
 | `no1_extra_cost` | 110.5 | 140.3 |
@@ -418,7 +418,7 @@ Power stations pay part of the grid (TNUoS) and balancing (BSUoS) charges. Up to
 ### The method, step by step
 
 1. **The generators' share of the cost above the gas-led alternative, each year 2002-2025, signed.** It is the line counted with the generators' share in, less the line counted with it out (a year below the alternative stays negative, as the other lines do).
-   - Grid: (the whole TNUoS charge − the alternative's charge with the share in) − (the charge less the share − the alternative's charge less the share). The whole charge is the shared cost register's TNUOS series; the charge less the share is what the model already counts (the register's own row `rb.TNUOS.generators_share_out` taken off). The alternative with the share in is Report No. 1's Clock export (`grid`); without it, its run file (GO5), which from 1.8.0 (v4-s47) takes off the onshore network's share alone from 2010, while the charge as paid loses the whole share: so the grid part also holds the revenue from offshore local tariffs, which only offshore wind farms pay for their own links to shore. That revenue is a named input of the line (`offshore_local_tariffs` in `reference/generators_share.yaml`): in force, it stays in the grid part; the other value takes it off before step 2, and its figures are printed beside the line ("Version 1.8.0", "The grid part's offshore local tariffs"). With it in, the grid part equals Report No. 1's own figure for the net-zero part of the generators' TNUoS (`fleet.<year>.gen_nz_charge.tnuos_gbp_m`) to the pound, every year (tested).
+   - Grid: (the whole TNUoS charge − the alternative's charge with the share in) − (the charge less the share − the alternative's charge less the share). The whole charge is the shared cost register's TNUOS series; the charge less the share is what the model already counts (the register's own row `rb.TNUOS.generators_share_out` taken off). The alternative with the share in is Report No. 1's Clock export (`grid`); without it, its run file (GO5), which from 1.8.0 (v4-s47) takes off the onshore network's share alone from 2010, while the charge as paid loses the whole share: so the share above the alternative also holds the revenue from offshore local tariffs, which only offshore wind farms pay for their own links to shore. From 1.8.0 that revenue is taken off the grid part before step 2 (a named input of the line, `offshore_local_tariffs` in `reference/generators_share.yaml`; the line with it kept in is printed beside it: "Version 1.8.0", "The grid part's offshore local tariffs"). The grid part is then Report No. 1's own figure less that revenue, every year (tested); with it kept in, the grid part equals Report No. 1's own figure for the net-zero part of the generators' TNUoS (`fleet.<year>.gen_nz_charge.tnuos_gbp_m`) to the pound, every year (tested).
    - Balancing: the generators' share of the **whole** BSUoS charge above the alternative, switch-off payments and turn-up included. The share of the charge generators paid (the register's row `rb.BSUOS.generators_share_out` over the BSUOS series: 50% to 2012, falling to 47% in 2021-22, nil from April 2023 under CMP308) times the whole charge, less the alternative's share (Clock export `balancing` less run file GO4). The model's balancing lines (switch-off payments, turn-up and the BSUoS line) count the whole charge less the generators' whole share, so this part is counted nowhere else, and switch-off payments and turn-up stay counted once, in their own lines. It equals Report No. 1's own figure (`gen_nz_charge.bsuos_gbp_m`) to the pound, every year; the three balancing lines plus this part, after the subsidised part is taken off, equal the whole charge above the alternative less only the subsidised stations' part (both tested).
 2. **The part not paid out of subsidy.** Each year's figure times the share of that year's power from stations with no subsidy: 1 − (output eligible for the RO + CfD output + Feed-in Tariff output) ÷ all output.
    - RO and all output: DESNZ, DUKES 2026, Table 6.2, the rows "Total generation from sources eligible for the Renewable Obligation" and "Total electricity generation", GWh, calendar years (saved as `reference/sources/desnz-dukes-2026-table-6.2.xlsx`, pinned in `reference/generators_share.yaml`). The table's note on the RO row (note 12) says only "See the Renewables methodology note for the definition and the coverage"; the model takes the row as its label gives it.
@@ -449,32 +449,32 @@ A range on capacity rather than output (TNUoS is charged mostly on capacity) was
 | 2007 | 49.0 | 37.8 | 0.950 / 0.960 / 0.960 | 83.3 | 131.6 / 132.9 / 132.9 |
 | 2008 | 60.4 | 40.8 | 0.944 / 0.954 / 0.954 | 96.5 | 147.1 / 148.7 / 148.7 |
 | 2009 | 68.8 | 121.8 | 0.933 / 0.944 / 0.944 | 180.0 | 268.9 / 272.1 / 272.1 |
-| 2010 | 78.3 | -0.7 | 0.931 / 0.940 / 0.940 | 73.0 | 106.7 / 107.7 / 107.7 |
-| 2011 | 122.4 | -3.2 | 0.904 / 0.915 / 0.916 | 109.1 | 153.0 / 154.9 / 155.1 |
-| 2012 | 168.1 | -34.9 | 0.887 / 0.895 / 0.898 | 119.2 | 163.5 / 165.0 / 165.7 |
-| 2013 | 225.7 | -38.5 | 0.851 / 0.861 / 0.867 | 161.1 | 215.8 / 218.1 / 219.8 |
-| 2014 | 298.0 | 65.6 | 0.809 / 0.819 / 0.830 | 298.0 | 392.7 / 397.6 / 402.6 |
-| 2015 | 321.9 | 111.2 | 0.754 / 0.784 / 0.799 | 339.6 | 434.0 / 451.3 / 460.0 |
-| 2016 | 289.6 | 269.6 | 0.755 / 0.785 / 0.806 | 439.0 | 555.8 / 577.7 / 592.9 |
-| 2017 | 259.3 | 221.0 | 0.708 / 0.743 / 0.767 | 357.0 | 435.9 / 457.9 / 472.8 |
-| 2018 | 271.8 | 166.9 | 0.670 / 0.708 / 0.733 | 310.4 | 368.5 / 389.2 / 403.1 |
-| 2019 | 303.3 | 356.3 | 0.634 / 0.679 / 0.706 | 447.5 | 515.5 / 551.7 / 574.0 |
-| 2020 | 326.6 | 631.8 | 0.569 / 0.624 / 0.654 | 598.5 | 666.0 / 730.4 / 764.8 |
-| 2021 | 473.7 | 627.4 | 0.602 / 0.654 / 0.680 | 719.8 | 789.6 / 857.2 / 892.2 |
-| 2022 | 553.3 | 869.9 | 0.584 / 0.658 / 0.685 | 936.3 | 916.1 / 1032.7 / 1074.5 |
-| 2023 | 693.1 | 309.0 | 0.533 / 0.636 / 0.664 | 636.9 | 552.0 / 658.2 / 688.1 |
-| 2024 | 781.6 | 0.0 | 0.495 / 0.610 / 0.639 | 477.0 | 386.8 / 477.0 / 499.1 |
-| 2025 (provisional) | 878.2 | 0.0 | 0.479 / 0.590 / 0.617 | 518.3 | 405.0 / 499.1 / 522.1 |
+| 2010 | 69.9 | -0.7 | 0.931 / 0.940 / 0.940 | 65.1 | 95.1 / 96.0 / 96.0 |
+| 2011 | 63.4 | -3.2 | 0.904 / 0.915 / 0.916 | 55.0 | 77.2 / 78.1 / 78.2 |
+| 2012 | 90.9 | -34.9 | 0.887 / 0.895 / 0.898 | 50.1 | 68.7 / 69.3 / 69.6 |
+| 2013 | 108.0 | -38.5 | 0.851 / 0.861 / 0.867 | 59.8 | 80.1 / 80.9 / 81.6 |
+| 2014 | 145.3 | 65.6 | 0.809 / 0.819 / 0.830 | 172.8 | 227.7 / 230.6 / 233.5 |
+| 2015 | 142.0 | 111.2 | 0.754 / 0.784 / 0.799 | 198.5 | 253.7 / 263.8 / 268.9 |
+| 2016 | 92.5 | 269.6 | 0.755 / 0.785 / 0.806 | 284.3 | 359.9 / 374.1 / 383.9 |
+| 2017 | 52.7 | 221.0 | 0.708 / 0.743 / 0.767 | 203.5 | 248.5 / 261.0 / 269.4 |
+| 2018 | 40.8 | 166.9 | 0.670 / 0.708 / 0.733 | 147.0 | 174.5 / 184.3 / 190.9 |
+| 2019 | 26.9 | 356.3 | 0.634 / 0.679 / 0.706 | 260.0 | 299.5 / 320.5 / 333.5 |
+| 2020 | 11.7 | 631.8 | 0.569 / 0.624 / 0.654 | 401.8 | 447.1 / 490.4 / 513.5 |
+| 2021 | 75.8 | 627.4 | 0.602 / 0.654 / 0.680 | 459.7 | 504.3 / 547.4 / 569.9 |
+| 2022 | 106.2 | 869.9 | 0.584 / 0.658 / 0.685 | 642.2 | 628.3 / 708.2 / 736.9 |
+| 2023 | 129.9 | 309.0 | 0.533 / 0.636 / 0.664 | 279.0 | 241.8 / 288.3 / 301.4 |
+| 2024 | 111.5 | 0.0 | 0.495 / 0.610 / 0.639 | 68.0 | 55.2 / 68.0 / 71.2 |
+| 2025 (provisional) | 138.0 | 0.0 | 0.479 / 0.590 / 0.617 | 81.4 | 63.6 / 78.4 / 82.0 |
 
 The generators' share of BSUoS is nil from April 2023 (CMP308), so 2024 and 2025 have a grid part only.
 
-**The total, 2002-2024** (1.8.0): £6.39bn cash, £7.79bn in 2024 prices (`generators_share.headline.<m>`). Grid part £5.39bn cash, £6.50bn in 2024 prices; balancing part £3.71bn cash, £4.46bn in 2024 prices, both before the subsidised part is taken off. Range £7.21bn to £8.04bn in 2024 prices (£5.88bn to £6.60bn cash). The headline is £257.9bn in 2024 prices (1.5.0: £252.4bn) and £209.3bn cash (1.5.0: £204.9bn). Per household in Great Britain, year by year, £9,562 (1.5.0: £9,358); on households' own bills £3,414 (1.5.0: £3,335). 2025 (provisional): £518.3m cash. (These figures are tested against their keys.)
+**The total, 2002-2024** (1.8.0): £3.71bn cash, £4.63bn in 2024 prices (`generators_share.headline.<m>`). Grid part £1.49bn cash, £1.94bn in 2024 prices; balancing part £3.71bn cash, £4.46bn in 2024 prices, both before the subsidised part is taken off. Range £4.32bn to £4.77bn in 2024 prices (£3.45bn to £3.83bn cash). The headline is £254.6bn in 2024 prices (1.5.0: £252.4bn) and £206.5bn cash (1.5.0: £204.9bn). Per household in Great Britain, year by year, £9,442 (1.5.0: £9,358); on households' own bills £3,369 (1.5.0: £3,335). 2025 (provisional): £81.4m cash. (These figures are tested against their keys.)
 
-**Against Report No. 1.** Before the subsidised part is taken off, the generators' share above the alternative is £10.96bn in 2024 prices (£9.10bn cash): exactly Report No. 1's own figure for the net-zero part of the generators' share. The line is £7.79bn. The only gap is the part paid by stations with a subsidy, £3.17bn in 2024 prices (£2.71bn cash), which the line leaves out because the subsidies are counted. (Tested against their keys.)
+**Against Report No. 1.** Report No. 1's own figure for the net-zero part of the generators' share is £10.96bn in 2024 prices (£9.10bn cash). It holds the revenue from offshore local tariffs, £4.56bn in 2024 prices (£3.90bn cash), which this line takes off its grid part: before the subsidised part is taken off, the generators' share above the alternative the line counts is £6.40bn in 2024 prices (£5.20bn cash), Report No. 1's figure less that revenue. The line is £4.63bn. The gap to Report No. 1, £6.33bn in 2024 prices (£5.39bn cash), is that revenue and the part paid by stations with a subsidy, £1.77bn in 2024 prices (£1.49bn cash), which the line leaves out because the subsidies are counted. (Tested against their keys.)
 
 ### The bridge
 
-The step `generators_share`, kind `counted_differently`: No. 1's net-zero part of the generators' share (its run file's `fleet.<year>.gen_nz_charge.gbp_m`) less this line, which is the subsidised stations' part (tested every year). The power step (`power_before_carbon`) leaves that part of No. 1's price of power out (NZ1 − NZ1c − GO1 − GO1k − GEN), and its label says so. The walk still adds up to a tenth of a penny every year (tested). `bridge.no2_money_paid` and `bridge.vat` move with the new line and its VAT.
+The step `generators_share`, kind `counted_differently`: No. 1's net-zero part of the generators' share (its run file's `fleet.<year>.gen_nz_charge.gbp_m`) less this line, which is the subsidised stations' part and the revenue from offshore local tariffs (tested every year). The power step (`power_before_carbon`) leaves that part of No. 1's price of power out (NZ1 − NZ1c − GO1 − GO1k − GEN), and its label says so. The walk still adds up to a tenth of a penny every year (tested). `bridge.no2_money_paid` and `bridge.vat` move with the new line and its VAT.
 
 ### The keys
 
@@ -492,14 +492,15 @@ No 1.5.0 key is dropped. 407 values move, all because they hold the new line or 
 
 - **"Paid out of subsidy income" is a simplification.** Subsidised stations also earn from the market, so part of their share may be recovered through the price of power. The line leaves the whole of their share out.
 - **The share is spread by output, not by capacity or zone.** A subsidised and an unsubsidised station are taken to pay the same per unit of output. In fact TNUoS is charged mostly on capacity and differs by zone (northern wind pays most, southern plant less or a negative charge), which would probably make the unsubsidised part of the grid share smaller. The range does not cover this: it is a guide, not a bound.
-- **UK output stands for Great Britain.** DUKES counts the UK; the charges are Great Britain's. Northern Ireland is about 2.5% of UK output; taking it out would raise the line by about £10-20m over 2002-2024 on 1.6.1's line of £6.10bn in 2024 prices (the checker's estimate, not computed from a saved source); if it grows with the line, about £13-26m on this one.
-- **Feed-in Tariff output of 2010-2014 may also sit inside DUKES's RO row.** In 2013 and 2014 all renewables less the RO row equals large hydro plus energy from waste exactly, which suggests the row then counted by technology and may hold FIT output too, which the line then counts again as subsidised. If so the line is too small by about £7.7m in 2024 prices (FIT output over all output, times the share above the alternative, 2010-2014; 1.6.1 to 1.7.0: £5.9m).
+- **UK output stands for Great Britain.** DUKES counts the UK; the charges are Great Britain's. Northern Ireland is about 2.5% of UK output; taking it out would raise the line by about £10-20m over 2002-2024 on 1.6.1's line of £6.10bn in 2024 prices (the checker's estimate, not computed from a saved source); if it grows with the line, about £8-15m on this one.
+- **Feed-in Tariff output of 2010-2014 may also sit inside DUKES's RO row.** In 2013 and 2014 all renewables less the RO row equals large hydro plus energy from waste exactly, which suggests the row then counted by technology and may hold FIT output too, which the line then counts again as subsidised. If so the line is too small by about £4.0m in 2024 prices (FIT output over all output, times the share above the alternative, 2010-2014; 1.6.1 to 1.7.0: £5.9m).
 - Every unsubsidised station is taken to get its share back through the price of power in full.
+- **Offshore wind farms' charges for their own links to shore are taken off whole.** The farms are built under the Renewables Obligation or a Contract for Difference. Whether any paid these charges in a spell before its contract started, when it drew no subsidy, is not checked; the share of output with no subsidy would count such a spell's output as unsubsidised, so the line may be a little too small.
 - A station on two schemes (an RO phase and a CfD extension, say) is metered separately, so no output is counted twice.
 - 2025: FIT output for April to December carries 2024-25's (Ofgem's 2025-26 report is not yet published); DUKES 2026's 2025 figures and LCCC's 2025 settlement are used as they stand. 2025 is provisional and never in the headline.
 - The Clock's results file carries the line from 1.7.0, through the same account as the paper's figures file ("Version 1.7.0").
 
-## Version 1.8.0: power stations' share taken off the gas-led alternative's grid for the onshore network only
+## Version 1.8.0: power stations' share taken off the gas-led alternative's grid for the onshore network only, and offshore wind farms' own cable charges out of the generators' share line
 
 ### What was wrong
 
@@ -513,9 +514,9 @@ The figures file is built from the frozen 9 Nov results file, whose grid years 2
 
 ### What moves
 
-The grid line falls and the gas-led alternative's grid rises by the same amount each year from 2010; the generators' share line rises, because the charge as paid still loses the whole share; VAT, the totals and everything made from them follow. Every key that moves, and its value, is listed in `docs/1.8.0-against-1.7.0.md`; `tests/v1_8_0.py` names them, by exact name, and `tests/test_version_1_8_0.py` holds each to the value it was measured at before the release, and every other key to 1.7.0's. Besides those: the release the bridge reads (`bridge.no1.version`, `bridge.no1.sha256`), the three 2025 sources that name it, and 16 keys that differ from 1.7.0's in the last binary digits only, where Report No. 1's lines they are made from move and cancel (the power step in seven years, and the case with no grid and balancing counted; a relative 1e-15).
+Two things change. First, the grid line falls and the gas-led alternative's grid rises by the same amount each year from 2010; the generators' share above the alternative rises with it, because the charge as paid still loses the whole share. Second, the revenue from offshore local tariffs is taken off the generators' share line's grid part ("The grid part's offshore local tariffs", below), so the line falls below 1.7.0's. VAT, the totals and everything made from them follow both. Every key that moves, and its value, is listed in `docs/1.8.0-against-1.7.0.md`; `tests/v1_8_0.py` names them, by exact name, and `tests/test_version_1_8_0.py` holds each to the value it was measured at before the release (for the second change, the value the build measured with the input at `out`, or a sum from the keys), and every other key to 1.7.0's. Besides those: the release the bridge reads (`bridge.no1.version`, `bridge.no1.sha256`), the three 2025 sources that name it, and 16 keys that differ from 1.7.0's in the last binary digits only, where Report No. 1's lines they are made from move and cancel (the power step in seven years, and the case with no grid and balancing counted; a relative 1e-15).
 
-The sizes, 2002-2024 in 2024 prices (tested against their keys): the headline £258.6bn to £257.9bn; the grid line £14.6bn to £12.1bn (`tnuos.headline.real`); the generators' share £6.1bn to £7.8bn; Report No. 1's extra cost at the bridge's end stays £140.3bn to a tenth of a billion (it falls by £1.7m). 2025 (provisional): the grid line £1,802.8m to £1,488.1m, the generators' share £313.4m to £499.1m, all lines £24.28bn to £24.15bn.
+The sizes, 2002-2024 in 2024 prices (tested against their keys): the headline £258.6bn to £254.6bn; the grid line £14.6bn to £12.1bn (`tnuos.headline.real`); the generators' share £6.1bn to £4.6bn (with the revenue from offshore local tariffs kept in, it would be £7.8bn); Report No. 1's extra cost at the bridge's end stays £140.3bn to a tenth of a billion (it falls by £1.7m). 2025 (provisional): the grid line £1,802.8m to £1,488.1m, the generators' share £313.4m to £78.4m, all lines £24.28bn to £23.72bn.
 
 ### The keys
 
@@ -529,27 +530,27 @@ The sizes, 2002-2024 in 2024 prices (tested against their keys): the headline £
 
 Each is read from the pinned run file's `stations_share` block, but the share off the charge as paid, read from the pinned register (tested: its row over the charge, every year); the share-included grid of Report No. 1's Clock export times one less the printed share is the alternative the grid line uses, every year (tested). There is no `tnuos.<year>.basis` key: the headline's measured, modelled and estimated parts read each line's basis by year, and the grid line's is modelled.
 
-### The grid part's offshore local tariffs: the line built two ways
+### The grid part's offshore local tariffs: taken off the line
 
-The generators' share line's grid part is power stations' share of the charge as paid less the gas-led alternative's. The charge as paid loses the whole share, and power stations' part of it holds the revenue from offshore local tariffs: NESO counts that revenue inside the revenue recovered from generation. Only offshore wind farms pay those tariffs, for their own links to shore, and every one of them has a subsidy. From 1.8.0 the alternative loses the onshore share only, so the grid part now holds that revenue in full, and step 2 counts the share of it that matches the output of stations with no subsidy as if they had paid it and passed it on.
+The generators' share line's grid part is power stations' share of the charge as paid less the gas-led alternative's. The charge as paid loses the whole share, and power stations' part of it holds the revenue from offshore local tariffs: NESO counts that revenue inside the revenue recovered from generation. Only offshore wind farms pay those tariffs, for their own links to shore, and they are built under the Renewables Obligation or a Contract for Difference. From 1.8.0 the alternative loses the onshore share only, so the share above the alternative holds that revenue in full; left in, step 2 would count the part of it that matches the output of stations with no subsidy as if they had paid it and passed it on.
 
-The line is built both ways, by a named input in its pinned file (`offshore_local_tariffs` in `reference/generators_share.yaml`):
+So from 1.8.0 that revenue is taken off the grid part before the share of output with no subsidy is applied. It is a named input of the line, with two values, both built and tested (`offshore_local_tariffs` in `reference/generators_share.yaml`):
 
-- `in`, the value in force: the revenue stays in the grid part. Every figure of the line, and everything made from it, is at this value.
-- `out`: the revenue is taken off the grid part before the share of output with no subsidy is applied. Its figures are printed beside the line, each the whole model's own figure at that value (tested: switching the input gives them exactly).
+- `out`, the value in force: the revenue is taken off the grid part. Every figure of the line, and everything made from it, is at this value.
+- `in`: the revenue stays in the grid part, the line as first measured for 1.8.0. Its figures are printed beside the line, each the whole model's own figure at that value (tested: the model built at `in` gives them exactly).
 
 The revenue each calendar year is Report No. 1's run file's `stations_share.cells` (NESO's printed revenue from offshore local tariffs by charging year, or 75% of the offshore revenue in the four charging years that do not print it), a quarter of the charging year before and three quarters of its own, as the charge as paid loses its share.
 
 - `generators_share.offshore_local.<year>.<m>`, `generators_share.offshore_local.headline.<m>`: that revenue, 2002-2025 (nil before 2010).
-- `generators_share.offshore_local.in_line.<year>.<m>`, `generators_share.offshore_local.in_line.headline.<m>`: that revenue times the share of output with no subsidy (central): the part of it inside the line at `in`.
-- `option.no_offshore_local.generators_share.<year>.<m>`, `option.no_offshore_local.generators_share.headline.<m>`: the line at `out`, 2002-2025 and 2002-2024.
-- `option.no_offshore_local.generators_share.range.<bound>.headline.<m>`: its range.
-- `option.no_offshore_local.vat.<year>.<m>`, `option.no_offshore_local.vat.headline.<m>`: the VAT line with it.
-- `option.no_offshore_local.headline.<m>`: the headline with it and its VAT.
-- `option.no_offshore_local.per_household.year_by_year.headline.real`: per household, 2002-2024 added up.
-- `option.no_offshore_local.bridge.generators_share.headline.<m>`: the bridge's generators' share step with it.
+- `generators_share.offshore_local.unsubsidised.<year>.<m>`, `generators_share.offshore_local.unsubsidised.headline.<m>`: that revenue times the share of output with no subsidy (central): what the line would hold of it, were it kept in.
+- `option.with_offshore_local.generators_share.<year>.<m>`, `option.with_offshore_local.generators_share.headline.<m>`: the line at `in`, 2002-2025 and 2002-2024.
+- `option.with_offshore_local.generators_share.range.<bound>.headline.<m>`: its range.
+- `option.with_offshore_local.vat.<year>.<m>`, `option.with_offshore_local.vat.headline.<m>`: the VAT line with it.
+- `option.with_offshore_local.headline.<m>`: the headline with it and its VAT.
+- `option.with_offshore_local.per_household.year_by_year.headline.real`: per household, 2002-2024 added up.
+- `option.with_offshore_local.bridge.generators_share.headline.<m>`: the bridge's generators' share step with it.
 
-The limits under "Version 1.6.2" are sized at `in`.
+The limits under "Version 1.6.2" are sized at `out`.
 
 ### The Clock
 

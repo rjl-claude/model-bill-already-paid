@@ -160,9 +160,11 @@ def test_the_2024_price_headline_is_the_worked_figure(figs):
     # 1.4.0, is £125.86bn and prints £125.9bn; indirect, £126.60bn, is £126.55bn and still prints £126.6bn
     assert round(figs["direct.headline.real"] / 1e9, 1) == 125.9
     # 1.6.1: the generators' share, £6.10bn, and its VAT, £0.11bn, join the indirect layer: £132.8bn and £258.6bn
-    # 1.8.0: the grid line on the onshore-only share, the generators' share up: £132.0bn and £257.9bn
-    assert round(figs["indirect.headline.real"] / 1e9, 1) == 132.0
-    assert round(figs["all.headline.real"] / 1e9, 1) == 257.9
+    # 1.8.0: the grid line on the onshore-only share, the generators' share up: £132.0bn and £257.9bn; then offshore
+    # wind farms' own cable charges out of the generators' share line (decision 0297; re-typed on purpose from those):
+    # £128.8bn and £254.6bn
+    assert round(figs["indirect.headline.real"] / 1e9, 1) == 128.8
+    assert round(figs["all.headline.real"] / 1e9, 1) == 254.6
 
 
 def _cpih(doc):

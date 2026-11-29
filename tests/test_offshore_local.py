@@ -4,10 +4,12 @@
 The line's grid part is the generators' share of the charge as paid (the shared cost register's row, which holds the
 revenue from offshore local tariffs: NESO's tariff documents count it inside the revenue recovered from generation)
 less the gas-led alternative's (the onshore network's share), times the share of output from stations with no
-subsidy. Only offshore wind farms pay offshore local tariffs, and each has a subsidy.
-- `in` (the value in force, the line as measured and ruled): the tariffs stay in the grid part.
-- `out`: they are taken off the grid part before the unsubsidised share is applied.
-The value in force moves no figure; the other value's results are new keys, `option.no_offshore_local.*`.
+subsidy. Only offshore wind farms pay offshore local tariffs, and they are built under the Renewables Obligation or a
+Contract for Difference.
+- `out` (the value in force: Richard's ruling "b", report-series decision 0297): the tariffs are taken off the grid
+  part before the unsubsidised share is applied.
+- `in` (the line as first measured for 1.8.0): they stay in the grid part; its results are the option keys
+  `option.with_offshore_local.*`.
 
 Hand values (lessons log 64), worked from the saved files, not the model's code, £m cash:
 - the register's `rb.TNUOS.generators_share_out` (v4-s43 register CSV): 2016 492.975, 2024 1,029.4257470576522,
@@ -44,42 +46,46 @@ def figs():
     return figures.build(figures.frozen_results(ROOT), bridge.no1_release(ROOT))
 
 
-def test_the_input_in_force_keeps_the_tariffs_in():
-    assert gs.offshore_local_setting(ROOT) == "in"
+def test_the_input_in_force_takes_the_tariffs_out():
+    # re-typed on purpose (decision 0297): it was "in"
+    assert gs.offshore_local_setting(ROOT) == "out"
     assert gs.OFFSHORE_LOCAL == ("in", "out")
 
 
 def test_each_value_gives_the_hand_values(figs):
     for y, (olt, line_in, line_out, inside) in HAND.items():
         assert figs[f"generators_share.offshore_local.{y}.cash"] == pytest.approx(olt * 1e6, rel=1e-12), y
-        assert figs[f"generators_share.{y}.cash"] == pytest.approx(line_in * 1e6, rel=1e-9), y
-        assert figs[f"option.no_offshore_local.generators_share.{y}.cash"] == pytest.approx(line_out * 1e6,
-                                                                                           rel=1e-9), y
-        assert figs[f"generators_share.offshore_local.in_line.{y}.cash"] == pytest.approx(inside * 1e6, rel=1e-9), y
+        # re-typed on purpose (decision 0297): the line in force is `out`, the option `in` (they were the other way)
+        assert figs[f"generators_share.{y}.cash"] == pytest.approx(line_out * 1e6, rel=1e-9), y
+        assert figs[f"option.with_offshore_local.generators_share.{y}.cash"] == pytest.approx(line_in * 1e6,
+                                                                                             rel=1e-9), y
+        assert figs[f"generators_share.offshore_local.unsubsidised.{y}.cash"] == pytest.approx(inside * 1e6,
+                                                                                              rel=1e-9), y
 
 
 def _switched(tmp_path, value):
-    """A root whose pinned file differs from the repository's in the one line of the input."""
+    """A root whose pinned file differs from the repository's in the input's value only."""
     from tests import roots
     text = (ROOT / gs.PIN).read_text()
-    assert text.count("\noffshore_local_tariffs: in\n") == 1
-    return roots.with_pin(tmp_path / "root", {gs.PIN: text.replace("\noffshore_local_tariffs: in\n",
+    assert text.count("\noffshore_local_tariffs: out\n") == 1
+    return roots.with_pin(tmp_path / "root", {gs.PIN: text.replace("\noffshore_local_tariffs: out\n",
                                                                      f"\noffshore_local_tariffs: {value}\n").encode()})
 
 
-def test_switching_the_value_in_force_is_one_line_and_gives_the_other_values_figures(figs, tmp_path):
-    """With the input switched to `out`, the line, its range, the VAT, the headline, per household and the bridge's
-    step are the `option.no_offshore_local.*` figures of the value in force, exactly."""
-    root = _switched(tmp_path, "out")
-    assert gs.offshore_local_setting(root) == "out"
+def test_the_model_at_in_gives_the_option_s_figures(figs, tmp_path):
+    """With the input at `in`, the line, its range, the VAT, the headline, per household and the bridge's step are
+    the `option.with_offshore_local.*` figures of the value in force, exactly (re-typed on purpose, decision 0297: the
+    switch was to `out` and the option `option.no_offshore_local.*`)."""
+    root = _switched(tmp_path, "in")
+    assert gs.offshore_local_setting(root) == "in"
     other = figures.build(figures.frozen_results(ROOT), bridge.no1_release(root), root)
-    named = [k for k in figs if k.startswith("option.no_offshore_local.")]
+    named = [k for k in figs if k.startswith("option.with_offshore_local.")]
     assert len(named) == 109   # the line and VAT 2002-2025 and 2002-2024 (100), range 4, bridge 2, per household 1, headline 2
     for k in named:
-        own = k.removeprefix("option.no_offshore_local.")
+        own = k.removeprefix("option.with_offshore_local.")
         assert other[own if own not in ("headline.cash", "headline.real") else f"all.{own}"] == figs[k], k
-    for y, (_, _, line_out, _) in HAND.items():
-        assert other[f"generators_share.{y}.cash"] == pytest.approx(line_out * 1e6, rel=1e-9), y
+    for y, (_, line_in, _, _) in HAND.items():
+        assert other[f"generators_share.{y}.cash"] == pytest.approx(line_in * 1e6, rel=1e-9), y
 
 
 def test_any_other_value_is_refused(tmp_path):
@@ -88,16 +94,27 @@ def test_any_other_value_is_refused(tmp_path):
         gs.offshore_local_setting(root)
 
 
-def test_the_changelog_s_figures_for_the_other_value_are_its_keys(figs):
+def test_the_changelog_s_figures_are_their_keys(figs):
+    """The 1.8.0 entry's figures for the two changes against 1.7.0, and the reading with the tariffs kept in."""
+    import json
+    import subprocess
+    old = json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.7.0:results/figures.json"],
+                                    capture_output=True, check=True).stdout)["figures"]
     text = (ROOT / "CHANGELOG.md").read_text()
-    no = "option.no_offshore_local."
-    bn = lambda k: f"£{figs[k] / 1e9:,.2f}bn"  # noqa: E731
-    for words in (f"the generators' share line {bn(no + 'generators_share.headline.real')} "
-                  f"(cash {bn(no + 'generators_share.headline.cash')}), "
-                  f"2025 £{figs[no + 'generators_share.2025.real'] / 1e6:,.1f}m",
-                  f"the headline {bn(no + 'headline.real')} (cash {bn(no + 'headline.cash')})",
-                  f"per household £{figs[no + 'per_household.year_by_year.headline.real']:,.0f}",
-                  f"the bridge's generators' share step {bn(no + 'bridge.generators_share.headline.real')}",
-                  f"inside the line in force is {bn('generators_share.offshore_local.in_line.headline.real')} "
-                  f"(cash {bn('generators_share.offshore_local.in_line.headline.cash')})"):
+    w = "option.with_offshore_local."
+    bn = lambda f, k: f"£{f[k] / 1e9:,.2f}bn"  # noqa: E731
+    m = lambda f, k: f"£{f[k] / 1e6:,.1f}m"  # noqa: E731
+    for words in (f"the bill already paid {bn(old, 'all.headline.real')} to {bn(figs, 'all.headline.real')}",
+                  f"(cash {bn(old, 'all.headline.cash')} to {bn(figs, 'all.headline.cash')})",
+                  f"the generators' share line {bn(old, 'generators_share.headline.real')} to "
+                  f"{bn(figs, 'generators_share.headline.real')}",
+                  f"2025 {m(old, 'generators_share.2025.real')} to {m(figs, 'generators_share.2025.real')}",
+                  f"the grid line {bn(old, 'tnuos.headline.real')} to {bn(figs, 'tnuos.headline.real')}",
+                  f"per household, year by year, £{old['per_household.year_by_year.headline.real']:,.0f} to "
+                  f"£{figs['per_household.year_by_year.headline.real']:,.0f}",
+                  f"the bridge's generators' share step {bn(old, 'bridge.generators_share.headline.real')} to "
+                  f"{bn(figs, 'bridge.generators_share.headline.real')}",
+                  f"offshore local tariffs, {bn(figs, 'generators_share.offshore_local.headline.real')}",
+                  f"kept in: the line {bn(figs, w + 'generators_share.headline.real')}, 2025 "
+                  f"{m(figs, w + 'generators_share.2025.real')}, the headline {bn(figs, w + 'headline.real')}"):
         assert words in text, words

@@ -52,8 +52,10 @@ def test_m2_the_headline_range_from_the_three_estimated_lines_each_changed_on_it
         hi = figs[f"all.headline.{m}"] + figs[f"carbon.range.high.headline.{m}"] - figs[f"carbon.headline.{m}"]
         if m == "real":
             # 1.6.1: the headline is £6.22bn higher (the generators' share and its VAT), so £253.9bn to £264.0bn;
-            # 1.8.0: £0.77bn lower (the grid line on the onshore-only share), so £253.1bn to £263.3bn
-            assert round(lo / 1e9, 1) == 253.1 and round(hi / 1e9, 1) == 263.3
+            # 1.8.0: £0.77bn lower (the grid line on the onshore-only share), so £253.1bn to £263.3bn; then £3.22bn
+            # lower (offshore wind farms' own cable charges out of the generators' share line, decision 0297;
+            # re-typed on purpose), so £249.9bn to £260.0bn
+            assert round(lo / 1e9, 1) == 249.9 and round(hi / 1e9, 1) == 260.0
         # the Capacity Market's low share, changed alone, moves the headline less than early carbon prices
         assert figs[f"capacity_market.range.low.headline.{m}"] - figs[f"capacity_market.headline.{m}"] > (
             lo - figs[f"all.headline.{m}"])

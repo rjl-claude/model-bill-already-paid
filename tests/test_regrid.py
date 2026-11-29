@@ -86,13 +86,15 @@ def test_on_the_v4_s43_pin_the_step_moves_nothing_and_the_figures_are_1_7_0_s(mo
     doc = figures.frozen_results(v43_root)
     assert account.regrid(doc, v43_root) == doc
     monkeypatch.setattr(figures, "_stations_share", lambda out, run, root: None)
-    # the generators' share line's named input reads the same block for the revenue from offshore local tariffs; at
-    # its value in force (`in`) that revenue is not in the line's sum, so it is set to nil here and its keys and the
-    # other value's (tests/v1_8_0.py, OFFSHORE_LOCAL, by exact name) are left out like the block's own
+    # the generators' share line's named input reads the same block for the revenue from offshore local tariffs, which
+    # 1.7.0 did not take off (decision 0297 takes it off: the value in force is `out`); v4-s43 has no such block, so
+    # here that revenue is nil, which leaves the line as 1.7.0 counted it, and its keys and the option's
+    # (tests/v1_8_0.py, OFFSHORE_LOCAL, by exact name) are left out like the block's own (re-typed on purpose: the
+    # value in force was `in`)
     from billpaid import generators_share
-    assert generators_share.offshore_local_setting(v43_root) == "in"
+    assert generators_share.offshore_local_setting(v43_root) == "out"
     monkeypatch.setattr(generators_share, "offshore_local", lambda root: {y: 0.0 for y in generators_share.YEARS})
-    monkeypatch.setattr(figures, "_no_offshore_local", lambda out, other: None)
+    monkeypatch.setattr(figures, "_with_offshore_local", lambda out, other: None)
     figs = {k: v for k, v in _build(v43_root).items() if k not in v1_8_0.OFFSHORE_LOCAL}
     assert set(figs) == set(v170)
     assert [k for k in v170 if figs[k] != v170[k]] == ["generators_share.2025.source"]
@@ -147,4 +149,5 @@ def test_planted_the_step_on_the_grid_line_alone_is_refused(monkeypatch, v170):
         vat_new.update(copy.deepcopy(vat_old))
         return out
     found = v1_8_0.faults(_planted(monkeypatch, grid_only), v170, _pin())
-    assert any(f.startswith("listed vat.") for f in found)
+    # re-typed on purpose (decision 0297): the VAT years from 2010 are held to the ruling's values ("ruled"; was "listed")
+    assert any(f.startswith("ruled vat.") for f in found)
