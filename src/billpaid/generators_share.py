@@ -15,6 +15,13 @@ recover it through the price of power, which the model does not count: that part
    without it are Report No. 1's pinned release (its Clock export and its run file). From 1.8.0 (v4-s47) the share
    taken off the alternative's grid is the onshore network's alone from 2010, while the charge as paid loses the
    whole share, so this line's grid part holds the difference too.
+   The grid part read two ways, by the named input `offshore_local_tariffs` in reference/generators_share.yaml:
+   `in` (the value in force) keeps in it the revenue from offshore local tariffs, which the register's generators'
+   row holds (NESO counts it inside the revenue recovered from generation); `out` takes that revenue off it, since
+   only offshore wind farms pay those tariffs and each has a subsidy. The revenue each calendar year is the pinned
+   run file's `stations_share.cells` (NESO's printed figure, or 75% of the offshore row where none is printed), a
+   quarter of the charging year before and three quarters of its own. billpaid.figures prints the other value's
+   results beside the line (`option.no_offshore_local.*`).
 2. The part not paid out of subsidy: that times the share of the year's power made by stations with no subsidy,
    1 - (RO-eligible + CfD + FIT output) / all output (DUKES 6.2, LCCC, Ofgem). The range: every renewable station
    counted as subsidised (low), or FIT left out, as small stations on local wires pay neither charge (high).
@@ -42,6 +49,27 @@ PIN = "reference/generators_share.yaml"
 
 def _pin(root: Path) -> dict:
     return yaml.safe_load((root / PIN).read_text())
+
+
+OFFSHORE_LOCAL = ("in", "out")   # the named input's two values; the first is the line as measured in 1.8.0
+
+
+def offshore_local_setting(root: Path) -> str:
+    """The pinned value of `offshore_local_tariffs`: `in` or `out` (refused if anything else)."""
+    v = _pin(root)["offshore_local_tariffs"]
+    if v not in OFFSHORE_LOCAL:
+        raise ValueError(f"{PIN}: offshore_local_tariffs is {v!r}, not one of {OFFSHORE_LOCAL}")
+    return v
+
+
+def offshore_local(root: Path) -> dict[int, float]:
+    """{year: £ cash}, 2002-2025: the revenue from offshore local tariffs by calendar year, from the pinned run file's
+    `stations_share.cells` (£m by charging year, April to March, keyed by the year it starts), a quarter of the
+    charging year before and three quarters of its own; nil in a charging year with no cell (none before 2010/11)."""
+    _, mp = reg_mod.engine_export(root)
+    cells = reg_mod._run_file(root, mp)["stations_share"]["cells"]
+    fy = lambda y: cells[str(y)]["offshore_local"] if str(y) in cells else 0.0  # noqa: E731
+    return {y: (0.25 * fy(y - 1) + 0.75 * fy(y)) * 1e6 for y in YEARS}
 
 
 def source(root: Path, name: str) -> bytes:
@@ -123,10 +151,12 @@ def _rows(doc: dict, line: str) -> dict[int, float]:
     return {r["year"]: r["cost_gbp"] for r in s["annual"]["rows"]}
 
 
-def charges(doc: dict, root: Path) -> dict[int, dict[str, float]]:
+def charges(doc: dict, root: Path, offshore_local_tariffs: str | None = None) -> dict[int, dict[str, float]]:
     """{year: parts}, £ cash: the generators' share of the cost above the gas-led alternative, signed. `doc` is the
     results file with wind constraint payments from primary records (billpaid.elexon_record.apply).
-    - tnuos: the grid line's share.
+    `offshore_local_tariffs`: `in` or `out` (None: the pinned value).
+    - tnuos: the grid line's share; at `out`, less the revenue from offshore local tariffs.
+    - offshore_local: that revenue, for the record (billpaid.generators_share.offshore_local).
     - bsuos: the balancing share: the share of the charge generators paid (bsuos_share_rate) times the whole charge,
       switch-off payments and turn-up included (1.6.1), less the alternative's share. switch_off_and_turn_up is
       those two payments as counted, for the record."""
@@ -137,6 +167,10 @@ def charges(doc: dict, root: Path) -> dict[int, dict[str, float]]:
     ex, _ = reg_mod.engine_export(root)
     road = reg_mod.road_from_engine(root)
     con, tu = _rows(doc, "constraints"), _rows(doc, "constraint_turnup")
+    setting = offshore_local_tariffs or offshore_local_setting(root)
+    if setting not in OFFSHORE_LOCAL:
+        raise ValueError(f"offshore_local_tariffs {setting!r} is not one of {OFFSHORE_LOCAL}")
+    local = offshore_local(root)
     out = {}
     for y in YEARS:
         alt = {k: (ex[sec]["years"][str(y)]["central_gbp"], road[k]["years"][y])
@@ -144,7 +178,8 @@ def charges(doc: dict, root: Path) -> dict[int, dict[str, float]]:
         bs_whole = whole["bsuos"][y] * 1e6
         rate = -share_out.get(y, 0.0) * 1e6 / bs_whole
         paid = con.get(y, 0.0) + tu.get(y, 0.0)
-        out[y] = {"tnuos": (whole["tnuos"][y] * 1e6 - alt["tnuos"][0]) - (less_tnuos[y] - alt["tnuos"][1]),
+        tnuos = (whole["tnuos"][y] * 1e6 - alt["tnuos"][0]) - (less_tnuos[y] - alt["tnuos"][1])
+        out[y] = {"tnuos": tnuos - local[y] if setting == "out" else tnuos, "offshore_local": local[y],
                   # 1.6.1: the share of the whole charge, switch-off payments and turn-up included: the model's
                   # balancing lines take that share off the residual line and count it nowhere else
                   "bsuos": rate * bs_whole - (alt["bsuos"][0] - alt["bsuos"][1]),
@@ -161,28 +196,32 @@ def _real(doc: dict, y: int, cash: float) -> float:
     return real(cash, y, deflators)
 
 
-def table(doc: dict, root: Path) -> dict[int, dict]:
+def table(doc: dict, root: Path, offshore_local_tariffs: str | None = None) -> dict[int, dict]:
     """{year: everything the figures file prints of the line}: the share above the alternative (tnuos, bsuos, £
-    cash), the output (GWh), the unsubsidised share (central, low, high) and the line at each (£ cash)."""
-    c, gen = charges(doc, root), generation(doc, root)
+    cash), the output (GWh), the unsubsidised share (central, low, high) and the line at each (£ cash); the revenue
+    from offshore local tariffs and its part at the central unsubsidised share (offshore_local_in_line: what the line
+    holds of it while its grid part keeps it in)."""
+    c, gen = charges(doc, root, offshore_local_tariffs), generation(doc, root)
     u = unsubsidised_share(gen)
     out = {}
     for y in YEARS:
         share = c[y]["tnuos"] + c[y]["bsuos"]
         ends = sorted((share * u[y]["low"], share * u[y]["high"]))   # a year below the alternative is negative
         out[y] = {**c[y], "generation": gen[y], "unsubsidised": u[y],
+                  "offshore_local_in_line": c[y]["offshore_local"] * u[y]["central"],
                   "central": share * u[y]["central"], "low": ends[0], "high": ends[1]}
     return out
 
 
-def apply(doc: dict, root: Path) -> tuple[dict, dict]:
+def apply(doc: dict, root: Path, offshore_local_tariffs: str | None = None) -> tuple[dict, dict]:
     """(doc, table): `doc` (a copy, constraint payments from primary records) with the new line in it, 2002-2025,
-    and the VAT on it added to the VAT line by 1.0.0's rule (5% of households' share each year)."""
+    and the VAT on it added to the VAT line by 1.0.0's rule (5% of households' share each year).
+    `offshore_local_tariffs`: `in` or `out` (None: the pinned value)."""
     import copy
 
     from billpaid.schemes import vat as vat_mod
     doc = copy.deepcopy(doc)
-    t = table(doc, root)
+    t = table(doc, root, offshore_local_tariffs)
     rows = [{"year": y, "cost_gbp": t[y]["central"], "cost_gbp_2024": _real(doc, y, t[y]["central"])} for y in YEARS]
     doc["model"]["schemes"].append({
         "scheme_id": LINE, "label": "Generators' share of grid and balancing charges, not paid out of subsidy",
@@ -215,7 +254,9 @@ def figures(out: dict, doc: dict, t: dict) -> None:
     deflate = lambda y, cash: _real(doc, y, cash)  # noqa: E731
     for y, r in t.items():
         money = {**{f"{LINE}.{g}": r[g] for g in GRIDS},
-                 **{f"{LINE}.range.{b}": r[b] for b in ("low", "high")}}
+                 **{f"{LINE}.range.{b}": r[b] for b in ("low", "high")},
+                 f"{LINE}.offshore_local": r["offshore_local"],
+                 f"{LINE}.offshore_local.in_line": r["offshore_local_in_line"]}
         for key, cash in money.items():
             for m, v in (("cash", cash), ("real", deflate(y, cash))):
                 out[f"{key}.{y}.{m}"] = v

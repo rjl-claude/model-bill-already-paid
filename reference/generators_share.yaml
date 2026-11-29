@@ -3,6 +3,17 @@
 # gas-led alternative (read from the pinned shared cost register and Report No. 1's pinned release, nothing typed),
 # times the share of each year's power made by stations with no subsidy (the files below). billpaid.generators_share.
 #
+# The grid part's offshore local tariffs (1.8.0, aios-harness#311), a named input with two values, both built and
+# tested (tests/test_offshore_local.py). The grid part is the generators' share of the charge as paid less the gas-led
+# alternative's (the onshore network's share). The charge as paid's generators' part holds the revenue from offshore
+# local tariffs, which only offshore wind farms pay, each with a subsidy.
+#   in:  the tariffs stay in the grid part (the line as measured and ruled for 1.8.0; the value in force).
+#   out: the tariffs (Report No. 1's run file, stations_share.cells, by calendar year) are taken off the grid part
+#        before the share of output with no subsidy is applied.
+# The other value's results are printed beside the line as option.no_offshore_local.* (billpaid.figures). Switching
+# the value in force is this one line.
+offshore_local_tariffs: in
+#
 # Each file is saved here as fetched and refused if its sha256 differs. A newer edition is never picked up by itself:
 # save the new file beside the old, change file and sha256 here, rebuild, and measure what moves.
 sources:

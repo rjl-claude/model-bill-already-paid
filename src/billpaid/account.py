@@ -38,12 +38,14 @@ def apply(doc: dict, root: Path) -> dict:
     return counted(doc, root)[0]
 
 
-def counted(doc: dict, root: Path) -> tuple[dict, list[int], dict]:
-    """(doc, the years of wind constraint payments from National Grid's record, the generators' share table)."""
+def counted(doc: dict, root: Path, offshore_local_tariffs: str | None = None) -> tuple[dict, list[int], dict]:
+    """(doc, the years of wind constraint payments from National Grid's record, the generators' share table).
+    `offshore_local_tariffs`: the generators' share line's named input, `in` or `out` (None: the pinned value;
+    billpaid.generators_share)."""
     doc = regrid(doc, root)
     doc, _, national_grid = elexon_record.apply(doc, root, LAST_CLOSED_YEAR)
     vat_before = _rows_total(_line(doc, "vat"))
-    doc, table = generators_share.apply(doc, root)
+    doc, table = generators_share.apply(doc, root, offshore_local_tariffs)
     _settle(doc, vat_before)
     _totals(doc)
     return doc, national_grid, table

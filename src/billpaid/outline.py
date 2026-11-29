@@ -257,7 +257,8 @@ def options(out: dict, root: Path, run: dict) -> None:
     # 1.6.0: the generators' share (ADR 0264) is grid and balancing cost above the alternative too, so it goes with them
     _option(out, "no_grid_balancing", lambda y, m: -v(y, _g(out, f"tnuos.{y}.{m}") + _g(out, f"bsuos.{y}.{m}")
                                                       + _g(out, f"generators_share.{y}.{m}")))
-    # 1.6.0: the headline without the generators' share and its VAT: 1.5.0's basis, for the paper to print beside it
+    # 1.6.0: the headline without the generators' share and its VAT (1.6.0 to 1.7.0: 1.5.0's headline exactly;
+    # from 1.8.0 lower by the grid line's change and its VAT), for the paper to print beside it
     _option(out, "no_generators_share", lambda y, m: -v(y, _g(out, f"generators_share.{y}.{m}")))
     for m in ("real", "cash"):
         out[f"option.no_grid_balancing.less_than_headline.{m}"] = (

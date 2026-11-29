@@ -219,6 +219,32 @@ KEYS = {
                                                          "subsidy (0 to 1): central, low and high"),
     "generators_share.generation.<gen>.<year>": ("the output that share is read from, GWh: eligible for the RO, "
                                                  "CfD, Feed-in Tariffs, all renewables, all sources"),
+    "generators_share.offshore_local.<year>.<m>": ("the revenue from offshore local tariffs that year, which only "
+                                                   "offshore wind farms pay for their own links to shore, inside the "
+                                                   "generators' part of the grid charge as paid; NESO's printed "
+                                                   "figure by charging year (75% of the offshore revenue where it is "
+                                                   "not printed), by the calendar rule; nil before 2010"),
+    "generators_share.offshore_local.headline.<m>": "the same, 2002-2024",
+    "generators_share.offshore_local.in_line.<year>.<m>": ("that revenue times the share of output from stations "
+                                                           "with no subsidy: the part of it inside the generators' "
+                                                           "share line, whose grid part keeps it in"),
+    "generators_share.offshore_local.in_line.headline.<m>": "the same, 2002-2024",
+    "option.no_offshore_local.generators_share.<year>.<m>": ("the generators' share line with the revenue from "
+                                                             "offshore local tariffs taken off its grid part before "
+                                                             "the share of output with no subsidy is applied (each "
+                                                             "of those wind farms has a subsidy); never the paper's "
+                                                             "figure"),
+    "option.no_offshore_local.generators_share.headline.<m>": "the same, 2002-2024",
+    "option.no_offshore_local.generators_share.range.<bound>.headline.<m>": ("that line at the low or high share of "
+                                                                             "output with no subsidy, 2002-2024"),
+    "option.no_offshore_local.vat.<year>.<m>": "the VAT line with that line in place of the generators' share line",
+    "option.no_offshore_local.vat.headline.<m>": "the same, 2002-2024",
+    "option.no_offshore_local.headline.<m>": ("the headline with that line and its VAT in place of the generators' "
+                                              "share line and its VAT, 2002-2024"),
+    "option.no_offshore_local.per_household.year_by_year.headline.real": ("the per-household figures of 2002-2024 "
+                                                                          "added up, with that line and its VAT"),
+    "option.no_offshore_local.bridge.generators_share.headline.<m>": ("the bridge's generators' share step with "
+                                                                      "that line, 2002-2024"),
     "tnuos.alternative.stations_share.<year>": ("power stations' share of the grid charge taken off the gas-led "
                                                 "alternative's grid that year (0 to 1): the same share as the "
                                                 "actual charge's to 2009, and from 2010 the share of the onshore "
@@ -363,13 +389,16 @@ PARTS = {"carbon": _carbon, "capacity_market": _capacity_market, "vat": _vat, "c
          "constraint_turnup": _turnup, "tnuos": _road, "bsuos": _road}
 
 
-def build(doc: dict, no1: bridge.No1Release, root: Path | None = None) -> dict[str, float | str]:
+def build(doc: dict, no1: bridge.No1Release, root: Path | None = None,
+          offshore_local_tariffs: str | None = None) -> dict[str, float | str]:
     """Every figure: `doc` is the frozen results file, `no1` Report No. 1's pinned run file (the bridge). Wind
     constraint payments are Elexon's record wherever it holds the whole year (1.2.0) and National Grid's before
-    (1.5.0): billpaid.elexon_record."""
+    (1.5.0): billpaid.elexon_record. `offshore_local_tariffs`: the generators' share line's named input (None: the
+    pinned value, and the figures with the tariffs out are added as option.no_offshore_local.*)."""
     from billpaid.__main__ import ROOT
     root = root or ROOT
-    doc, national_grid, gs_table = account.counted(doc, root)   # 1.7.0: the one account, the Clock's too
+    frozen = doc
+    doc, national_grid, gs_table = account.counted(doc, root, offshore_local_tariffs)   # 1.7.0: the Clock's too
     out: dict[str, float | str] = {}
     out["constraints.national_grid_years"] = ",".join(str(y) for y in national_grid)
     spread = [y for y in mbss.SPREAD_YEARS if y in national_grid]
@@ -406,7 +435,28 @@ def build(doc: dict, no1: bridge.No1Release, root: Path | None = None) -> dict[s
     _bill_2025(out, doc)
     outline.build(out, root, no1.run, doc)
     checks.build(out, root, doc)
+    if offshore_local_tariffs is None:
+        _no_offshore_local(out, build(frozen, no1, root, "out"))
     return out
+
+
+NO_OFFSHORE_LOCAL = "option.no_offshore_local"
+
+
+def _no_offshore_local(out: dict, other: dict) -> None:
+    """1.8.0: the figures with the generators' share line's grid part less the revenue from offshore local tariffs
+    (billpaid.generators_share, the input's value `out`), each the whole model's own figure at that value: the line
+    each year 2002-2025 and 2002-2024, its range, the VAT line, the headline, per household and the bridge's step."""
+    keys = [*(f"{line}.{y}.{m}" for line in (generators_share.LINE, "vat") for y in generators_share.YEARS
+              for m in MEASURES),
+            *(f"{line}.headline.{m}" for line in (generators_share.LINE, "vat") for m in MEASURES),
+            *(f"{generators_share.LINE}.range.{b}.headline.{m}" for b in ("low", "high") for m in MEASURES),
+            *(f"bridge.{generators_share.LINE}.headline.{m}" for m in MEASURES),
+            "per_household.year_by_year.headline.real"]
+    for k in keys:
+        out[f"{NO_OFFSHORE_LOCAL}.{k}"] = other[k]
+    for m in MEASURES:
+        out[f"{NO_OFFSHORE_LOCAL}.headline.{m}"] = other[f"all.headline.{m}"]
 
 
 def _years_in_words(years: list[str]) -> str:

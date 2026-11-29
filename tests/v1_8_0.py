@@ -8,7 +8,8 @@ only from 2010, read from Report No. 1's release v4-s47.
 3. The three 2025 sources that name Report No. 1's release.
 4. ROUNDING: keys the measurement did not list (it listed a key only where it moved by more than a relative 1e-9)
    that differ in the last binary digits only, because Report No. 1's lines they are made from moved and cancel.
-5. NEW: the 102 new keys, by exact name.
+5. NEW: the 311 new keys, by exact name: 102 on power stations' share, 209 on the generators' share line's named
+   input (OFFSHORE_LOCAL).
 No family is excused by pattern."""
 import hashlib
 import json
@@ -40,6 +41,20 @@ NEW = frozenset([*(f"{_ALT}.{y}" for y in range(2002, 2026)), *(f"{_ALT}.{y}.bas
                  f"{_ALT}.estimated_years", f"{_ALT}.estimated_charging_years", f"{_ALT}.rule_ratio", f"{_ALT}.rule",
                  f"{_ALT}.offshore_local_ratio.printed_min", f"{_ALT}.offshore_local_ratio.printed_max"])
 assert len(NEW) == 102
+# the generators' share line's named input (reference/generators_share.yaml, offshore_local_tariffs): the revenue
+# from offshore local tariffs and its part inside the line, and the figures with it taken off the grid part
+_YEARS, _M = range(2002, 2026), ("cash", "real")
+_GS, _NO = "generators_share.offshore_local", "option.no_offshore_local"
+OFFSHORE_LOCAL = frozenset([
+    *(f"{k}.{y}.{m}" for k in (_GS, f"{_GS}.in_line", f"{_NO}.generators_share", f"{_NO}.vat") for y in _YEARS
+      for m in _M),
+    *(f"{k}.headline.{m}" for k in (_GS, f"{_GS}.in_line", f"{_NO}.generators_share", f"{_NO}.vat", _NO,
+                                    f"{_NO}.bridge.generators_share") for m in _M),
+    *(f"{_NO}.generators_share.range.{b}.headline.{m}" for b in ("low", "high") for m in _M),
+    f"{_NO}.per_household.year_by_year.headline.real"])
+assert len(OFFSHORE_LOCAL) == 209
+NEW = NEW | OFFSHORE_LOCAL
+assert len(NEW) == 311
 
 
 def moved(key: str) -> bool:

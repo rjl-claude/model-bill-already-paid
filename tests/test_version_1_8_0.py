@@ -4,7 +4,8 @@ offshore local tariffs estimated by NESO's own rule, read from Report No. 1's re
 
 Against the frozen 1.7.0 figures file (tag v1.7.0) and the paper's 1.6.3 (tag v1.6.3), with no family excused: only
 what tests/v1_8_0.py names may differ, each key the measurement moved to its value there (the fingerprinted fixture),
-the release's name and fingerprint to the pin's, the three 2025 sources to their words, the 102 new keys by exact name."""
+the release's name and fingerprint to the pin's, the three 2025 sources to their words, the 311 new keys by exact name
+(102 on power stations' share, 209 on the generators' share line's named input)."""
 import copy
 import json
 import subprocess
@@ -87,7 +88,17 @@ def test_the_meta_differs_from_1_7_0_s_only_where_1_8_0_names_it(doc, v170):
                      "tnuos.alternative.stations_share.estimated_charging_years",
                      "tnuos.alternative.stations_share.rule_ratio", "tnuos.alternative.stations_share.rule",
                      "tnuos.alternative.stations_share.offshore_local_ratio.printed_min",
-                     "tnuos.alternative.stations_share.offshore_local_ratio.printed_max"}
+                     "tnuos.alternative.stations_share.offshore_local_ratio.printed_max",
+                     "generators_share.offshore_local.<year>.<m>", "generators_share.offshore_local.headline.<m>",
+                     "generators_share.offshore_local.in_line.<year>.<m>",
+                     "generators_share.offshore_local.in_line.headline.<m>",
+                     "option.no_offshore_local.generators_share.<year>.<m>",
+                     "option.no_offshore_local.generators_share.headline.<m>",
+                     "option.no_offshore_local.generators_share.range.<bound>.headline.<m>",
+                     "option.no_offshore_local.vat.<year>.<m>", "option.no_offshore_local.vat.headline.<m>",
+                     "option.no_offshore_local.headline.<m>",
+                     "option.no_offshore_local.per_household.year_by_year.headline.real",
+                     "option.no_offshore_local.bridge.generators_share.headline.<m>"}
 
 
 # Planted: each must be refused.
