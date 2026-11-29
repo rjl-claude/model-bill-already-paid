@@ -55,7 +55,7 @@ def test_against_1_6_0_only_the_balancing_part_and_what_holds_it_move(figs, v160
         assert _same(v161[k], v160[k]) if v1_8_0.moved(k) else (k not in moved), k
 
 
-def test_the_bridge_step_is_now_only_the_subsidised_stations_part(figs):
+def test_the_bridge_step_is_the_subsidised_stations_part_and_the_offshore_local_tariffs(figs):
     """No. 1's generators' share less the line is the subsidised stations' part of it, every year: the share above
     the alternative (grid and balancing) times the subsidised share of output; from 1.8.0 (decision 0297) plus the
     revenue from offshore local tariffs, which the line takes off its grid part (re-typed on purpose: it was the
