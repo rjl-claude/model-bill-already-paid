@@ -4,7 +4,7 @@ Each version is a git tag. The Subsidy Clock reads `results/clock.json`; Report 
 
 ## 1.8.0 (29 Nov 2026), power stations' share taken off the gas-led alternative's grid for the onshore network only
 
-Richard's ruling of 29 Nov 2026 ("a"; report-series ADR 0296, aios-harness#311). Tag `v1.8.0` on branch `release-1.8.0`, built on `v1.7.0`, Gitea only (ADR 0228). `results/figures.json`: 3,272 keys. Key by key against 1.7.0 (the same values as 1.6.3, the paper's pin): `docs/1.8.0-against-1.7.0.md`. Method: `docs/figures.md`, "Version 1.8.0".
+Richard's ruling of 29 Nov 2026 ("a"; report-series ADR 0296, aios-harness#311). Tag `v1.8.0` on branch `release-1.8.0`, built on `v1.7.0`, Gitea only (ADR 0228). `results/figures.json`: 3,272 keys, sha256 `f187b748...`. Key by key against 1.7.0 (the same values as 1.6.3, the paper's pin): `docs/1.8.0-against-1.7.0.md`. Method: `docs/figures.md`, "Version 1.8.0".
 
 **What was wrong.** Both roads took power stations' share of the high-voltage grid charge off their grid at the actual system's share, which from 2010 holds what offshore wind farms pay for their own links to shore; the gas-led alternative has no offshore wind. Report No. 1's release v4-s47 takes the onshore network's share alone off the alternative's grid from 2010; four charging years (2010/11, 2011/12, 2018/19 and 2020/21) do not print the revenue from offshore local tariffs and take 75% of the printed offshore revenue, by NESO's own rule ("Typically 75% of offshore revenues are recovered from offshore local tariffs", Final TNUoS tariffs for 2016/17), labelled estimated.
 
@@ -14,7 +14,7 @@ Richard's ruling of 29 Nov 2026 ("a"; report-series ADR 0296, aios-harness#311).
 
 **Kept.** The shared cost register stays at v4-s43: the actual system's grid does not move. The grid line's basis stays modelled.
 
-**The Clock is not changed.** `results/clock.json` is as at 1.7.0, and `master` and the GitHub remote are not touched. What a morning's file would show under 1.8.0 is measured on one day's data by `tools/clock_against.py` (`docs/1.8.0-clock-against-1.7.0.md`, when made); the Clock moves only on Richard's say-so, with its own entry in the site's changelog.
+**The Clock is not changed.** `results/clock.json` is as at 1.7.0, and `master` and the GitHub remote are not touched. What a morning's file would show under 1.8.0 is measured on one day's data by `tools/clock_against.py` (`docs/1.8.0-clock-against-1.7.0.md`, when made on the Mac Mini); the Clock moves only on Richard's say-so, with its own entry in the site's changelog.
 
 ## 1.7.0 (22 Nov 2026), the Clock counts the bill as the paper does
 
