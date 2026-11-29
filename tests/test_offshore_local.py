@@ -86,3 +86,18 @@ def test_any_other_value_is_refused(tmp_path):
     root = _switched(tmp_path, "half")
     with pytest.raises(ValueError, match="offshore_local_tariffs"):
         gs.offshore_local_setting(root)
+
+
+def test_the_changelog_s_figures_for_the_other_value_are_its_keys(figs):
+    text = (ROOT / "CHANGELOG.md").read_text()
+    no = "option.no_offshore_local."
+    bn = lambda k: f"£{figs[k] / 1e9:,.2f}bn"  # noqa: E731
+    for words in (f"the generators' share line {bn(no + 'generators_share.headline.real')} "
+                  f"(cash {bn(no + 'generators_share.headline.cash')}), "
+                  f"2025 £{figs[no + 'generators_share.2025.real'] / 1e6:,.1f}m",
+                  f"the headline {bn(no + 'headline.real')} (cash {bn(no + 'headline.cash')})",
+                  f"per household £{figs[no + 'per_household.year_by_year.headline.real']:,.0f}",
+                  f"the bridge's generators' share step {bn(no + 'bridge.generators_share.headline.real')}",
+                  f"inside the line in force is {bn('generators_share.offshore_local.in_line.headline.real')} "
+                  f"(cash {bn('generators_share.offshore_local.in_line.headline.cash')})"):
+        assert words in text, words
