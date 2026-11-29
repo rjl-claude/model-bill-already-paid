@@ -79,7 +79,8 @@ def test_a_new_run_differs_from_the_frozen_results_file_only_in_the_balancing_sp
     committed (frozen) file in the three balancing lines 2010-2023 and nowhere else among the lines; each year's
     three still add to the same total; and the new run's three lines are the ones the figures file holds.
     1.7.0 (billpaid.account) adds the generators' share of grid and balancing charges as a line of its own, after
-    the others, and the VAT on it to the VAT line, by that line's own rule; no other line moves."""
+    the others, and the VAT on it to the VAT line, by that line's own rule; no other line moves. 1.8.0 (Report No. 1's
+    v4-s47) moves the grid line by the change in the gas-led alternative's grid, and the VAT on it."""
     from billpaid import elexon_record
     committed = json.loads((ROOT / "results" / results.FILE).read_text())
     doc, _ = results.assemble(ROOT, generated_at=committed["meta"]["generated_at"])
@@ -92,6 +93,16 @@ def test_a_new_run_differs_from_the_frozen_results_file_only_in_the_balancing_sp
     gs = _rows(doc, "generators_share")
     vat = next(s for s in doc["model"]["schemes"] if s["scheme_id"] == "vat")
     share = {r["year"]: r["share"] for r in vat["extras"]["domestic_share"]}
+    # 1.8.0: the gas-led alternative's grid is the pinned run file's (v4-s47), the committed file's v4-s43's: the grid
+    # line falls by the change in GO5 each year, and VAT by 5% of households' share of it (both read from the files)
+    def go5(path):
+        run = json.loads((ROOT / path).read_text())
+        return {int(y): next(i for i in b["gasonly"] if i["id"] == "GO5")["national_gbp_m_nominal"] * 1e6
+                for y, b in run["bills"].items()}
+    import yaml
+    pinned = go5(yaml.safe_load((ROOT / "reference/model_pin.yaml").read_text())["run_file"])
+    released = go5("reference/engine/v4-s43-run.json")
+    grid = {y: pinned[y] - released[y] for y in pinned}
     for line in lines:
         new, old = _rows(doc, line), _rows(committed, line)
         assert sorted(new) == sorted(old), line
@@ -99,6 +110,7 @@ def test_a_new_run_differs_from_the_frozen_results_file_only_in_the_balancing_sp
             if line in BALANCING and 2010 <= y <= 2023:
                 continue
             want = old[y] + (0.05 * share[y] * gs[y] if line == "vat" and y in gs else 0.0)
+            want -= grid[y] if line == "tnuos" else 0.05 * share[y] * grid[y] if line == "vat" and y in grid else 0.0
             assert math.isclose(new[y], want, rel_tol=1e-9, abs_tol=1e-6), (line, y)
     figures_doc, _, _ = elexon_record.apply(committed, ROOT, 2024)
     for y in range(2010, 2024):
