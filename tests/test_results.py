@@ -102,7 +102,9 @@ def test_a_new_run_differs_from_the_frozen_results_file_only_in_the_balancing_sp
     import yaml
     pinned = go5(yaml.safe_load((ROOT / "reference/model_pin.yaml").read_text())["run_file"])
     released = go5("reference/engine/v4-s43-run.json")
-    grid = {y: pinned[y] - released[y] for y in pinned}
+    # only in the years the Clock's grid line has: it stops at 2024 (no 2025 row), so 2025's VAT does not fall with
+    # one (the check of 1.8.0 on the Mac Mini: the edit before this one took 2025 off too, which the Clock never does)
+    grid = {y: pinned[y] - released[y] for y in _rows(committed, "tnuos")}
     for line in lines:
         new, old = _rows(doc, line), _rows(committed, line)
         assert sorted(new) == sorted(old), line
