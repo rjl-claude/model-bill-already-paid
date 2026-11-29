@@ -156,10 +156,18 @@ def test_pins_name_the_register_v4_s43_and_the_engine_v4_s47():
 def test_vendored_engine_export_is_the_engine_release_file():
     import yaml
     mp = yaml.safe_load((ROOT / "reference/model_pin.yaml").read_text())
-    src = ENGINE / "out" / "clock" / Path(mp["clock_export_file"]).name
-    if not src.is_file():
-        pytest.skip(f"engine not reachable from here: {src}")
-    assert hashlib.sha256(src.read_bytes()).hexdigest() == mp["sha256"]
+    name = Path(mp["clock_export_file"]).name
+    src = ENGINE / "out" / "clock" / name
+    if src.is_file():
+        data = src.read_bytes()
+    else:   # the release's own bytes from its tag, where the engine's folder is not yet on that release
+        import subprocess
+        r = subprocess.run(["git", "-C", str(ENGINE), "show", f"refs/tags/{mp['engine_version']}:out/clock/{name}"],
+                           capture_output=True)
+        if r.returncode != 0:
+            pytest.skip(f"engine not reachable from here: {src}")
+        data = r.stdout
+    assert hashlib.sha256(data).hexdigest() == mp["sha256"]
 
 
 def test_engine_pin_refuses_other_bytes(tmp_path, monkeypatch):
