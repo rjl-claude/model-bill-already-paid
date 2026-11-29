@@ -5,6 +5,10 @@ One account for both readers: the paper's figures file (billpaid.figures, from t
 Clock's results file (billpaid.results, from each morning's run) go through `counted`, so the Clock shows the same
 lines, counted the same way, as the paper:
 
+0. (1.8.0) the grid line's closed years on the pinned run file's gas-led alternative: the frozen results file holds
+   them on the run file of its day, so a run file that moves the alternative's grid (power stations' share taken off
+   it for the onshore network only, from 2010) would not otherwise reach them. A year whose alternative is already
+   the run file's is left exactly as it is, as on each morning's results file;
 1. wind constraint payments from a primary record in every closed year (Elexon where the store holds the whole year,
    National Grid before: billpaid.elexon_record, 1.2.0 and 1.5.0), with the split of balancing re-applied;
 2. the generators' share of grid and balancing charges not paid out of subsidy, and the VAT on it
@@ -14,12 +18,14 @@ lines, counted the same way, as the paper:
 """
 from __future__ import annotations
 
+import copy
 import math
 from pathlib import Path
 
 import polars as pl
 
 from billpaid import elexon_record, generators_share
+from billpaid import register as register_mod
 from billpaid.money import PERSPECTIVES, latest_real_factor, rate_per_second
 from billpaid.schemes import vat as vat_mod
 
@@ -34,12 +40,53 @@ def apply(doc: dict, root: Path) -> dict:
 
 def counted(doc: dict, root: Path) -> tuple[dict, list[int], dict]:
     """(doc, the years of wind constraint payments from National Grid's record, the generators' share table)."""
+    doc = regrid(doc, root)
     doc, _, national_grid = elexon_record.apply(doc, root, LAST_CLOSED_YEAR)
     vat_before = _rows_total(_line(doc, "vat"))
     doc, table = generators_share.apply(doc, root)
     _settle(doc, vat_before)
     _totals(doc)
     return doc, national_grid, table
+
+
+def regrid(doc: dict, root: Path) -> dict:
+    """A copy of a results file with the grid line's years to LAST_CLOSED_YEAR on the pinned run file's gas-led
+    alternative (billpaid.register.road_from_engine, GO5), by the model's own rules: the line is the charge as paid
+    less the alternative's; its 2024 prices by the calendar rule; the VAT line moved by the VAT rate times
+    households' share of the change; each line's total, and the grid line's run rate and share of the charge, moved
+    with its years. A year whose alternative already equals the run file's is not touched."""
+    doc = copy.deepcopy(doc)
+    tnuos, vat = _line(doc, "tnuos"), _line(doc, "vat")
+    road = register_mod.road_from_engine(root)["tnuos"]["years"]
+    alternative = {r["year"]: r for r in tnuos["extras"]["road_annual"]}
+    share = {r["year"]: r["share"] for r in vat["extras"]["domestic_share"]}
+    vat_rows = {r["year"]: r for r in vat["annual"]["rows"]}
+    deflators = pl.DataFrame(doc["deflators"]["rows"],
+                             schema={k: getattr(pl, v) for k, v in doc["deflators"]["schema"].items()}, orient="row")
+    latest = max(r["year"] for r in tnuos["annual"]["rows"])
+    moved_line = moved_vat = 0.0
+    for r in tnuos["annual"]["rows"]:
+        y = r["year"]
+        if y > LAST_CLOSED_YEAR or road[y] == alternative[y]["cost"]:
+            continue
+        change = road[y] - alternative[y]["cost"]      # the alternative's grid rises by this; the line falls by it
+        alternative[y]["cost"] = road[y]
+        r["cost_gbp"] -= change
+        r["cost_gbp_2024"] = elexon_record._real(r["cost_gbp"], y, deflators)
+        v = vat_rows[y]
+        v["cost_gbp"] -= vat_mod.RATE * share[y] * change
+        v["cost_gbp_2024"] = elexon_record._real(v["cost_gbp"], y, deflators)
+        moved_line -= change
+        moved_vat -= vat_mod.RATE * share[y] * change
+        if y == latest:
+            tnuos["runrate_gbp_per_year"] -= change
+            vat["runrate_gbp_per_year"] -= vat_mod.RATE * max(share.items())[1] * change
+    if moved_line:
+        raw = math.fsum(r["cost"] for r in tnuos["extras"]["raw_annual"])
+        tnuos["cumulative_gbp"] += moved_line
+        tnuos["attribution_pct"] = tnuos["cumulative_gbp"] / raw
+        vat["cumulative_gbp"] += moved_vat
+    return doc
 
 
 def _line(doc: dict, line: str) -> dict:
