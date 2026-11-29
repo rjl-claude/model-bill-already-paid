@@ -1,0 +1,10 @@
+{
+  "scheme": "remit",
+  "table": "outages",
+  "partition": "full",
+  "source_url": "https://bmrs.elexon.co.uk/remit",
+  "source_date": null,
+  "retrieved_at": "2026-11-29T06:27:47.712582+00:00",
+  "row_count": 30254,
+  "sha256": "a4d27f76fdf8c384bc37c67f2874a1e815464b01cb5f8567d8c1f09fcf4e982d"
+}
