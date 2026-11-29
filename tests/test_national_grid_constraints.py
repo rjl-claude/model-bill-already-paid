@@ -127,8 +127,18 @@ def test_no_other_1_4_0_value_moves_and_only_the_old_keys_go(figs, old):
     allowed |= {k for k in old if k.startswith("option.no_grid_balancing.")}
     from tests import v1_6_0
     allowed |= {k for k in old if v1_6_0.moved(k)}   # what 1.6.0's new line moves (tests/test_version_1_6_0.py)
-    moved = {k for k in old if k in figs and old[k] != figs[k] and not (isinstance(old[k], float) and math.isclose(
-        old[k], figs[k], rel_tol=1e-12, abs_tol=1e-3))}   # a thousandth of a pound: float dust around zero
+    from tests import v1_8_0
+    import json
+    import subprocess
+
+    def _moved(a, b):
+        return a != b and not (isinstance(a, float) and math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-3))
+    moved = {k for k in old if k in figs and _moved(old[k], figs[k])}   # a thousandth of a pound: float dust near 0
+    # 1.8.0 moves the keys it names (tests/test_version_1_8_0.py): for those, the moves before it are read from the
+    # last figures file before 1.8.0 (tag v1.7.0)
+    v170 = json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.7.0:results/figures.json"],
+                                     capture_output=True, check=True).stdout)["figures"]
+    moved = {k for k in moved if not v1_8_0.moved(k)} | {k for k in old if v1_8_0.moved(k) and _moved(old[k], v170[k])}
     assert moved <= allowed, sorted(moved - allowed)
 
 

@@ -10,6 +10,7 @@ import pytest
 
 from billpaid import bridge, figures
 from billpaid.__main__ import ROOT
+from tests import v1_8_0
 
 NEW = re.compile(r"who_paid\.(households|businesses)\.(\d{4}|headline)\.real|who_paid\.households\.headline\.share")
 YEARS = range(2002, 2025)
@@ -26,14 +27,15 @@ def v162():
                                      capture_output=True, check=True).stdout)
 
 
-def test_the_version_is_1_7_0():
-    assert tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"] == "1.7.0"
+def test_the_version_is_1_8_0():
+    assert tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"] == "1.8.0"
 
 
 def test_every_key_of_1_6_2_is_exactly_as_it_was_and_only_who_paid_keys_are_new(doc, v162):
     new, old = doc["figures"], v162["figures"]
-    assert all(new[k] == v for k, v in old.items())
-    added = set(new) - set(old)
+    # 1.8.0 moves the keys tests/v1_8_0.py names, by exact name; tests/test_version_1_8_0.py holds them to their values
+    assert all(new[k] == v for k, v in old.items() if not v1_8_0.moved(k))
+    added = set(new) - set(old) - v1_8_0.NEW
     assert added and all(NEW.fullmatch(k) for k in added), sorted(k for k in added if not NEW.fullmatch(k))
 
 

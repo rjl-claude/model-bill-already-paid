@@ -25,9 +25,12 @@ def v161():
 
 def test_every_number_is_1_6_1s_exactly_and_only_the_named_words_change(doc, v161):
     from tests.test_version_1_6_3 import NEW   # 1.6.3 adds the who-paid keys and changes no other
+    from tests import v1_8_0   # 1.8.0 moves the keys it names, held to their values in tests/test_version_1_8_0.py
     new, old = doc["figures"], v161["figures"]
-    assert {k for k in new if not NEW.fullmatch(k)} == set(old)
+    assert {k for k in new if not NEW.fullmatch(k) and k not in v1_8_0.NEW} == set(old)
     for k, v in old.items():
+        if v1_8_0.moved(k) and k not in CHANGED_TEXT:
+            continue
         if isinstance(v, str):
             assert (new[k] != v) == (k in CHANGED_TEXT), k
         else:

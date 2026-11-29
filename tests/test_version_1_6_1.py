@@ -37,17 +37,22 @@ def _same(a, b) -> bool:
 
 def test_against_1_6_0_only_the_balancing_part_and_what_holds_it_move(figs, v160):
     from tests.test_version_1_6_3 import NEW as NEW_1_6_3   # 1.6.3 adds the who-paid keys and changes no other
-    assert {k for k in figs if not NEW_1_6_3.fullmatch(k)} == set(v160)
+    from tests import v1_8_0   # 1.8.0 moves the keys it names (tests/test_version_1_8_0.py), and adds its own
+    assert {k for k in figs if not NEW_1_6_3.fullmatch(k) and k not in v1_8_0.NEW} == set(v160)
     moved = {k for k in v160 if not _same(v160[k], figs[k])}
     from tests.test_version_1_6_2 import CHANGED_TEXT   # 1.6.2 rewrites these words, no number
-    allowed = {k for k in v160 if MOVED.fullmatch(k) or v1_6_0.moved(k)} | CHANGED_TEXT
+    allowed = {k for k in v160 if MOVED.fullmatch(k) or v1_6_0.moved(k) or v1_8_0.moved(k)} | CHANGED_TEXT
     assert moved <= allowed, sorted(moved - allowed)
+    # where 1.8.0 moves a key, 1.6.1's own move is read from its frozen figures file (tag v1.6.1)
+    v161 = json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.6.1:results/figures.json"],
+                                     capture_output=True, check=True).stdout)["figures"]
+    assert {k for k in v160 if v1_8_0.moved(k) and not _same(v160[k], v161[k])} <= allowed
     for k in ("generators_share.headline.real", "generators_share.bsuos.headline.cash", "all.headline.real",
               "bridge.generators_share.headline.real", "vat.headline.real"):
         assert k in moved, k
     for k in ("generators_share.tnuos.headline.real", "generators_share.unsubsidised_share.2015.central",
               "option.no_generators_share.headline.real", "generators_share.2024.cash", "bridge.no1_extra_cost.headline.real"):
-        assert k not in moved, k
+        assert (v161[k] == v160[k]) if v1_8_0.moved(k) else (k not in moved), k
 
 
 def test_the_bridge_step_is_now_only_the_subsidised_stations_part(figs):
