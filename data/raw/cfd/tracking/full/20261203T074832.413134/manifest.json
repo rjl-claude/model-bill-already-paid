@@ -1,0 +1,10 @@
+{
+  "scheme": "cfd",
+  "table": "tracking",
+  "partition": "full",
+  "source_url": "https://dp.lowcarboncontracts.uk/dataset/in-period-tracking",
+  "source_date": null,
+  "retrieved_at": "2026-12-03T07:48:32.413134+00:00",
+  "row_count": 656,
+  "sha256": "22c906910b2b973a5f9a6ee2004fe646e051f7999cffb5b9f19990eb8f0fdc4a"
+}
