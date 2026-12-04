@@ -28,3 +28,4 @@
 {"detected_at": "2026-11-29T06:23:07.423277+00:00", "partition": "2026-11-27", "previous_version": "20261128T062828.625528", "new_version": "20261129T062307.423277", "cause": "source revision", "origin": "publisher"}
 {"detected_at": "2026-12-02T07:44:46.053622+00:00", "partition": "2026-11-30", "previous_version": "20261201T074606.553474", "new_version": "20261202T074446.053622", "cause": "source revision", "origin": "publisher"}
 {"detected_at": "2026-12-03T07:49:19.318897+00:00", "partition": "2026-12-01", "previous_version": "20261202T074447.055438", "new_version": "20261203T074919.318897", "cause": "source revision", "origin": "publisher"}
+{"detected_at": "2026-12-04T06:31:29.579601+00:00", "partition": "2026-12-02", "previous_version": "20261203T074920.585830", "new_version": "20261204T063129.579601", "cause": "source revision", "origin": "publisher"}
