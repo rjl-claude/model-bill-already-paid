@@ -1,0 +1,10 @@
+{
+  "scheme": "cfd",
+  "table": "portfolio",
+  "partition": "full",
+  "source_url": "https://dp.lowcarboncontracts.uk/dataset/cfd-contract-portfolio-status",
+  "source_date": null,
+  "retrieved_at": "2026-12-06T06:23:35.265091+00:00",
+  "row_count": 612,
+  "sha256": "39e784efb772adca2afc7d36a2ffa49b1b47bd17acfa7137c074b3c174724baf"
+}
