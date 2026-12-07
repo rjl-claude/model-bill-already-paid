@@ -1,0 +1,67 @@
+# Named Renewables Obligation stations at buy-out value (the Clock's RO recipients table), 1.7.1.
+# Richard, 7 Dec 2026 ("2"): Ofgem's register from April 2016, David Turver's reconstruction
+# for the years before. Built by tools/ro_stations.py into reference/ro_stations.csv.
+#
+# Method (src/billpaid/stations.py, combine_ro_stations):
+#   - from April 2016 (compliance years 2016/17 to 2025/26): Ofgem's certificates issued to the
+#     station, valued at each year's buy-out price;
+#   - before April 2016: Turver's figure (to December 2025) less Ofgem's certificates for the
+#     same station from April 2016 to December 2025 at buy-out (his years before April 2016);
+#     never below zero; nothing for a station commissioned from April 2016;
+#   - a station with no certificates in Ofgem's register (closed, or rebuilt as a new station,
+#     before April 2016) keeps Turver's figure.
+# Why April 2016: Ofgem's register holds station figures only from 2015 (it keeps seven years);
+# its 2016/17 and 2017/18 totals (86,654,072 and 101,222,929 certificates) match Ofgem's
+# 2006-2018 archive (86,603,945 and 101,192,751) within 0.06%, while 2015/16 is half there.
+# The check behind it: private/turver-ro-check-2026-12-07 (679 stations commissioned from
+# June 2015 match Turver within 0.14% in total).
+
+register:
+  publisher: Ofgem, Renewable Electricity Register, public reports
+  page: https://rer.ofgem.gov.uk/Reports/Dashboard
+  certificates:
+    report: Certificates (RO)
+    file: RO_Certificates_06-12-2026_04-10.csv
+    downloaded: 2026-12-07
+    sha256: ad1b5a0654a2514805bfd192d78c6ecd612511fd2afb0e82839d278bbaae26b6
+    rows: 478458
+    saved: reference/sources/ofgem-ro-stations/ro-certificates-table-stations.csv
+  accredited:
+    report: Accredited Stations (RO)
+    downloaded: 2026-12-07
+    sha256: 4d2785ab967fd0643a2fe92b06bfcb5dc71180722f90bcd5b0e4324fed9ebcfd
+    saved: reference/sources/ofgem-ro-stations/ro-accredited-table-stations.csv
+  note: >-
+    The full files are too large to keep here (127 MB); the saved files hold the rows for the
+    table's stations only (compliance years 2016/17 to 2025/26 for certificates), columns as
+    Ofgem's. tools/ro_stations.py extract remakes them from the full files.
+
+turver:
+  file: reference/turver_ro_stations.csv
+  through: 2025-12   # output month his figures run to (matched against Ofgem's register)
+  source: >-
+    David Turver's reconstruction of ROCs issued to each station from Ofgem's register,
+    valued at buy-out (Eigen Values workbooks, integrated 17 Jun 2026).
+
+buy_out_price:   # GBP per ROC, by compliance year
+  source: >-
+    Ofgem, "Renewables Obligation: buy-out price and mutualisation threshold and ceilings
+    2026 to 2027" (31 Mar 2026), table of buy-out prices 2010-11 to 2026-27.
+  url: https://www.ofgem.gov.uk/data/renewables-obligation-buy-out-price-and-mutualisation-threshold-and-ceilings-2026-2027
+  saved: reference/sources/ofgem-ro-stations/ofgem-ro-buy-out-price-2026-27.html
+  prices:
+    2016/2017: 44.77
+    2017/2018: 45.58
+    2018/2019: 47.22
+    2019/2020: 48.78
+    2020/2021: 50.05
+    2021/2022: 50.80
+    2022/2023: 52.88
+    2023/2024: 59.01
+    2024/2025: 64.73
+    2025/2026: 67.06
+
+# Ofgem's names for a station Turver names differently.
+aliases:
+  "Drax Power Station (RB) - A,C,E": Drax Power Station
+  "Drax Power Station (R00083RAEN): Administrative workaround application": Drax Power Station

@@ -1,0 +1,1468 @@
+station,technology,buyout_gbp,basis,turver_before_2016_gbp,ofgem_from_2016_gbp
+Drax Power Station,Biomass,6650210258,turver+ofgem,1483980027,5166230230
+London Array Offshore Windfarm,Offshore Wind,3015692808,turver+ofgem,657155148,2358537660
+Greater Gabbard,Offshore Wind,2266558314,turver+ofgem,459940892,1806617422
+Gwynt y Mor,Offshore Wind,2011133993,turver+ofgem,202159239,1808974754
+West of Duddon Sands Offshore Wind Farm,Offshore Wind,1839999428,turver+ofgem,234281908,1605717521
+Race Bank,Offshore Wind,1831941905,ofgem,0,1831941905
+Sheringham Shoal,Offshore Wind,1473309667,turver+ofgem,360743656,1112566011
+Thanet Offshore Wind Farm,Offshore Wind,1337528264,turver+ofgem,403387282,934140981
+Lincs Wind Farm,Offshore Wind,1288234417,turver+ofgem,240470591,1047763826
+Galloper Wind Farm,Offshore Wind,1185313126,ofgem,0,1185313126
+Rampion,Offshore Wind,1128035653,ofgem,0,1128035653
+Walney Offshore Wind Phase II,Offshore Wind,1005690483,turver+ofgem,246328262,759362221
+Westermost Rough,Offshore Wind,986703673,turver+ofgem,73487712,913215961
+Walney Offshore Wind Phase I,Offshore Wind,924785243,turver+ofgem,274262459,650522784
+Humber Gateway Offshore Wind Farm,Offshore Wind,867818532,turver+ofgem,1840120,865978413
+Ormonde Wind Farm,Offshore Wind,651535095,turver+ofgem,200210418,451324677
+Whitelee Windfarm,Onshore Wind,487873199,turver+ofgem,173578657,314294542
+Robin Rigg Offshore Wind Farm (East),Offshore Wind,377119014,turver+ofgem,105788840,271330174
+Inner Dowsing Offshore Wind Farm,Offshore Wind,375286683,turver+ofgem,132544774,242741909
+Lynn Offshore Wind Farm,Offshore Wind,368911718,turver+ofgem,132070947,236840771
+Gunfleet Sands I,Offshore Wind,356571208,turver+ofgem,102946557,253624651
+Burbo Offshore Windfarm - A (31/01/07),Offshore Wind,328027028,turver+ofgem,134845195,193181833
+Robin Rigg Offshore Wind Farm (West),Offshore Wind,317354620,turver+ofgem,89976434,227378186
+Rhyl Flats Wind farm,Offshore Wind,303280244,turver+ofgem,87762269,215517976
+Clyde Windfarm (North),Onshore Wind,297884675,turver+ofgem,36600649,261284026
+Clyde Windfarm (Central),Onshore Wind,277801083,turver+ofgem,37181584,240619499
+PyC Wind Farm,Onshore Wind,277556353,ofgem,0,277556353
+Kilgallioch,Onshore Wind,250570587,ofgem,0,250570587
+Fallago Rig,Onshore Wind,249480834,turver+ofgem,53164048,196316787
+Crystal Rig II Wind Farm,Onshore Wind,248586845,turver+ofgem,74812261,173774584
+Stronelairg Wind Farm,Onshore Wind,233407111,ofgem,0,233407111
+Gunfleet Sands II,Offshore Wind,230814796,turver+ofgem,67486605,163328191
+Barrow Offshore Windfarm - A,Offshore Wind,227510243,turver+ofgem,95209036,132301207
+Teesside windfarm,Offshore Wind,226223115,turver+ofgem,22344985,203878130
+Whitelee Windfarm Extension,Onshore Wind,222631380,turver+ofgem,41493897,181137482
+Clyde Windfarm (South),Onshore Wind,210126568,turver+ofgem,47970802,162155766
+Griffin Wind Farm,Onshore Wind,208069848,turver+ofgem,48048353,160021496
+"Kentish Flats Ltd - A,C",Offshore Wind,206573718,turver+ofgem,84821350,121752368
+Kentish Flats Extension Wind Farm,Offshore Wind,179019906,turver+ofgem,0,179019906
+"Hadyard Hill Windfarm - A,C",Onshore Wind,169609524,turver+ofgem,67505154,102104370
+Farr Wind farm ltd - A,Onshore Wind,160726227,turver+ofgem,61746659,98979568
+North Hoyle Offshore Wind Farm  - A,Offshore Wind,158944486,turver+ofgem,69573482,89371004
+"Black Law Windfarm - A,C",Onshore Wind,158062131,turver+ofgem,63092996,94969135
+Arecleoch,Onshore Wind,150871760,turver+ofgem,48365827,102505933
+"Pauls Hill Wind Farm - A,C,E",Onshore Wind,135379709,turver+ofgem,48657501,86722208
+Harestanes Windfarm,Onshore Wind,132771729,turver+ofgem,12691947,120079782
+Kilbraur Wind Farm,Onshore Wind,126436072,turver+ofgem,41436879,84999192
+Blyth Offshore Demonstrator,Offshore Wind,125534224,ofgem,0,125534224
+Slieve Rushen Phase II - A (23/10/2007),Onshore Wind,124979725,turver+ofgem,44369522,80610203
+Scout Moor Wind Farm,Onshore Wind,123128741,turver+ofgem,40754254,82374487
+Millennium Wind Farm - A,Onshore Wind,122918846,turver+ofgem,41404362,81514484
+Braes of Doune Windfarm (Scotland) Ltd  - A,Onshore Wind,122792348,turver+ofgem,45578876,77213473
+Dunmaglass Wind Farm,Onshore Wind,115471608,ofgem,0,115471608
+Gordonbush Wind Farm,Onshore Wind,114161804,turver+ofgem,26052973,88108831
+Aikengall Windfarm,Onshore Wind,111747330,turver+ofgem,35491573,76255757
+Little Cheyne Court Wind Farm,Onshore Wind,106538266,turver+ofgem,33795763,72742503
+Beinneun Wind Farm,Onshore Wind,101768365,ofgem,0,101768365
+Slieve Kirk Windfarm,Onshore Wind,100041567,turver+ofgem,19563745,80477822
+Keadby Wind Farm,Onshore Wind,94664142,turver+ofgem,10774019,83890123
+Camster Wind Farm,Onshore Wind,93503120,turver+ofgem,13397298,80105822
+Fullabrook Wind Farm,Onshore Wind,90112729,turver+ofgem,21781782,68330947
+CEFN CROES,Onshore Wind,89995409,turver+ofgem,31283724,58711684
+Scroby Sands Wind Farm,Offshore Wind,87801170,turver+ofgem,0,87801170
+Mid Hill Wind Farm,Onshore Wind,86594939,turver+ofgem,15609073,70985866
+Bhlaraidh Wind Farm,Onshore Wind,84771955,ofgem,0,84771955
+Aikengall II Windfarm,Onshore Wind,84695044,ofgem,0,84695044
+Causeymire Wind Farm,Onshore Wind,82065279,turver+ofgem,30194554,51870724
+"Earlsburn Wind Farm - A,E",Onshore Wind,81437463,turver+ofgem,28924849,52512614
+"Rothes Wind Ltd - A, C, E",Onshore Wind,81107135,turver+ofgem,30534326,50572809
+Middlemoor Wind Farm,Onshore Wind,79516180,turver+ofgem,10231828,69284352
+"Crystal Rig Windfarm - A,E",Onshore Wind,79473945,turver+ofgem,33115024,46358920
+Berry Burn Wind Farm,Onshore Wind,77441842,turver+ofgem,13768956,63672886
+Baillie Wind farm,Onshore Wind,75684454,turver+ofgem,18169466,57514989
+The Carraig Gheal Wind Farm,Onshore Wind,73806243,turver+ofgem,10780287,63025957
+Windy Standard II (Brockloch Rig),Onshore Wind,73511020,ofgem,0,73511020
+Lochluichart Windfarm,Onshore Wind,72294441,turver+ofgem,8203816,64090626
+Hill of Towie Wind Farm,Onshore Wind,71418466,turver+ofgem,14675331,56743134
+Ardrossan Windfarm (Scotland) Ltd - A,Onshore Wind,70626599,turver+ofgem,24025096,46601502
+Mark Hill Windfarm,Onshore Wind,70555506,turver+ofgem,18506485,52049021
+Dersalloch,Onshore Wind,69799704,ofgem,0,69799704
+Pant y Wal Wind Farm,Onshore Wind,69653666,turver+ofgem,10164797,59488869
+Corriegarth Wind Energy Centre,Onshore Wind,68353211,ofgem,0,68353211
+Edinbane Wind Farm,Onshore Wind,68187710,turver+ofgem,20927128,47260583
+Minsca Windfarm,Onshore Wind,66858839,turver+ofgem,23762056,43096783
+Brechfa Forest West Wind Farm,Onshore Wind,66212851,ofgem,0,66212851
+Tween Bridge Wind Farm,Onshore Wind,64673509,turver+ofgem,13765790,50907719
+Rothes2 Wind Farm,Onshore Wind,64621924,turver+ofgem,11083567,53538357
+Burnfoot,Onshore Wind,64522903,turver+ofgem,16493785,48029118
+Strathy North,Onshore Wind,63978545,turver+ofgem,0,63978544
+Fairburn Windfarm,Onshore Wind,63246530,turver+ofgem,17360884,45885646
+Ray Wind Farm,Onshore Wind,62434412,ofgem,0,62434412
+Ben Aketil Wind Farm,Onshore Wind,62392731,turver+ofgem,20668120,41724610
+Kelburn Wind Farm,Onshore Wind,61514892,turver+ofgem,12502779,49012113
+Achany Windfarm,Onshore Wind,60966570,turver+ofgem,16577878,44388692
+Longpark Wind Farm,Onshore Wind,60057728,turver+ofgem,18218733,41838995
+Blackcraig Wind Farm,Onshore Wind,59984451,ofgem,0,59984451
+Galawhistle Windfarm Limited,Onshore Wind,59048248,ofgem,0,59048248
+Green Knowes Windfarm,Onshore Wind,57612940,turver+ofgem,21315701,36297239
+Beinn an Tuirc Windfarm Extension,Onshore Wind,57590478,turver+ofgem,4838457,52752021
+Green Rigg,Onshore Wind,55952584,turver+ofgem,10408675,45543908
+Mynydd y Betws Wind Farm,Onshore Wind,55841656,turver+ofgem,7935391,47906265
+Harburnhead Windfarm,Onshore Wind,53974334,ofgem,0,53974334
+Calder Water Windfarm,Onshore Wind,53441026,turver+ofgem,6261967,47179059
+AFTON WIND FARM,Onshore Wind,52855771,ofgem,0,52855771
+Crook Hill,Onshore Wind,52783872,turver+ofgem,0,52783872
+Drumderg Windfarm,Onshore Wind,52406486,turver+ofgem,17530259,34876227
+BLACK LAW EXTENSION,Onshore Wind,52315971,turver+ofgem,0,52315971
+Brockaghboy Full,Onshore Wind,51917460,ofgem,0,51917460
+Lissett Wind Farm,Onshore Wind,51519908,turver+ofgem,17507937,34011971
+"Beinn Tharsuin Wind Farm - A,E",Onshore Wind,50279715,turver+ofgem,19284801,30994914
+Wind Energy (North Rhins) Limited,Onshore Wind,50175538,turver+ofgem,15199422,34976116
+Toddleburn Windfarm,Onshore Wind,49727444,turver+ofgem,14327000,35400444
+Moy Wind Farm,Onshore Wind,49377208,turver+ofgem,0,49377208
+Wadlow Wind Farm,Onshore Wind,47684202,turver+ofgem,8779499,38904702
+Millour Hill,Onshore Wind,47408411,turver+ofgem,7294119,40114292
+Hyndburn Wind Farm,Onshore Wind,47281570,turver+ofgem,8601395,38680176
+"Glens of Foudland Wind Farm - A, C",Onshore Wind,46443999,turver+ofgem,18870510,27573489
+Altahullion Wind Farm,Onshore Wind,46266584,turver+ofgem,17065760,29200824
+Hagshaw Hill Extension,Onshore Wind,46243852,turver+ofgem,16129422,30114430
+A'Chruach Wind Farm Limited,Onshore Wind,46211594,turver+ofgem,0,46211594
+Dalswinton Windfarm,Onshore Wind,46149924,turver+ofgem,17093576,29056348
+Clashindarroch Wind Farm,Onshore Wind,46111362,turver+ofgem,4962188,41149173
+Dun Law Extension,Onshore Wind,45861340,turver+ofgem,15401714,30459626
+Garreg Lwyd Hill,Onshore Wind,45825709,ofgem,0,45825709
+"Ffynnon Oer Wind Farm Ltd - A,E",Onshore Wind,45313264,turver+ofgem,17254625,28058639
+Dunbeg Windfarm,Onshore Wind,44450875,turver+ofgem,2244369,42206506
+Bicker,Onshore Wind,43889833,turver+ofgem,16580489,27309344
+Sanquhar Windfarm,Onshore Wind,43788846,ofgem,0,43788846
+West Durham Windfarm ltd,Onshore Wind,43752801,turver+ofgem,14831595,28921206
+"Artfield Fell Windfarm - A,C",Onshore Wind,43671448,turver+ofgem,14895548,28775900
+Wardlaw Wood - A,Onshore Wind,43413971,turver+ofgem,14965243,28448728
+"Cruach Mhor Windfarm - A, E",Onshore Wind,42197995,turver+ofgem,15007739,27190256
+Scotia Wind (Craigengelt) Limited,Onshore Wind,42049416,turver+ofgem,12023724,30025692
+Alltwalis Wind Farm,Onshore Wind,41991597,turver+ofgem,14805071,27186526
+Novar II Wind Farm,Onshore Wind,41719196,turver+ofgem,7331765,34387431
+Glenkerie Wind Farm,Onshore Wind,40729627,turver+ofgem,8444097,32285530
+Frodsham Wind Farm,Onshore Wind,40609781,ofgem,0,40609781
+Andershaw Wind farm,Onshore Wind,40583463,ofgem,0,40583463
+Slieve Divena Windfarm,Onshore Wind,40290636,turver+ofgem,14901246,25389390
+Tievenameenta Wind Farm,Onshore Wind,40095231,ofgem,0,40095231
+Goole Fields Wind Farm,Onshore Wind,40067065,turver+ofgem,3246070,36820995
+Dungavel,Onshore Wind,39632780,turver+ofgem,1991348,37641431
+"Wether Hill Windfarm - A, E",Onshore Wind,39622915,turver+ofgem,14094070,25528846
+Gruig Wind Farm,Onshore Wind,38851698,turver+ofgem,13687808,25163890
+Stroupster1,Onshore Wind,38735191,turver+ofgem,0,38735191
+Ewe Hill II,Onshore Wind,37885657,ofgem,0,37885657
+West Browncastle Wind Farm,Onshore Wind,37849942,turver+ofgem,5257310,32592632
+Goole Fields II Wind Farm,Onshore Wind,37750038,ofgem,0,37750038
+Wandylaw Wind Farm,Onshore Wind,37695074,turver+ofgem,5111602,32583473
+Carrickatane Windfarm,Onshore Wind,37209052,turver+ofgem,8361783,28847269
+Auchrobert Wind Farm,Onshore Wind,37059955,ofgem,0,37059955
+Whiteside Hill Wind Farm,Onshore Wind,36792947,ofgem,0,36792947
+Drone Hill Wind Farm LTD,Onshore Wind,36721672,turver+ofgem,7105809,29615863
+Lynemouth,Onshore Wind,36696376,turver+ofgem,8536702,28159674
+Black Hill Wind Farm - A,Onshore Wind,36357905,turver+ofgem,0,36357905
+Pollnalaght Wind Farm,Onshore Wind,36347215,ofgem,0,36347215
+Gunfleet Sands Demo,Offshore Wind,36326210,turver+ofgem,4255827,32070384
+Crighshane Energy Limited,Onshore Wind,36316796,turver+ofgem,7932498,28384299
+LLANBABO,Onshore Wind,36014149,turver+ofgem,12588106,23426043
+Roos Wind Farm,Onshore Wind,36012176,turver+ofgem,5506109,30506067
+Corriemoillie Windfarm,Onshore Wind,35861204,ofgem,0,35861204
+Penmanshiel-GP,Onshore Wind,35453058,ofgem,0,35453058
+Tormywheel Wind Farm Limited,Onshore Wind,35347185,ofgem,0,35347185
+Tirgwynt,Onshore Wind,35181900,ofgem,0,35181900
+CNOC DONN ARNICLE WIND FARM,Onshore Wind,34546284,turver+ofgem,12046637,22499647
+TIR MOSTYN AND FOEL GOCH,Onshore Wind,34504082,turver+ofgem,13678633,20825449
+Hare Hill Wind Farm - A,Onshore Wind,34503708,turver+ofgem,11683998,22819710
+Chelveston Renewable Energy,Onshore Wind,34387336,turver+ofgem,4505600,29881737
+Fraisthorpe Wind Farm Ltd,Onshore Wind,34316676,turver+ofgem,0,34316676
+Kingsburn Wind Farm,Onshore Wind,34097806,turver+ofgem,0,34097806
+Maerdy Wind Farm,Onshore Wind,33100095,turver+ofgem,4461634,28638461
+Little Raith Wind Farm Limited,Onshore Wind,32790140,turver+ofgem,6652538,26137602
+Glenchamber - GP,Onshore Wind,32594733,ofgem,0,32594733
+Assel Valley Wind Farm – GP,Onshore Wind,32388240,ofgem,0,32388240
+Carno II,Onshore Wind,32356930,turver+ofgem,10450430,21906500
+Twin Rivers Wind Farm,Onshore Wind,32257147,ofgem,0,32257147
+An Suidhe Wind Farm,Onshore Wind,32167878,turver+ofgem,9016010,23151869
+Burn of Whilk Wind Farm,Onshore Wind,31991209,turver+ofgem,2274484,29716725
+Burnhead Wind Farm,Onshore Wind,31640807,turver+ofgem,0,31640807
+Airies Wind Farm,Onshore Wind,31494476,ofgem,0,31494476
+Kildrummy1,Onshore Wind,31432301,turver+ofgem,4666203,26766098
+Tangy Wind Farm - A,Onshore Wind,31350058,turver+ofgem,11124893,20225166
+Tappaghan Windfarm Ltd,Onshore Wind,31300760,turver+ofgem,0,31300760
+BEINN AN TUIRC WIND FARM,Onshore Wind,31193128,turver+ofgem,11183974,20009154
+Middlewick Generating Station,Onshore Wind,31115907,turver+ofgem,1953071,29162836
+"Stags Holt Wind Farm - A, E (5/07/07)",Onshore Wind,30942450,turver+ofgem,10544279,20398171
+Cour WF - GP,Onshore Wind,30643190,ofgem,0,30643190
+Caton Moor Wind Farm - A,Onshore Wind,30630639,turver+ofgem,11708278,18922360
+Fen Farm Wind Park Ltd - A (18/12/2007),Onshore Wind,30482565,turver+ofgem,10994016,19488549
+Llynfi Afan Renewable Energy Park Limited,Onshore Wind,30482002,ofgem,0,30482002
+Sixpenny Wood Wind Farm,Onshore Wind,30430630,turver+ofgem,4598861,25831769
+Rusholme Wind Farm,Onshore Wind,30411450,turver+ofgem,8744216,21667234
+Quixwood Wind Farm,Onshore Wind,30264137,ofgem,0,30264137
+Carland Cross Repowering Windfarm,Onshore Wind,30260710,turver+ofgem,6282259,23978451
+Rosehall Wind Farm,Onshore Wind,29701406,turver+ofgem,5508021,24193385
+Bradwell,Onshore Wind,29422338,turver+ofgem,3965822,25456516
+Hare Hill Extension,Onshore Wind,29355379,ofgem,0,29355379
+Freasdail Wind Farm,Onshore Wind,29342346,ofgem,0,29342346
+Hunters Hill Windfarm,Onshore Wind,29272854,turver+ofgem,10720710,18552144
+Swinford Wind Farm,Onshore Wind,29053507,turver+ofgem,0,29053507
+Butterwick Moor Wind Farm,Onshore Wind,28878906,turver+ofgem,7841875,21037031
+Bagmoor Wind Farm,Onshore Wind,28755342,turver+ofgem,9775135,18980207
+Cotton Farm1,Onshore Wind,28731868,turver+ofgem,4666031,24065838
+Screggagh Windfarm,Onshore Wind,28462201,turver+ofgem,7692046,20770154
+Nutberry Wind Farm,Onshore Wind,28398180,turver+ofgem,3199117,25199063
+Tullo Wind Farm Limited,Onshore Wind,27844390,turver+ofgem,8231562,19612828
+Curryfree Wind Farm,Onshore Wind,27525019,turver+ofgem,7260031,20264989
+Hall Wind Farm,Onshore Wind,27468869,turver+ofgem,4300702,23168167
+Crockagarran Wind Farm,Onshore Wind,27293385,turver+ofgem,8656551,18636834
+SRO Dun Law - A,Onshore Wind,27179095,turver+ofgem,9993159,17185936
+Glass Moor Wind Farm - A,Onshore Wind,27048386,turver+ofgem,9830215,17218171
+Wryde Croft Wind Farm,Onshore Wind,26425064,turver+ofgem,0,26425064
+Allt Dearg Wind Farmers LLP,Onshore Wind,26084189,turver+ofgem,4318847,21765343
+Withernwick Wind Farm,Onshore Wind,25999703,turver+ofgem,3503568,22496135
+Garves Wind Farm,Onshore Wind,25843268,turver+ofgem,9823293,16019975
+Minnygap Wind Farm,Onshore Wind,25828836,ofgem,0,25828836
+NEW WERFA (Cefn Croes),Onshore Wind,25782140,turver+ofgem,9057116,16725024
+Burton Wold Windfarm - A,Onshore Wind,25770847,turver+ofgem,9666128,16104719
+Pates Hill Wind Farm,Onshore Wind,25647201,turver+ofgem,8380274,17266927
+Pentland Road,Onshore Wind,25608655,turver+ofgem,2828475,22780180
+Moelogan 2 Wind Farm,Onshore Wind,25309115,turver+ofgem,8362564,16946551
+Spurness Wind Farm II,Onshore Wind,25260475,turver+ofgem,4247202,21013273
+The Grange Wind Farm,Onshore Wind,25199393,turver+ofgem,3914393,21285000
+Muirhall Wind Farm Limited,Onshore Wind,24926053,turver+ofgem,6479334,18446719
+Tullo Extension,Onshore Wind,24879650,turver+ofgem,1804248,23075402
+Pant y Wal Extension Wind Farm,Onshore Wind,24621975,ofgem,0,24621975
+ROUGHSIDE HILL,Onshore Wind,24587617,turver+ofgem,8650325,15937292
+Beckburn Wind Farm,Onshore Wind,24135150,ofgem,0,24135150
+Milton Keynes Wind Farm,Onshore Wind,24114868,turver+ofgem,6670420,17444447
+"Boulfruich Wind Farm - A,C",Onshore Wind,24012555,turver+ofgem,9102645,14909910
+Goonhilly Downs Wind Farm,Onshore Wind,23921522,turver+ofgem,6212164,17709359
+Callagheen Wind Farm,Onshore Wind,23757549,turver+ofgem,11309873,12447676
+Dunmore Wind Farm Ltd,Onshore Wind,23663881,turver+ofgem,2503072,21160810
+CARNO B,Onshore Wind,23630899,turver+ofgem,8033586,15597313
+Ovenden Moor WF,Onshore Wind,23488790,ofgem,0,23488790
+Wathegar 2 Wind Farm,Onshore Wind,23410396,ofgem,0,23410396
+CARNO A,Onshore Wind,23400391,turver+ofgem,7991873,15408519
+Turncole Wind Farm,Onshore Wind,22588363,ofgem,0,22588363
+North Steads Wind Farm - GP,Onshore Wind,22445974,ofgem,0,22445974
+Penny Hill Wind Farm,Onshore Wind,22415548,turver+ofgem,2697624,19717924
+MYNYDD CLOGAU,Onshore Wind,22397596,turver+ofgem,7910254,14487342
+CEMMAES C WINDFARM,Onshore Wind,22188026,turver+ofgem,7952274,14235752
+Wingates Wind Farm,Onshore Wind,22168781,turver+ofgem,2600844,19567937
+Church Hill Energy Limited,Onshore Wind,22081319,turver+ofgem,5073476,17007843
+Biggleswade Wind Generating Station,Onshore Wind,21916460,turver+ofgem,2425183,19491277
+Burton Wold,Onshore Wind,21680780,turver+ofgem,1200796,20479985
+Maesgwyn Wind Farm,Onshore Wind,21626694,turver+ofgem,6383910,15242785
+Mynydd Bwllfa Wind Farm,Onshore Wind,21580571,turver+ofgem,0,21580571
+Gayton Le Marsh Wind Farm,Onshore Wind,21401826,turver+ofgem,0,21401826
+Yelvertoft Wind Farm,Onshore Wind,21129390,turver+ofgem,3018371,18111020
+Altaveedan Wind Farm,Onshore Wind,20907546,ofgem,0,20907546
+Llidiartywaun Wind Farm - A,Onshore Wind,20905921,turver+ofgem,8694806,12211115
+Langhope Rig Wind Farm,Onshore Wind,20877093,turver+ofgem,12817,20864276
+Knabs Ridge Wind Farm (12/12/2007),Onshore Wind,20857224,turver+ofgem,7176582,13680642
+Glen App,Onshore Wind,20829426,ofgem,0,20829426
+Bishopthorpe,Onshore Wind,20807317,ofgem,0,20807317
+Long Mountain,Onshore Wind,20673766,ofgem,0,20673766
+"Coldham Wind Farm - A, E",Onshore Wind,20639082,turver+ofgem,7985401,12653682
+Todmorden Moor Wind Farm full,Onshore Wind,20588950,turver+ofgem,1055221,19533729
+Coal Clough Repowering,Onshore Wind,20509074,turver+ofgem,1034523,19474551
+Hill of Glaschyle,Onshore Wind,20439370,ofgem,0,20439370
+MYNYDD GORDDU,Onshore Wind,20316371,turver+ofgem,6869288,13447083
+Castlecraig Wind Farm,Onshore Wind,20240755,ofgem,0,20240755
+Boyndie - A,Onshore Wind,20029400,turver+ofgem,0,20029400
+Crockandun Windfarm,Onshore Wind,19944416,ofgem,0,19944416
+Slieve Divena 2 Wind Farm,Onshore Wind,19746856,ofgem,0,19746856
+Middleton Windfarm,Onshore Wind,19333691,turver+ofgem,3317631,16016060
+North Pickenham Windfarm - A,Onshore Wind,19331688,turver+ofgem,0,19331688
+Deeping St Nicholas Wind Farm - A,Onshore Wind,19096417,turver+ofgem,0,19096417
+"Earlseat Wind Farm, Kirkcaldy",Onshore Wind,18961200,turver+ofgem,1233704,17727496
+Whitemill Wind Farm,Onshore Wind,18854500,turver+ofgem,3833432,15021068
+Armistead Wind Farm,Onshore Wind,18773745,turver+ofgem,3004562,15769182
+Llangwyryfon Windfarm,Onshore Wind,18751308,turver+ofgem,6574727,12176581
+Jack's Lane Wind Farm,Onshore Wind,18610881,turver+ofgem,69454,18541427
+Crystal Rig III Windfarm,Onshore Wind,18548655,ofgem,0,18548655
+Altahullion 2 Wind Farm - A,Onshore Wind,18528616,turver+ofgem,7692777,10835839
+Bamber's Farm Wind Park Ltd - A,Onshore Wind,18460346,turver+ofgem,7507778,10952568
+Carn Hill Windfarm,Onshore Wind,18450668,turver+ofgem,2947758,15502910
+Tallentire,Onshore Wind,18336980,turver+ofgem,2636035,15700945
+Bryn Titli Wind Farm,Onshore Wind,18292286,turver+ofgem,6279474,12012812
+Blantyre Muir Wind Energy Ltd,Onshore Wind,18116909,turver+ofgem,2359331,15757578
+POLWHAT RIG WINDFARM,Onshore Wind,18113575,turver+ofgem,8058621,10054954
+DEUCHERAN HILL,Onshore Wind,18111826,turver+ofgem,6702315,11409512
+Rhodders,Onshore Wind,18106293,turver+ofgem,0,18106293
+Edintore Wind Farm,Onshore Wind,17917565,ofgem,0,17917565
+Wathegar Wind Farm,Onshore Wind,17890593,turver+ofgem,2501707,15388886
+Port of Liverpool Wind Farm,Onshore Wind,17887349,turver+ofgem,6047531,11839818
+Seamer Wind Farm,Onshore Wind,17803004,turver+ofgem,3326902,14476102
+Bankend Rig Windfarm,Onshore Wind,17742811,turver+ofgem,2701859,15040952
+Thornog Windfarm,Onshore Wind,17607238,turver+ofgem,882194,16725044
+Wheelhouse Energy (NI) Limited,Onshore Wind,17549198,ofgem,0,17549198
+Hellrigg Wind Farm,Onshore Wind,17548189,turver+ofgem,3982006,13566184
+WHARRELS HILL WINDFARM,Onshore Wind,17245585,turver+ofgem,6009595,11235990
+Haswell Moor WF,Onshore Wind,17224187,turver+ofgem,4735402,12488784
+Earls Hall Farm1,Onshore Wind,17038763,turver+ofgem,2991560,14047203
+Molly Mountain,Onshore Wind,17033328,turver+ofgem,637419,16395908
+Barmoor,Onshore Wind,16935735,turver+ofgem,557834,16377901
+Broughshane Wind Farm,Onshore Wind,16932093,ofgem,0,16932093
+Corrimony Wind Farm,Onshore Wind,16931364,turver+ofgem,2543122,14388241
+Bin Mountain Wind Farm (NI) Ltd - A (5/2/07),Onshore Wind,16915644,turver+ofgem,6771161,10144483
+Craig Wind Farm,Onshore Wind,16880789,turver+ofgem,5832526,11048263
+CREPL,Onshore Wind,16878142,turver+ofgem,1384727,15493415
+Wolf Bog Wind Farm - A (10/09/2007),Onshore Wind,16839565,turver+ofgem,7378738,9460826
+Ransonmoor Wind Farm - A (1/03/07),Onshore Wind,16773949,turver+ofgem,6633768,10140182
+Kiln Pit Hill Wind Farm,Onshore Wind,16706219,turver+ofgem,2993542,13712677
+Sancton Hill Wind Farm,Onshore Wind,16642946,turver+ofgem,3287294,13355653
+Pearie Law Wind Farm,Onshore Wind,16596177,ofgem,0,16596177
+OUT NEWTON,Onshore Wind,16521063,turver+ofgem,6365623,10155440
+Ewe Hill 1,Onshore Wind,16509552,ofgem,0,16509552
+Dummuies Windfarm - A,Onshore Wind,16470827,turver+ofgem,6200769,10270058
+Red Tile Wind Farm 1 - A,Onshore Wind,16431822,turver+ofgem,5616478,10815344
+Winwick Wind Farm_Full,Onshore Wind,16424918,ofgem,0,16424918
+Lochlebank Windfarm,Onshore Wind,16415476,turver+ofgem,4092933,12322543
+Reaps Moss,Onshore Wind,16412562,turver+ofgem,0,16412562
+BEARS DOWN RESERVOIR,Onshore Wind,16379410,turver+ofgem,5692382,10687028
+BENDEALT WINDFARM,Onshore Wind,16186331,turver+ofgem,5899464,10286867
+Delabole Wind Farm Repower,Onshore Wind,16147761,turver+ofgem,4602313,11545448
+Eglish,Onshore Wind,16044719,ofgem,0,16044719
+Bessy Bell Windfarm (NI) Limited,Onshore Wind,16040531,turver+ofgem,5965008,10075523
+Batsworthy Cross Wind Farm,Onshore Wind,15943238,ofgem,0,15943238
+Clachan Flats,Onshore Wind,15719441,turver+ofgem,6141134,9578307
+Glass Moor II,Onshore Wind,15689383,turver+ofgem,2407783,13281601
+MEALL AN TUIRC WIND FARM,Onshore Wind,15604026,turver+ofgem,5446852,10157174
+Red Tile Wind Farm 2 - A,Onshore Wind,15602748,turver+ofgem,0,15602748
+Denzell Downs Windfarm,Onshore Wind,15483077,turver+ofgem,0,15483076
+OraMore Wind Farm,Onshore Wind,15479062,ofgem,0,15479062
+Lindhurst Wind Farm,Onshore Wind,15418487,turver+ofgem,4368716,11049770
+Gordonstown Wind Farm,Onshore Wind,15358227,turver+ofgem,2196749,13161477
+Meikle Carewe,Onshore Wind,15244324,turver+ofgem,2021991,13222333
+Neilston Community Wind Farm,Onshore Wind,15209739,turver+ofgem,2381915,12827824
+Den Brook Wind Farm,Onshore Wind,15166615,ofgem,0,15166615
+Low Spinney,Onshore Wind,15036427,turver+ofgem,3837045,11199382
+Gortfinbar Wind Farm,Onshore Wind,14925843,ofgem,0,14925843
+Grange Wind Farm 2,Onshore Wind,14876152,turver+ofgem,0,14876152
+Burton Pidsea Wind Farm,Onshore Wind,14873607,turver+ofgem,1599687,13273921
+Emly Bank RO,Onshore Wind,14813703,turver+ofgem,0,14813703
+Broom Hill,Onshore Wind,14787978,turver+ofgem,4785163,10002815
+Woolley Hill Wind Farm,Onshore Wind,14664635,turver+ofgem,300415,14364219
+Penrhyddlan Wind Farm - A,Onshore Wind,14650659,turver+ofgem,5500925,9149734
+AOE Windfarm,Onshore Wind,14613516,turver+ofgem,738525,13874991
+Kelmarsh Wind Farm_Full,Onshore Wind,14431853,turver+ofgem,0,14431853
+BEINN GHLAS WINDFARM,Onshore Wind,14386494,turver+ofgem,4833497,9552997
+GALLOW RIG,Onshore Wind,14213024,turver+ofgem,5948441,8264583
+Seegronan1 Windfarm,Onshore Wind,14136231,ofgem,0,14136231
+Wern Ddu,Onshore Wind,14076277,turver+ofgem,4300176,9776101
+Sober Hill A,Onshore Wind,14047590,turver+ofgem,1917586,12130004
+Taff Ely Wind Farm - A,Onshore Wind,13991057,turver+ofgem,4757942,9233115
+Strath of Brydock,Onshore Wind,13866581,turver+ofgem,4420563,9446018
+St Breock Wind Farm,Onshore Wind,13827872,turver+ofgem,0,13827872
+Cregganconroe WF,Onshore Wind,13614481,ofgem,0,13614481
+FEPODWT,Offshore Wind,13594287,turver+ofgem,345318,13248969
+Langley,Onshore Wind,13565741,turver+ofgem,4557583,9008159
+Carcant Windfarm,Onshore Wind,13448412,turver+ofgem,4364103,9084308
+Burgar Hill Wind Farm - A,Onshore Wind,13408261,turver+ofgem,4978677,8429584
+GWEL Operating Company Ltd,Onshore Wind,13361893,turver+ofgem,2431125,10930768
+Boardinghouse Windfarm Limited,Onshore Wind,13289954,turver+ofgem,0,13289953
+Barlockhart Moor Wind Energy Limited,Onshore Wind,13281891,turver+ofgem,1576983,11704908
+Rhyd Y Groes Windfarm - A,Onshore Wind,13270635,turver+ofgem,4725354,8545281
+Red Gap Moor,Onshore Wind,13267908,ofgem,0,13267908
+Forss Wind Farm Phase 2,Onshore Wind,13166650,turver+ofgem,4669078,8497572
+Corkey Windfarm,Onshore Wind,13008557,turver+ofgem,5087748,7920809
+"McCain Foods Whittlesey - A,D (18/10/2007)",Onshore Wind,12789731,turver+ofgem,4900509,7889222
+Lilbourne Wind Farm,Onshore Wind,12672491,turver+ofgem,363114,12309377
+Red House Wind Farm - A,Onshore Wind,12671446,turver+ofgem,0,12671446
+Lough Hill Wind Farm - A,Onshore Wind,12637061,turver+ofgem,5231494,7405567
+Mynydd Portref Windfarm Extension,Onshore Wind,12605153,ofgem,0,12605153
+Marr Wind Farm,Onshore Wind,12602037,turver+ofgem,2911903,9690134
+Monnaboy Windfarm,Onshore Wind,12539613,turver+ofgem,0,12539613
+Lendrums Bridge Extension Site,Onshore Wind,12525498,turver+ofgem,4869035,7656463
+Watford Lodge Wind Farm,Onshore Wind,12465640,turver+ofgem,0,12465640
+Altamuskin Wind Farm,Onshore Wind,12448461,ofgem,0,12448461
+St John Hill,Onshore Wind,12421208,turver+ofgem,1851945,10569262
+Shantavny Wind Park,Onshore Wind,12328234,ofgem,0,12328234
+Hook Moor Wind Farm,Onshore Wind,12222098,turver+ofgem,0,12222098
+Achairn Energy,Onshore Wind,12144073,turver+ofgem,4072659,8071413
+New Albion Wind Farm,Onshore Wind,12071267,turver+ofgem,480759,11590508
+Sheerness Wind Farm,Onshore Wind,11957058,ofgem,0,11957058
+Teiges Mountain Wind Farm,Onshore Wind,11880196,ofgem,0,11880196
+Flimby,Onshore Wind,11877645,turver+ofgem,1846510,10031135
+Torrance Windfarm,Onshore Wind,11813503,turver+ofgem,1490069,10323434
+Wear Point Wind Farm,Onshore Wind,11691165,turver+ofgem,795638,10895528
+Hammars Hill,Onshore Wind,11640133,turver+ofgem,3176019,8464114
+Rigged Hill Windfarm,Onshore Wind,11585094,turver+ofgem,4146820,7438274
+Hazlehead,Onshore Wind,11544163,turver+ofgem,2677552,8866610
+Owenreagh Wind Farm,Onshore Wind,11305289,turver+ofgem,4064094,7241195
+Spaldington Airfield Wind Farm (1),Onshore Wind,11226272,turver+ofgem,0,11226272
+Srondoire Wind Farm,Onshore Wind,11136556,turver+ofgem,0,11136556
+Walkway Wind Farm 1,Onshore Wind,10978903,turver+ofgem,3885073,7093829
+Ark Hill Wind Farm,Onshore Wind,10921043,turver+ofgem,1673130,9247913
+Muirhall WF Extension 1 LTD,Onshore Wind,10896647,turver+ofgem,0,10896647
+Mynydd Portref Windfarm,Onshore Wind,10882959,turver+ofgem,2246463,8636497
+Port of Tilbury Wind Farm,Onshore Wind,10880404,turver+ofgem,1093530,9786874
+Lochcarnan Community Wind Farm,Onshore Wind,10815148,turver+ofgem,0,10815148
+Inishative WF,Onshore Wind,10812414,ofgem,0,10812414
+Beinn Ghrideag wind farm,Onshore Wind,10796646,turver+ofgem,0,10796646
+Heysham South Wind Farm,Onshore Wind,10782911,turver+ofgem,27106,10755805
+Bilsthorpe Wind Farm,Onshore Wind,10769427,turver+ofgem,1635251,9134176
+Sisters Wind Farm - GP,Onshore Wind,10763959,ofgem,0,10763959
+Crockdun,Onshore Wind,10743309,ofgem,0,10743309
+Hallburn Farm Wind Farm - GP,Onshore Wind,10721880,ofgem,0,10721880
+Westfield Wind Farm,Onshore Wind,10646925,turver+ofgem,1725478,8921447
+"Bristol Port Wind Park Ltd - A,D,  (01/07/2007)",Onshore Wind,10616806,turver+ofgem,4241009,6375798
+Blackstone Edge,Onshore Wind,10610974,turver+ofgem,1602699,9008275
+St. Fergus,Onshore Wind,10596992,turver+ofgem,1748278,8848715
+Winscales Phase II,Onshore Wind,10572028,turver+ofgem,3758937,6813091
+Ramsey 2 Wind Farm,Onshore Wind,10497270,turver+ofgem,4677,10492593
+Spicer Hill Wind Farm,Onshore Wind,10495416,turver+ofgem,1902202,8593214
+Hill of Fiddes Wind Farm,Onshore Wind,10472384,turver+ofgem,3165248,7307136
+Lairg Wind Farm Limited,Onshore Wind,10422198,turver+ofgem,1924079,8498118
+Good Energy Hampole Windfarm,Onshore Wind,10399944,turver+ofgem,823984,9575959
+Tullymurdoch Windfarm,Onshore Wind,10369132,ofgem,0,10369132
+Tedder Hill,Onshore Wind,10046288,turver+ofgem,1223624,8822664
+HAGSHAW HILL B,Onshore Wind,10003608,ofgem,0,10003608
+"Hameldon Hill Wind Farm - A, E (01/02/07)",Onshore Wind,9961225,turver+ofgem,3779521,6181704
+Cairnborrow Wind Farm,Onshore Wind,9931444,ofgem,0,9931444
+Lambs Hill,Onshore Wind,9913362,ofgem,0,9913362
+TRYSGLWYN,Onshore Wind,9870832,turver+ofgem,3431330,6439502
+Ferndale Wind farm,Onshore Wind,9865793,turver+ofgem,2480388,7385405
+Lochhead Wind Farm,Onshore Wind,9759444,turver+ofgem,3105873,6653571
+Winscales Moor Wind Farm,Onshore Wind,9748860,turver+ofgem,3222072,6526788
+Muirhall Windfarm Extension Ltd,Onshore Wind,9681710,turver+ofgem,708280,8973429
+Newton of Fortrie,Onshore Wind,9594103,turver+ofgem,720017,8874087
+Lochend Windfarm,Onshore Wind,9582932,ofgem,0,9582932
+Falkirk Tod Hill Wind Farm,Onshore Wind,9466933,turver+ofgem,234772,9232161
+Walkway Wind Farm 2,Onshore Wind,9448787,turver+ofgem,3473769,5975018
+Elliots Hill,Onshore Wind,9445040,turver+ofgem,3253604,6191436
+Mynydd Brombil Wind Farm,Onshore Wind,9389363,ofgem,0,9389363
+LOWCA,Onshore Wind,9348652,turver+ofgem,3125186,6223466
+Glenbuck,Onshore Wind,9280473,ofgem,0,9280473
+OLDSIDE,Onshore Wind,9276318,turver+ofgem,3217791,6058528
+Triodos Renewables (Severn) limited,Onshore Wind,9267028,turver+ofgem,997529,8269499
+Hoprigshiels,Onshore Wind,9264571,ofgem,0,9264571
+Burton Wold Wind Farm South,Onshore Wind,9181396,ofgem,0,9181396
+Fairfield Wind Farm,Onshore Wind,9169335,turver+ofgem,2535131,6634204
+Lendrums Bridge (NFFO) - A,Onshore Wind,9139340,turver+ofgem,3138088,6001252
+Bryn Blaen Wind Farm,Onshore Wind,9077943,ofgem,0,9077943
+Carsington,Onshore Wind,8994651,turver+ofgem,852541,8142110
+Bessy Bell Windfarm,Onshore Wind,8926230,turver+ofgem,3054687,5871543
+Hillhead of Auquhirie,Onshore Wind,8906231,turver+ofgem,1296743,7609489
+Pendine Wind Farm Limited,Onshore Wind,8888803,turver+ofgem,2823351,6065451
+South Sharpley Wind Farm,Onshore Wind,8863112,turver+ofgem,1520011,7343100
+Upper Holton Halesworth,Onshore Wind,8785275,turver+ofgem,0,8785274
+Airvolution Energy (Airfield) Limited,Onshore Wind,8717927,ofgem,0,8717927
+Westnewton Wind Farm,Onshore Wind,8696691,turver+ofgem,702100,7994591
+Great Eppleton WF,Onshore Wind,8538874,turver+ofgem,2621590,5917284
+"Merck, Sharp and Dohme Wind Turbines",Onshore Wind,8429330,turver+ofgem,2279181,6150150
+Jacksbank Wind,Onshore Wind,8370739,turver+ofgem,550127,7820612
+Phase 1 Bettyhill Wind Farm,Onshore Wind,8310326,turver+ofgem,1206415,7103911
+Beinn nan Oighrean Windfarm,Onshore Wind,8289509,turver+ofgem,2777311,5512198
+Greendykeside Wind Farm - A (20/09/2007),Onshore Wind,8269929,turver+ofgem,3042199,5227730
+GREAT EPPLETON FARM,Onshore Wind,8203804,turver+ofgem,2460119,5743685
+Clochnahill Wind Farm,Onshore Wind,8073457,turver+ofgem,1693336,6380121
+Kirkby Moor Wind Farm - A,Onshore Wind,7909369,turver+ofgem,3116977,4792392
+LAMBRIGG WINDFARM,Onshore Wind,7874178,turver+ofgem,3122430,4751749
+High Hedley 2,Onshore Wind,7789411,turver+ofgem,2796967,4992444
+Chiplow Wind Farm Ltd,Onshore Wind,7788760,turver+ofgem,0,7788760
+Hameldon Hill Extension,Onshore Wind,7760122,turver+ofgem,688254,7071868
+Roade Windfarm Limited,Onshore Wind,7678100,turver+ofgem,535794,7142306
+Mean Moor Wind Farm,Onshore Wind,7674609,ofgem,0,7674609
+Hill of Skilmafilly Full Accreditation,Onshore Wind,7634542,turver+ofgem,178742,7455800
+Newark Windfarm,Onshore Wind,7602835,ofgem,0,7602835
+Kirkton Wind Turbines,Onshore Wind,7568819,ofgem,0,7568819
+Workington Wind - A,Onshore Wind,7493333,turver+ofgem,3085236,4408097
+"Bilbster Wind Farm, (14/12/07)",Onshore Wind,7442653,turver+ofgem,2838495,4604159
+Dagenham Wind Park Limited - A.C,Onshore Wind,7418040,turver+ofgem,2712561,4705479
+Orchard End Windfarm,Onshore Wind,7342454,turver+ofgem,1009558,6332895
+Pen Bryn Oer Wind Farm,Onshore Wind,7335861,ofgem,0,7335861
+Galsworthy Wind Park Ltd,Onshore Wind,7333448,turver+ofgem,338953,6994495
+Potato Pot,Onshore Wind,7315189,ofgem,0,7315189
+Crockbaravally Wind Farm Limited,Onshore Wind,7315038,ofgem,0,7315038
+Auchadaduie Wind Farm,Onshore Wind,7276743,ofgem,0,7276743
+High Volts Wind Farm 2,Onshore Wind,7253362,turver+ofgem,2433404,4819958
+Beatrice Offshore Windfarm,Offshore Wind,7223787,turver,7223787,0
+Cloonty Windfarm,Onshore Wind,7166011,ofgem,0,7166011
+Westmill Wind Farm (19/02/2008) - A,Onshore Wind,7125372,turver+ofgem,2824935,4300437
+Burradale Windfarm Phase 1 - A,Onshore Wind,7065107,turver+ofgem,2363276,4701831
+Brownieleys,Onshore Wind,7037362,ofgem,0,7037362
+Eye Wind Generating System,Onshore Wind,7003336,turver+ofgem,592714,6410622
+Boundary Lane,Onshore Wind,6943084,turver+ofgem,0,6943084
+Drumduff Wind Farm,Onshore Wind,6932554,ofgem,0,6932554
+Newton Down Wind Farm Ltd - GP,Onshore Wind,6886601,ofgem,0,6886601
+Park Spring Wind Farm,Onshore Wind,6871879,turver+ofgem,0,6871879
+"Nissan Wind Farm - A,C,D",Onshore Wind,6705275,turver+ofgem,2439545,4265729
+SIDDICK,Onshore Wind,6667277,turver+ofgem,2374510,4292767
+Trimdon Grange,Onshore Wind,6592091,turver+ofgem,2351406,4240685
+Dalby Wind Park Ltd,Onshore Wind,6576016,turver+ofgem,0,6576015
+Burnthouse Windfarm,Onshore Wind,6548945,turver+ofgem,930901,5618045
+CEMMAES B,Onshore Wind,6535908,turver+ofgem,2258382,4277526
+Blyth Harbour Wind Farm - A,Onshore Wind,6501436,turver+ofgem,1637986,4863450
+BLAEN BOWI WINDCLUSTER,Onshore Wind,6470526,turver+ofgem,2442250,4028275
+Royd Moor Windfarm - A,Onshore Wind,6451370,turver+ofgem,2986307,3465063
+Shepham Wind Farm,Onshore Wind,6410633,ofgem,0,6410633
+Kinegar,Onshore Wind,6403855,ofgem,0,6403855
+"Owenreagh Windfarms- A,C",Onshore Wind,6402156,turver+ofgem,3958746,2443410
+Haddo Wind Turbines,Onshore Wind,6349609,turver+ofgem,1597053,4752556
+High Haswell Wind Farm,Onshore Wind,6346488,turver+ofgem,1604043,4742445
+Deuchries Wind Farm,Onshore Wind,6338019,ofgem,0,6338019
+Gevens,Onshore Wind,6281621,ofgem,0,6281621
+Slieveglass Wind Farm,Onshore Wind,6252003,ofgem,0,6252003
+Eshmore,Onshore Wind,6246773,ofgem,0,6246773
+Dyffryn Brodyn Wind Farm - A,Onshore Wind,6231202,turver+ofgem,2328421,3902781
+Braich Ddu (5/07/07),Onshore Wind,6032216,turver+ofgem,2117492,3914724
+FAR OLD PARK FARM,Onshore Wind,5982833,turver+ofgem,1837008,4145825
+NWDL,Onshore Wind,5972056,turver+ofgem,1819838,4152218
+Four Burrows Wind Farm - A,Onshore Wind,5958728,turver+ofgem,2191289,3767439
+Middle Balbeggie,Onshore Wind,5957956,ofgem,0,5957956
+Burradale Wind Farm Phase 2 -A,Onshore Wind,5918441,turver+ofgem,2031995,3886446
+Arnish Moor Windfarm - A,Onshore Wind,5912491,turver+ofgem,2217129,3695362
+Loscar,Onshore Wind,5675643,turver+ofgem,1699480,3976163
+PARC-CYNOG,Onshore Wind,5577511,turver+ofgem,1932263,3645249
+MOEL MAELOGEN,Onshore Wind,5543865,turver+ofgem,1771063,3772802
+House o'Hill,Onshore Wind,5455245,turver+ofgem,1512347,3942897
+Bernard Matthews Wind Farm Weston LLP,Onshore Wind,5393698,turver+ofgem,455360,4938338
+Barns of Ayre,Onshore Wind,5392960,turver+ofgem,736176,4656784
+Corby Knowe WF,Onshore Wind,5360330,ofgem,0,5360330
+North Pickenham Airfield,Onshore Wind,5353078,turver+ofgem,383026,4970052
+ROYAL SEAFORTH DOCKS,Onshore Wind,5325989,turver+ofgem,2077368,3248621
+THORFINN WIND FARM,Onshore Wind,5298698,turver+ofgem,2216411,3082287
+Irvine GSK Wind Turbines,Onshore Wind,5254146,turver+ofgem,563593,4690552
+CROFTING POWER (HILL OF LYBSTER),Onshore Wind,5252544,turver+ofgem,1813277,3439268
+Harthill Wind Farm,Onshore Wind,5230445,turver+ofgem,0,5230445
+Mossmorran,Onshore Wind,5203378,turver+ofgem,0,5203378
+Mackies Hill of Easterton Wind Turbine - D,Onshore Wind,5159374,turver+ofgem,1888613,3270760
+Brotherton Wind Farm,Onshore Wind,5116521,ofgem,0,5116521
+St John's Wells Wind Farm,Onshore Wind,5113348,turver+ofgem,1828197,3285151
+Cairnhill Windfarm,Onshore Wind,5112745,turver+ofgem,1693181,3419564
+Harlock Hill Wind Farm,Onshore Wind,5109231,ofgem,0,5109231
+Ovenden Moor Windfarm - A,Onshore Wind,5098094,turver,5098094,0
+Milton of Fisherie Wind Turbines,Onshore Wind,5094187,turver+ofgem,0,5094187
+Skelmonae Windfarm Ltd,Onshore Wind,5090364,turver+ofgem,1602595,3487769
+Burgar Hill Renewables 1,Onshore Wind,5055928,turver+ofgem,1894968,3160960
+Flotta Wind Farm,Onshore Wind,4963281,turver+ofgem,1488712,3474569
+Dundee Merchant Wind Park Limited - A,Onshore Wind,4919456,turver+ofgem,1758683,3160773
+Brackagh Wind Farm,Onshore Wind,4843663,ofgem,0,4843663
+Ballymena Wind Park Limited,Onshore Wind,4828441,turver+ofgem,740950,4087491
+Welton of Creuchies Wind Farm,Onshore Wind,4724860,ofgem,0,4724860
+Cairnmore,Onshore Wind,4584516,turver+ofgem,1276349,3308167
+Cathkin Braes Wind Farm,Onshore Wind,4570857,turver+ofgem,702631,3868226
+RHEIDOL WINDFARM,Onshore Wind,4550654,turver+ofgem,1598802,2951852
+Thorfinn Wind Energy Project (NM1500),Onshore Wind,4539259,turver+ofgem,1541333,2997926
+"Castle Pill Farm 1 - A, C",Onshore Wind,4523862,turver+ofgem,1471055,3052807
+Craig Wind Farm 2,Onshore Wind,4502710,ofgem,0,4502710
+Ramsey,Onshore Wind,4478255,turver+ofgem,1526129,2952125
+Dunsland Cross Windfarm,Onshore Wind,4434035,ofgem,0,4434035
+West Knock Wind Cluster,Onshore Wind,4310244,turver+ofgem,998601,3311643
+Greenhill Wind Turbine,Onshore Wind,4273386,turver+ofgem,879165,3394221
+High Pow - A,Onshore Wind,4246700,turver+ofgem,0,4246700
+Melton Wind Farm,Onshore Wind,4224582,ofgem,0,4224582
+High Sharpley - A,Onshore Wind,4025603,turver+ofgem,1470273,2555330
+Ardgrain Wind Cluster,Onshore Wind,4012304,turver+ofgem,1146333,2865971
+HARE HILL,Onshore Wind,3911980,turver+ofgem,1535842,2376138
+Haverigg 3 Windcluster,Onshore Wind,3896145,turver+ofgem,1330674,2565470
+HAFOTY UCHA 2,Onshore Wind,3885087,turver+ofgem,1324592,2560494
+Gairnieston Wind Cluster,Onshore Wind,3880535,turver+ofgem,1035266,2845270
+Coal Clough Windfarm - A,Onshore Wind,3864324,turver,3864324,0
+Shooters Bottom Wind Park Ltd,Onshore Wind,3856682,turver+ofgem,1398271,2458411
+GWDL,Onshore Wind,3843662,turver+ofgem,1078506,2765155
+HIGH VOLTS WIND FARM,Onshore Wind,3812366,turver+ofgem,1342792,2469573
+HEDLEY HOPE,Onshore Wind,3782268,turver+ofgem,1281207,2501061
+Haverigg 4 Windcluster,Onshore Wind,3769581,turver+ofgem,1421712,2347869
+TOW LAW WIND FARM,Onshore Wind,3756226,turver+ofgem,1333587,2422639
+Roskrow Barton (17/12/2007),Onshore Wind,3731384,turver+ofgem,1362959,2368425
+Alveston Wind Park Limited,Onshore Wind,3701826,ofgem,0,3701826
+The Hollies Wind Farm - (21/01/2008),Onshore Wind,3674633,turver+ofgem,1189680,2484953
+GREAT ORTON AIRFIELD,Onshore Wind,3629045,turver+ofgem,1300834,2328212
+Cold Northcott Windfarm,Onshore Wind,3598550,turver+ofgem,3116072,482479
+Keith Hill,Onshore Wind,3596959,ofgem,0,3596959
+Whittlesey,Onshore Wind,3595336,turver+ofgem,1030852,2564484
+Maesgwyn Extension.,Onshore Wind,3589607,turver+ofgem,0,3589607
+Lisglass Wind Ltd,Onshore Wind,3572798,turver+ofgem,22949,3549849
+HOLMSIDE HALL,Onshore Wind,3543388,turver+ofgem,1402509,2140879
+Hill of Balquhindachy Wind Turbine - A,Onshore Wind,3508729,turver+ofgem,0,3508729
+Redbog,Onshore Wind,3496749,turver+ofgem,1211253,2285496
+HAFOTTY UCHA,Onshore Wind,3464141,turver+ofgem,1116721,2347420
+"Hare Hill Wind Farm (eon) - A, C",Onshore Wind,3462470,turver+ofgem,1212605,2249865
+"Holmside Wind Farm - A,C",Onshore Wind,3461824,turver+ofgem,1235997,2225828
+Clondermot Wind Limited,Onshore Wind,3447462,turver+ofgem,0,3447462
+Darracott Moor Wind Farm,Onshore Wind,3220486,turver+ofgem,785859,2434627
+KIRKSTANTON AIRFIELD,Onshore Wind,3163431,turver+ofgem,1258305,1905126
+EAST TOWN END FARM,Onshore Wind,3102146,turver+ofgem,1152227,1949919
+French Farm Wind Farm,Onshore Wind,3099532,ofgem,0,3099532
+DRIGG (Ness Point),Onshore Wind,3089198,turver+ofgem,1405607,1683592
+Bogenlea Wind Turbine,Onshore Wind,3085416,turver+ofgem,194547,2890869
+Denhill Wind Turbine,Onshore Wind,3011310,turver+ofgem,746775,2264534
+"Spurness Windfarm - A,C",Onshore Wind,2965241,turver,2965241,0
+FORESTMOOR WIND PROJECT,Onshore Wind,2963114,turver+ofgem,1125494,1837620
+Glenwherry Wind Ltd,Onshore Wind,2815785,turver+ofgem,478209,2337575
+"Loftsome Bridge Water treatment Works - A, D (24/09/2007)",Onshore Wind,2806752,turver+ofgem,1167536,1639216
+Clinty,Onshore Wind,2800515,turver+ofgem,513711,2286804
+MAWLA GREENLANE FARM MOEL MAELOGAN,Onshore Wind,2774586,turver+ofgem,921112,1853474
+Courtstone Wind Turbine,Onshore Wind,2738948,turver+ofgem,698911,2040037
+Sober Hill B,Onshore Wind,2688536,turver+ofgem,353929,2334606
+Ballynahaye Road,Onshore Wind,2675635,turver+ofgem,0,2675635
+Luggie's Knowe,Onshore Wind,2662095,turver+ofgem,0,2662095
+Myres Hill Wind Turbine Test Site - A,Onshore Wind,2656181,turver+ofgem,887079,1769101
+SP0389,Onshore Wind,2641768,ofgem,0,2641768
+Worksop Wind Park Ltd,Onshore Wind,2613506,turver+ofgem,905081,1708424
+MD Renewables Limited,Onshore Wind,2567173,turver+ofgem,157777,2409397
+SP2045,Onshore Wind,2547699,ofgem,0,2547699
+farrell,Onshore Wind,2526978,turver+ofgem,249562,2277416
+LOWICK BEACON,Onshore Wind,2507314,turver+ofgem,1057424,1449891
+BLOOD HILL WIND TURBINE,Onshore Wind,2502348,turver+ofgem,1121217,1381132
+JockeysQuarter-GP,Onshore Wind,2499788,ofgem,0,2499788
+Croda Europe Wind Turbine,Onshore Wind,2477339,turver+ofgem,1280903,1196436
+MYROE 1060,Onshore Wind,2470869,ofgem,0,2470869
+SP0239 - GP,Onshore Wind,2422334,ofgem,0,2422334
+Liniclate B,Onshore Wind,2422258,turver+ofgem,849071,1573187
+SP0069,Onshore Wind,2414796,ofgem,0,2414796
+Wind Turbine 1,Onshore Wind,2397292,turver+ofgem,632410,1764882
+Criags Road,Onshore Wind,2393244,turver+ofgem,0,2393244
+St Breock Windfarm - A,Onshore Wind,2384857,turver,2384857,0
+First Wind 1038,Onshore Wind,2364468,turver+ofgem,0,2364468
+Dysart Energy,Onshore Wind,2334615,turver+ofgem,0,2334615
+SP0433,Onshore Wind,2327217,ofgem,0,2327217
+MYROE 1031,Onshore Wind,2315865,turver+ofgem,0,2315865
+"Longhill Wind Turbine - A,C",Onshore Wind,2299149,turver+ofgem,1305599,993550
+SP0847-GP,Onshore Wind,2253027,ofgem,0,2253027
+Ventus,Onshore Wind,2190318,turver+ofgem,144344,2045974
+SP0645,Onshore Wind,2185095,ofgem,0,2185095
+Crocknagrogan Ltd,Onshore Wind,2170146,turver+ofgem,168347,2001799
+Flack Micon,Onshore Wind,2165232,turver+ofgem,55034,2110197
+Stonetec,Onshore Wind,2156004,ofgem,0,2156004
+MYROE 1063,Onshore Wind,2135207,turver+ofgem,0,2135207
+Windmill Road,Onshore Wind,2134860,ofgem,0,2134860
+1045,Onshore Wind,2132186,ofgem,0,2132186
+SP0416,Onshore Wind,2121651,ofgem,0,2121651
+Nash WwTW Wind Turbine,Onshore Wind,2119397,ofgem,0,2119397
+Gortumly Hill Ltd,Onshore Wind,2112518,turver+ofgem,100369,2012149
+1007,Onshore Wind,2110270,ofgem,0,2110270
+Millview Wind Turbine,Onshore Wind,2088505,ofgem,0,2088505
+BURGAR HILL,Onshore Wind,2069454,turver+ofgem,0,2069454
+Carness Rock,Onshore Wind,2064610,ofgem,0,2064610
+1057,Onshore Wind,2062901,ofgem,0,2062901
+Crockanboy Wind,Onshore Wind,2037980,ofgem,0,2037980
+Green Park Wind Farm Limited - A,Onshore Wind,2030878,turver+ofgem,762365,1268513
+Dullerton Road,Onshore Wind,2026205,turver+ofgem,107081,1919124
+SP0595 - GP,Onshore Wind,2006198,ofgem,0,2006198
+BH Energy - Wind Turbines,Onshore Wind,1998723,turver+ofgem,205997,1792725
+Scalp250,Onshore Wind,1997532,turver+ofgem,196990,1800542
+Wind NI 1017,Onshore Wind,1995850,turver+ofgem,0,1995850
+AA McGuckian,Onshore Wind,1983118,turver+ofgem,169616,1813502
+ECOTECH WIND TURBINE GENERATOR,Onshore Wind,1982159,turver+ofgem,808126,1174033
+O'Neillwindenergyltd,Onshore Wind,1978461,ofgem,0,1978461
+Donard View,Onshore Wind,1960165,ofgem,0,1960165
+Carland Cross Windfarm,Onshore Wind,1956985,turver,1956985,0
+KIRKHEATON WIND FARM,Onshore Wind,1931298,turver+ofgem,659627,1271671
+Oldmill,Onshore Wind,1912182,turver+ofgem,62482,1849699
+Rodbaston WTG1 - GP,Onshore Wind,1904838,ofgem,0,1904838
+1067,Onshore Wind,1897271,ofgem,0,1897271
+Borough Wind,Onshore Wind,1894837,turver+ofgem,0,1894837
+G.C.,Onshore Wind,1888530,ofgem,0,1888530
+Peter Cunningham,Onshore Wind,1888332,turver+ofgem,188890,1699442
+Castlecaulfield,Onshore Wind,1887254,turver+ofgem,142318,1744936
+Bendooragh Road,Onshore Wind,1882484,turver+ofgem,0,1882484
+WNIP - 1049,Onshore Wind,1874825,ofgem,0,1874825
+SP3554,Onshore Wind,1869287,ofgem,0,1869287
+Woodlands Farm Wind Turbines,Onshore Wind,1860060,turver+ofgem,0,1860060
+Omagh 1,Onshore Wind,1852328,ofgem,0,1852328
+Lisahoppin Wind Turbine,Onshore Wind,1842968,turver+ofgem,0,1842968
+WEG 1044,Onshore Wind,1836549,ofgem,0,1836549
+Murrays Wind,Onshore Wind,1835719,turver+ofgem,0,1835719
+T.C.P Wind,Onshore Wind,1835606,turver+ofgem,0,1835606
+MABLETHORPE STW,Onshore Wind,1830120,turver+ofgem,816765,1013354
+Irvine-Wind Turbine,Onshore Wind,1819108,turver+ofgem,2078,1817030
+Moore Bros - Diamond Field,Onshore Wind,1797807,turver+ofgem,313165,1484642
+Rodbaston WTG2,Onshore Wind,1797482,ofgem,0,1797482
+Pomeroy Full,Onshore Wind,1796531,turver+ofgem,0,1796531
+SP2937,Onshore Wind,1791335,ofgem,0,1791335
+1175,Onshore Wind,1782077,ofgem,0,1782077
+Callagheen Wind,Onshore Wind,1779465,ofgem,0,1779465
+Corrinare Road,Onshore Wind,1763148,ofgem,0,1763148
+Outlack Energy,Onshore Wind,1755454,ofgem,0,1755454
+"Northfield Wind Energy Project Burray- A,C",Onshore Wind,1750865,turver+ofgem,0,1750865
+Doon,Onshore Wind,1750485,turver+ofgem,0,1750485
+James Moore,Onshore Wind,1748768,turver+ofgem,249709,1499059
+The Rock 250.,Onshore Wind,1745937,ofgem,0,1745937
+Bunlougher,Onshore Wind,1745459,ofgem,0,1745459
+1073,Onshore Wind,1743879,ofgem,0,1743879
+Killyruddan Road - GP,Onshore Wind,1739804,ofgem,0,1739804
+Aughnagurgan - GP,Onshore Wind,1734402,ofgem,0,1734402
+Lisnoo Power Ltd,Onshore Wind,1731807,turver+ofgem,1516,1730291
+WNIP 1068,Onshore Wind,1725001,ofgem,0,1725001
+Stonypath,Onshore Wind,1716334,ofgem,0,1716334
+Rockstown 250,Onshore Wind,1712194,turver+ofgem,0,1712194
+SW 1092,Onshore Wind,1709160,turver+ofgem,0,1709160
+MPG - Portglenone,Onshore Wind,1706947,turver+ofgem,75818,1631129
+Carnlea A,Onshore Wind,1705845,turver+ofgem,32518,1673326
+Katie 6,Onshore Wind,1701217,ofgem,0,1701217
+Cloughmills 1 - GP,Onshore Wind,1698077,ofgem,0,1698077
+1059,Onshore Wind,1694911,ofgem,0,1694911
+Moneysallin Park,Onshore Wind,1693645,ofgem,0,1693645
+GREAT ORTON,Onshore Wind,1685790,turver+ofgem,543920,1141870
+Crossness STW wind turbine,Onshore Wind,1674268,turver+ofgem,156627,1517641
+SP2701,Onshore Wind,1673121,ofgem,0,1673121
+CFFTurbine1,Onshore Wind,1661094,ofgem,0,1661094
+Cloughmills Two,Onshore Wind,1645713,ofgem,0,1645713
+Cullen,Onshore Wind,1638562,ofgem,0,1638562
+Ballure,Onshore Wind,1638002,turver+ofgem,47587,1590415
+WLD,Onshore Wind,1626635,ofgem,0,1626635
+GGE1,Onshore Wind,1620206,ofgem,0,1620206
+Breagho37,Onshore Wind,1605695,ofgem,0,1605695
+Drin Road,Onshore Wind,1593432,turver+ofgem,226635,1366797
+Ballinderry Wind,Onshore Wind,1589044,turver+ofgem,60761,1528283
+Onekel Energy,Onshore Wind,1583950,ofgem,0,1583950
+1082,Onshore Wind,1582100,ofgem,0,1582100
+Braidenhill,Onshore Wind,1574989,turver+ofgem,540017,1034972
+Glen 250.,Onshore Wind,1574372,ofgem,0,1574372
+Tullykevin,Onshore Wind,1558716,ofgem,0,1558716
+Wind NI 1040,Onshore Wind,1545925,turver+ofgem,0,1545925
+GGE 3,Onshore Wind,1544789,ofgem,0,1544789
+Silo Field,Onshore Wind,1538181,ofgem,0,1538181
+"Green Hill Road, Belfast",Onshore Wind,1536159,turver+ofgem,53172,1482987
+Altagarron Wind Turbine,Onshore Wind,1533703,turver+ofgem,32215,1501488
+Mullyneil Road - GP,Onshore Wind,1523196,ofgem,0,1523196
+Laurel Lane - Annet,Onshore Wind,1512606,ofgem,0,1512606
+AGH ENERGY,Onshore Wind,1510405,turver+ofgem,194701,1315704
+Craighill,Onshore Wind,1505768,ofgem,0,1505768
+Lesley - wind turbine,Onshore Wind,1490334,turver+ofgem,95591,1394743
+Wind NI 1027,Onshore Wind,1489104,turver+ofgem,8227,1480877
+castletown renewable energy ltd,Onshore Wind,1488932,turver+ofgem,205252,1283680
+1081,Onshore Wind,1488220,ofgem,0,1488220
+1051,Onshore Wind,1482900,ofgem,0,1482900
+T1 Erne Wind - GP,Onshore Wind,1481821,ofgem,0,1481821
+Screeby,Onshore Wind,1478765,turver+ofgem,203237,1275528
+Nigel Jordan,Onshore Wind,1471356,turver+ofgem,161288,1310068
+RSRTurbine2,Onshore Wind,1463968,ofgem,0,1463968
+Kerrs Hill,Onshore Wind,1456971,turver+ofgem,0,1456970
+WEG 1028,Onshore Wind,1452909,turver+ofgem,0,1452909
+Macken-T1,Onshore Wind,1447648,turver+ofgem,16887,1430762
+TRANNACK DOWNS,Onshore Wind,1442555,turver+ofgem,541662,900893
+Terrydoo 1,Onshore Wind,1435982,ofgem,0,1435982
+River Field,Onshore Wind,1433760,turver+ofgem,0,1433760
+National Offshore Wind Turbine Test Facility (NOWTTF),Onshore Wind,1428443,turver+ofgem,545752,882691
+Drumkeen250.,Onshore Wind,1423768,ofgem,0,1423768
+Barleyhill-GP,Onshore Wind,1422971,ofgem,0,1422971
+Rogers WTG,Onshore Wind,1419034,ofgem,0,1419034
+Wind NI 1024,Onshore Wind,1417199,turver+ofgem,0,1417199
+Alan Campbell,Onshore Wind,1412576,turver+ofgem,251549,1161027
+P.M-GP,Onshore Wind,1411383,ofgem,0,1411383
+Slievenahanaghan,Onshore Wind,1408864,turver+ofgem,140234,1268630
+scottenergy 01,Onshore Wind,1405870,turver+ofgem,156193,1249677
+Creaghan Hill,Onshore Wind,1405858,turver+ofgem,134166,1271692
+SP0516,Onshore Wind,1402642,ofgem,0,1402642
+1093,Onshore Wind,1400108,ofgem,0,1400108
+1090,Onshore Wind,1399410,ofgem,0,1399410
+Errigal,Onshore Wind,1395874,ofgem,0,1395874
+1094,Onshore Wind,1395042,ofgem,0,1395042
+MPG Portrush,Onshore Wind,1393067,ofgem,0,1393067
+Wind NI 1016,Onshore Wind,1391817,turver+ofgem,16584,1375233
+Coa Energy,Onshore Wind,1390497,ofgem,0,1390497
+NBE-005,Onshore Wind,1388646,ofgem,0,1388646
+LW 001,Onshore Wind,1382989,ofgem,0,1382989
+Leam Generation,Onshore Wind,1381602,turver+ofgem,21433,1360169
+SP0517,Onshore Wind,1380883,ofgem,0,1380883
+1075,Onshore Wind,1379788,ofgem,0,1379788
+Kerr - Rathfriland Road,Onshore Wind,1379721,ofgem,0,1379721
+Killoon 1 -GP,Onshore Wind,1376418,ofgem,0,1376418
+Terrydoo 2,Onshore Wind,1370227,ofgem,0,1370227
+1062,Onshore Wind,1369822,ofgem,0,1369822
+Begley Hilltop,Onshore Wind,1360238,turver+ofgem,266066,1094172
+HARLOCK HILL,Onshore Wind,1354720,turver+ofgem,1309857,44863
+Sheepwalk Road - Deepbridge,Onshore Wind,1348934,turver+ofgem,0,1348933
+Ardglass Road,Onshore Wind,1345783,ofgem,0,1345783
+Cooltrain Turbine 1,Onshore Wind,1344839,ofgem,0,1344839
+Islands Of Carnmoon,Onshore Wind,1344797,turver+ofgem,0,1344797
+Kingsfort Energy,Onshore Wind,1344538,ofgem,0,1344538
+North Carneatly,Onshore Wind,1338205,ofgem,0,1338205
+Kilsannagh Road,Onshore Wind,1334978,ofgem,0,1334978
+WEG 1069 -GP,Onshore Wind,1332124,ofgem,0,1332124
+Gorticross - GP,Onshore Wind,1329819,ofgem,0,1329819
+Horse Park Wind,Onshore Wind,1326234,ofgem,0,1326234
+Rathriland Road - McIlroy,Onshore Wind,1324767,ofgem,0,1324767
+1064,Onshore Wind,1321884,ofgem,0,1321884
+GlenlearyRoad250,Onshore Wind,1321878,ofgem,0,1321878
+Corlea Enterprises,Onshore Wind,1321218,turver+ofgem,0,1321218
+YAAK,Onshore Wind,1320201,turver+ofgem,302360,1017841
+Garrisonhillwindltd,Onshore Wind,1318343,ofgem,0,1318343
+Gigha Windmills,Onshore Wind,1314963,turver+ofgem,504332,810630
+Baleney Renewables 225,Onshore Wind,1309636,turver+ofgem,45509,1264128
+WEG 1054,Onshore Wind,1308353,turver+ofgem,16584,1291770
+Slieve Croob Dromara,Onshore Wind,1306853,ofgem,0,1306853
+Shanmagherywindltd,Onshore Wind,1293316,turver+ofgem,186663,1106653
+Cavey-Road - GP,Onshore Wind,1290376,ofgem,0,1290376
+hill renewables,Onshore Wind,1288926,turver+ofgem,223057,1065868
+K2 Power Randalstown,Onshore Wind,1287821,ofgem,0,1287821
+Causeway T2,Onshore Wind,1287412,turver+ofgem,0,1287412
+Randalstown IA,Onshore Wind,1286799,turver+ofgem,36588,1250211
+McKernan - Aghaboy GP,Onshore Wind,1278972,ofgem,0,1278972
+1078,Onshore Wind,1278119,ofgem,0,1278119
+Tonnaghmore,Onshore Wind,1277620,turver+ofgem,0,1277620
+Magheraboy Wind,Onshore Wind,1275744,ofgem,0,1275744
+Wind NI 1004,Onshore Wind,1274962,turver+ofgem,28838,1246124
+Iona Wind,Onshore Wind,1274638,turver+ofgem,0,1274638
+Dullaghy 45,Onshore Wind,1273960,turver+ofgem,77033,1196928
+Sperrin Environmental 250kw - GP,Onshore Wind,1272725,ofgem,0,1272725
+SP0592,Onshore Wind,1272660,ofgem,0,1272660
+Future (Newry),Onshore Wind,1269619,ofgem,0,1269619
+Quarry Hill Wind,Onshore Wind,1269485,ofgem,0,1269485
+Poyntzpasswindltd,Onshore Wind,1268201,ofgem,0,1268201
+Ashfield Renewables,Onshore Wind,1260280,ofgem,0,1260280
+Breenair,Onshore Wind,1258132,turver+ofgem,42045,1216087
+Madden Rd Wind Turbine,Onshore Wind,1253376,ofgem,0,1253376
+Grey-Vestas,Onshore Wind,1242798,ofgem,0,1242798
+Redrock Full Application,Onshore Wind,1242550,turver+ofgem,66336,1176214
+Aghafad Rd Wind Turbine,Onshore Wind,1241339,turver+ofgem,79325,1162013
+16 Drumack Lane,Onshore Wind,1233044,ofgem,0,1233044
+Wind NI 1041,Onshore Wind,1227888,turver+ofgem,0,1227888
+Ballyboley Rd Wind Turbine,Onshore Wind,1221095,turver+ofgem,62828,1158267
+Clough Mills,Onshore Wind,1219500,turver+ofgem,35982,1183517
+Clady Haliday Wind,Onshore Wind,1218249,turver+ofgem,229931,988318
+Wardair,Onshore Wind,1213876,ofgem,0,1213876
+Slievedrinne Energy,Onshore Wind,1212584,turver+ofgem,157601,1054983
+Ballyrush Wind,Onshore Wind,1212180,turver+ofgem,0,1212179
+University of Ulster Coleraine Campus Wind Turbine Generator,Onshore Wind,1211170,turver+ofgem,425304,785867
+Thornhill37,Onshore Wind,1209603,ofgem,0,1209603
+EMLY BANK,Onshore Wind,1208074,ofgem,0,1208074
+FEL3 - Kanes,Onshore Wind,1207851,ofgem,0,1207851
+Ballykeery,Onshore Wind,1199250,turver+ofgem,0,1199250
+Causeway T1,Onshore Wind,1196557,turver+ofgem,31436,1165121
+NWW Killy Beg West-GP,Onshore Wind,1193585,ofgem,0,1193585
+KJ Power,Onshore Wind,1190637,turver+ofgem,0,1190637
+Wind NI 1003,Onshore Wind,1188599,turver+ofgem,70362,1118237
+Glacpower-GP,Onshore Wind,1188566,ofgem,0,1188566
+The Quarry,Onshore Wind,1185080,ofgem,0,1185080
+1058,Onshore Wind,1183953,ofgem,0,1183953
+Porter-Garvaghy Rd-GP,Onshore Wind,1181227,ofgem,0,1181227
+"Hull Waste Water Treatment Works - WTG, (1/11/2007) A, D",Onshore Wind,1181115,turver+ofgem,553886,627229
+WNIP - 1052,Onshore Wind,1180313,turver+ofgem,0,1180313
+Dunamallaght Farm Wind Turbine,Onshore Wind,1178660,turver+ofgem,71055,1107605
+Rathconvil Wind.,Onshore Wind,1177867,ofgem,0,1177867
+Foyle View,Onshore Wind,1176104,turver+ofgem,172653,1003450
+Nelson,Onshore Wind,1174593,turver+ofgem,207307,967286
+Hall - Sheepwalk Road,Onshore Wind,1171978,ofgem,0,1171978
+Greenville Energy Wind,Onshore Wind,1168714,turver+ofgem,57329,1111385
+larry rogers,Onshore Wind,1168483,turver+ofgem,215201,953282
+Nine Mile Hill,Onshore Wind,1161519,turver+ofgem,0,1161519
+Gransha 2 Farm,Onshore Wind,1159901,turver+ofgem,286557,873343
+castlewarren renewables,Onshore Wind,1158386,turver+ofgem,177298,981088
+Breezy Hill B,Onshore Wind,1157100,ofgem,0,1157100
+Church Road Full,Onshore Wind,1155962,turver+ofgem,3638,1152324
+Lendrums Bridge - ECO Unit,Onshore Wind,1151956,turver+ofgem,403333,748624
+Mallard-GP,Onshore Wind,1149894,ofgem,0,1149894
+AW Richill,Onshore Wind,1147276,turver+ofgem,0,1147276
+Doon Wind,Onshore Wind,1140656,ofgem,0,1140656
+Cloyfin Energy-GP,Onshore Wind,1137200,ofgem,0,1137200
+GelvinWind,Onshore Wind,1137113,turver+ofgem,109037,1028076
+SP0229,Onshore Wind,1132627,turver+ofgem,39662,1092964
+McNally- Iveagh Road,Onshore Wind,1131890,ofgem,0,1131890
+BaxterWaste Wind 01,Onshore Wind,1130595,turver+ofgem,0,1130595
+Creagh Energy,Onshore Wind,1124340,ofgem,0,1124340
+PITHWIND,Onshore Wind,1121849,ofgem,0,1121849
+93 Ballynahinch Road,Onshore Wind,1119845,ofgem,0,1119845
+Loughran - Dunamore Road,Onshore Wind,1114769,ofgem,0,1114769
+knockagh site,Onshore Wind,1109876,turver+ofgem,282108,827769
+Tullycaliddy Road - GP,Onshore Wind,1108762,ofgem,0,1108762
+1070,Onshore Wind,1107429,ofgem,0,1107429
+The Ponderosa,Onshore Wind,1107176,ofgem,0,1107176
+Haag Air,Onshore Wind,1102129,ofgem,0,1102129
+Carrickgallogly Road,Onshore Wind,1101203,ofgem,0,1101203
+1035,Onshore Wind,1098029,ofgem,0,1098029
+Crawford wind 1,Onshore Wind,1097613,turver+ofgem,0,1097613
+1089,Onshore Wind,1097414,ofgem,0,1097414
+1071,Onshore Wind,1096681,ofgem,0,1096681
+Legilly Road,Onshore Wind,1096472,ofgem,0,1096472
+209 Middle Road,Onshore Wind,1096455,turver+ofgem,278339,818116
+Drumhappy Road,Onshore Wind,1096241,ofgem,0,1096241
+Corkley Energy,Onshore Wind,1096168,ofgem,0,1096168
+1176,Onshore Wind,1096008,ofgem,0,1096008
+Randalstown IIB,Onshore Wind,1091733,turver+ofgem,48366,1043367
+Aughnagurgan wind farm,Onshore Wind,1088406,turver+ofgem,0,1088406
+Balnamoon,Onshore Wind,1085097,turver+ofgem,384481,700615
+Killygorewindltd,Onshore Wind,1084427,turver+ofgem,68327,1016100
+Keenaghan Wind Turbine,Onshore Wind,1083908,turver+ofgem,82400,1001508
+Ballylurgan,Onshore Wind,1083048,turver+ofgem,246411,836637
+Future (Carryduff),Onshore Wind,1082946,ofgem,0,1082946
+Caldrum Wind,Onshore Wind,1080679,turver+ofgem,0,1080679
+SP0168,Onshore Wind,1080559,ofgem,0,1080559
+90 Woodside,Onshore Wind,1080357,ofgem,0,1080357
+Grassroots Wind,Onshore Wind,1079505,turver+ofgem,39663,1039842
+DANIS,Onshore Wind,1074811,turver+ofgem,147030,927781
+S.McG,Onshore Wind,1072037,ofgem,0,1072037
+Brighwindltd,Onshore Wind,1071748,turver+ofgem,59754,1011994
+Edenaveys - Davidson,Onshore Wind,1068632,ofgem,0,1068632
+SP0884,Onshore Wind,1062559,ofgem,0,1062559
+Rowan 250,Onshore Wind,1062033,turver+ofgem,80100,981934
+Crewehill Wind,Onshore Wind,1060426,turver+ofgem,53432,1006994
+Drumaney108.,Onshore Wind,1059824,ofgem,0,1059824
+Glenavy,Onshore Wind,1058345,ofgem,0,1058345
+SP0309,Onshore Wind,1056325,turver+ofgem,144662,911663
+Ballintate Road,Onshore Wind,1055987,turver+ofgem,0,1055987
+Muckle Hill Wind Turbine,Onshore Wind,1054881,turver+ofgem,156430,898451
+Balloo Wood Wind Turbine,Onshore Wind,1053762,turver+ofgem,356462,697300
+SP3938,Onshore Wind,1051631,ofgem,0,1051631
+1056,Onshore Wind,1050489,ofgem,0,1050489
+Ballycolinwind,Onshore Wind,1050453,turver+ofgem,55770,994682
+Lissan,Onshore Wind,1049093,ofgem,0,1049093
+SP0457 - GP,Onshore Wind,1047997,ofgem,0,1047997
+Leod Quarry M700,Onshore Wind,1044070,turver+ofgem,0,1044070
+Killymittan,Onshore Wind,1043540,turver+ofgem,40442,1003098
+Gransha 1 Site,Onshore Wind,1043183,turver+ofgem,68155,975028
+BallykilbegwindltdTurbine,Onshore Wind,1042861,ofgem,0,1042861
+Curlyhill,Onshore Wind,1042825,ofgem,0,1042825
+Dunevely Road - GP,Onshore Wind,1041970,ofgem,0,1041970
+Paisley Road,Onshore Wind,1041554,turver+ofgem,0,1041554
+NWW Killy Beg East Limited -GP,Onshore Wind,1040021,ofgem,0,1040021
+Farlands,Onshore Wind,1034649,turver+ofgem,264110,770539
+1042,Onshore Wind,1032814,ofgem,0,1032814
+Sperrin Wind 250kw,Onshore Wind,1027039,turver+ofgem,0,1027038
+SP0654,Onshore Wind,1026400,ofgem,0,1026400
+WO-002250-Anticur,Onshore Wind,1024742,turver+ofgem,0,1024741
+79 Woodside,Onshore Wind,1024256,ofgem,0,1024256
+HS Energy,Onshore Wind,1020282,ofgem,0,1020282
+SP0926,Onshore Wind,1018202,ofgem,0,1018202
+Beckton STW wind turbine,Onshore Wind,1015836,turver+ofgem,48800,967036
+Groove Road,Onshore Wind,1011751,ofgem,0,1011751
+Halley-Micon,Onshore Wind,1007801,turver+ofgem,35593,972208
+Ruhara – GP,Onshore Wind,1005979,ofgem,0,1005979
+Green Road-GP,Onshore Wind,1002019,ofgem,0,1002019
+Reenpro Glenleary Road,Onshore Wind,1001703,ofgem,0,1001703
+Screen Energy T2,Onshore Wind,1001224,turver+ofgem,0,1001224
+Future (Pomeroy),Onshore Wind,999423,ofgem,0,999423
+Tirnascobe Road,Onshore Wind,994811,ofgem,0,994811
+Tandragee,Onshore Wind,992845,turver+ofgem,0,992845
+Ballyblack Road - GP,Onshore Wind,992658,ofgem,0,992658
+Wind NI 1019,Onshore Wind,991369,turver+ofgem,46720,944649
+Loup Wind,Onshore Wind,990675,ofgem,0,990675
+Airconserv Ltd,Onshore Wind,990570,turver+ofgem,12600,977970
+LinfordEnergy,Onshore Wind,989064,ofgem,0,989064
+Ballygallum,Onshore Wind,988598,ofgem,0,988598
+Young Energy Ltd,Onshore Wind,987336,turver+ofgem,50098,937238
+Railroad,Onshore Wind,983878,ofgem,0,983878
+Russell250,Onshore Wind,982941,ofgem,0,982941
+Edenmore Wind,Onshore Wind,981505,turver+ofgem,45032,936472
+Glen Road,Onshore Wind,978080,ofgem,0,978080
+Blackhill Wind,Onshore Wind,976421,turver+ofgem,69409,907012
+MPG Poyntzpass,Onshore Wind,976320,ofgem,0,976320
+Tornaroy Wind Ltd,Onshore Wind,974847,ofgem,0,974847
+SP0636,Onshore Wind,972085,turver+ofgem,207485,764600
+Scragheywind,Onshore Wind,968553,turver+ofgem,0,968553
+Knockroe_GP,Onshore Wind,964021,ofgem,0,964021
+SP1110,Onshore Wind,963606,ofgem,0,963606
+Mach Power,Onshore Wind,962091,turver+ofgem,50055,912036
+1174,Onshore Wind,960183,ofgem,0,960183
+Glenside,Onshore Wind,959667,ofgem,0,959667
+Shaun Christie,Onshore Wind,958883,turver+ofgem,154483,804401
+Drumbanagher Wall Road,Onshore Wind,958088,turver+ofgem,16454,941634
+SP1150-GP,Onshore Wind,956488,ofgem,0,956488
+Ballyrogan Road,Onshore Wind,954233,ofgem,0,954233
+Cruckaclady Mountain,Onshore Wind,953638,turver+ofgem,0,953638
+SP0015 - GP,Onshore Wind,952676,ofgem,0,952676
+Lisnatunny,Onshore Wind,950622,turver+ofgem,195543,755079
+Reaney,Onshore Wind,948757,turver+ofgem,0,948757
+Hogg 2.,Onshore Wind,948349,ofgem,0,948349
+Tullyboy250,Onshore Wind,948203,ofgem,0,948203
+Drumeagle1 - GP,Onshore Wind,947094,ofgem,0,947094
+1177,Onshore Wind,945890,ofgem,0,945890
+Cavanoneill Rd Wind Turbine,Onshore Wind,944932,turver+ofgem,100874,844057
+Cavanakill Road Wind Turbine,Onshore Wind,942801,turver+ofgem,0,942801
+Corkhill 225,Onshore Wind,941425,ofgem,0,941425
+Oxgenwindltd,Onshore Wind,940795,ofgem,0,940795
+Cromie - Reservoir Road,Onshore Wind,938761,ofgem,0,938761
+Wind NI 1014,Onshore Wind,936183,turver+ofgem,68977,867206
+Crewmore - GP,Onshore Wind,935651,ofgem,0,935651
+SP1114,Onshore Wind,934680,ofgem,0,934680
+Kilrea Road -gp,Onshore Wind,933569,ofgem,0,933569
+Knockavannon,Onshore Wind,932641,turver+ofgem,65816,866825
+Derrylea Wind,Onshore Wind,931871,ofgem,0,931871
+NWW Brockagh (1)-GP,Onshore Wind,931694,ofgem,0,931694
+Saintfieldwindltd,Onshore Wind,929286,ofgem,0,929286
+SP3269-GP,Onshore Wind,928626,ofgem,0,928626
+Breagho,Onshore Wind,925644,turver+ofgem,95210,830434
+Farmview - Micon,Onshore Wind,925326,turver+ofgem,0,925326
+Wind NI 1002,Onshore Wind,924492,turver+ofgem,161352,763140
+Glengenltdmm,Onshore Wind,924479,ofgem,0,924479
+Camlough,Onshore Wind,921328,ofgem,0,921328
+Solo Energy 1,Onshore Wind,921068,ofgem,0,921068
+glenbuck north,Onshore Wind,920842,turver+ofgem,14116,906727
+Mountain lane 1,Onshore Wind,920157,turver+ofgem,203923,716234
+LF Energy,Onshore Wind,919860,turver+ofgem,58888,860972
+GFE Balinaquilly – GP,Onshore Wind,918438,ofgem,0,918438
+1020,Onshore Wind,918361,ofgem,0,918361
+Ballydugan Road,Onshore Wind,917496,ofgem,0,917496
+Calzach 1001,Onshore Wind,917268,turver+ofgem,0,917268
+Wind NI 1009,Onshore Wind,916304,turver+ofgem,97235,819069
+bbgni,Onshore Wind,914650,turver+ofgem,139416,775233
+Mullanmore,Onshore Wind,914476,ofgem,0,914476
+Nós na Gaoithe Wind.,Onshore Wind,912594,ofgem,0,912594
+HILLSIDE COMBINED RENEWABLE SYSTEMS LTD,Onshore Wind,912549,turver+ofgem,102857,809692
+Drumbeebeg West,Onshore Wind,911267,turver+ofgem,132562,778705
+BallynoewindltdTurbine,Onshore Wind,909406,ofgem,0,909406
+Rea - Boghill Road,Onshore Wind,908706,ofgem,0,908706
+1039,Onshore Wind,906006,ofgem,0,906006
+Aughnagreggan,Onshore Wind,905796,ofgem,0,905796
+Earney001,Onshore Wind,902686,turver+ofgem,140842,761844
+Loughloughanwindltd,Onshore Wind,897318,turver+ofgem,73818,823500
+Knockavoe.,Onshore Wind,895376,ofgem,0,895376
+Cluntagh Turbine,Onshore Wind,895120,ofgem,0,895120
+Beechgrove Wind,Onshore Wind,895058,ofgem,0,895058
+Cornamucklagh,Onshore Wind,894008,ofgem,0,894008
+Montgomery - Downpatrick Road,Onshore Wind,878920,ofgem,0,878920
+Wind NI 1010,Onshore Wind,878469,turver+ofgem,42261,836208
+Realtons Wind,Onshore Wind,873397,ofgem,0,873397
+Crosshill  Energy Ltd,Onshore Wind,873158,turver+ofgem,37758,835400
+McClure Generating 225.,Onshore Wind,872454,ofgem,0,872454
+Landhead Power Ltd,Onshore Wind,872278,turver+ofgem,124625,747653
+Castleroe Energy,Onshore Wind,871606,ofgem,0,871606
+EMERALD PRIME,Onshore Wind,870660,turver+ofgem,115779,754881
+Rea - Auchnabrack Road,Onshore Wind,869911,ofgem,0,869911
+RNI 1170,Onshore Wind,869237,ofgem,0,869237
+IrishhillwindltdTurbine,Onshore Wind,867383,ofgem,0,867383
+Bonnyview,Onshore Wind,865564,ofgem,0,865564
+1088,Onshore Wind,864751,ofgem,0,864751
+Mountviewwindltd-gp,Onshore Wind,864152,ofgem,0,864152
+1172,Onshore Wind,863595,ofgem,0,863595
+Moya (Findhorn Wind Park),Onshore Wind,858939,turver+ofgem,314084,544855
+Core Aggregates,Onshore Wind,857602,ofgem,0,857602
+Novally,Onshore Wind,856515,ofgem,0,856515
+Breezy Hill M,Onshore Wind,852957,ofgem,0,852957
+Newrycrosswindltd,Onshore Wind,851615,ofgem,0,851615
+Flynn - energy,Onshore Wind,851442,turver+ofgem,128540,722903
+DRUMACK LANE - GP,Onshore Wind,851096,ofgem,0,851096
+Ashlamaduff,Onshore Wind,847449,ofgem,0,847449
+SP1963-GP,Onshore Wind,843839,ofgem,0,843839
+Drumabest Farm,Onshore Wind,840484,turver+ofgem,20178,820306
+An Muileann Wind.,Onshore Wind,839708,ofgem,0,839708
+Seacoast 250,Onshore Wind,839288,turver+ofgem,0,839288
+Smyth - Garvaghy,Onshore Wind,838894,ofgem,0,838894
+Ash Ballyavelin Road,Onshore Wind,837001,ofgem,0,837001
+Magheragar 1,Onshore Wind,836297,turver+ofgem,96744,739553
+Mount Hamilton Rd,Onshore Wind,834296,ofgem,0,834296
+SP1866 - GP,Onshore Wind,834135,ofgem,0,834135
+Martin V27,Onshore Wind,829991,turver+ofgem,0,829991
+Forbes-Micon1,Onshore Wind,826806,turver+ofgem,0,826806
+Ballyreagh Wind,Onshore Wind,826672,ofgem,0,826672
+Artigarvan Wind Turbine.,Onshore Wind,826212,ofgem,0,826212
+SP0555-GP,Onshore Wind,822478,ofgem,0,822478
+Holsen 1043,Onshore Wind,818665,turver+ofgem,0,818664
+Macwindgen Rathkeel,Onshore Wind,818648,ofgem,0,818648
+Killunaught Road,Onshore Wind,818196,ofgem,0,818196
+Killaculla Wind,Onshore Wind,812956,turver+ofgem,0,812956
+Crossdernotwindltd,Onshore Wind,812640,ofgem,0,812640
+The Twins,Onshore Wind,811624,turver+ofgem,148467,663158
+Derryallen,Onshore Wind,809707,turver+ofgem,146004,663703
+WO-001225-McNally,Onshore Wind,805612,turver+ofgem,34249,771364
+Carnaff 1,Onshore Wind,805030,turver+ofgem,0,805030
+Baronagh 250.,Onshore Wind,802519,ofgem,0,802519
+Reenpro Tallbridge Rd,Onshore Wind,801406,ofgem,0,801406
+VSempleandsonsltd,Onshore Wind,799964,turver+ofgem,0,799963
+Timpany Wind,Onshore Wind,797334,ofgem,0,797334
+Hegarty Micon,Onshore Wind,796299,ofgem,0,796299
+Ballyrobert Rd Wind Turbine,Onshore Wind,796101,turver+ofgem,0,796101
+1037,Onshore Wind,793843,ofgem,0,793843
+Derrymacanna KN199,Onshore Wind,793530,turver+ofgem,106304,687226
+SP1215,Onshore Wind,791030,turver+ofgem,51311,739720
+Foreglen Wind,Onshore Wind,788654,turver+ofgem,64765,723889
+SP0772,Onshore Wind,787277,ofgem,0,787277
+Sessiagh Road,Onshore Wind,785648,ofgem,0,785648
+SP0478,Onshore Wind,784863,ofgem,0,784863
+Lake View Farm,Onshore Wind,784117,ofgem,0,784117
+Cullyrammerwindltd,Onshore Wind,781713,ofgem,0,781713
+SP0635,Onshore Wind,778942,turver+ofgem,182621,596321
+Altamuskin 250,Onshore Wind,777759,ofgem,0,777759
+Blackbog 225,Onshore Wind,776738,turver+ofgem,0,776738
+Dunbreen Turbine,Onshore Wind,774015,turver+ofgem,96775,677240
+Corbo Wind Ltd,Onshore Wind,770794,turver+ofgem,0,770794
+SP0-713,Onshore Wind,770728,ofgem,0,770728
+Farmhillwindltd,Onshore Wind,770492,ofgem,0,770492
+CavandarraghwindltdTurbine,Onshore Wind,770387,ofgem,0,770387
+Greenbank Farm,Onshore Wind,768532,turver+ofgem,33471,735061
+1036,Onshore Wind,767489,ofgem,0,767489
+Dungram Hill,Onshore Wind,767160,turver+ofgem,48843,718318
+BU FARM,Onshore Wind,767094,turver,767094,0
+Old Belfast Rd,Onshore Wind,767027,ofgem,0,767027
+Blood Hill Wind Farm - A,Onshore Wind,766109,turver,766109,0
+Oakdene Renewables,Onshore Wind,765576,turver+ofgem,164181,601395
+Carrowreagh150,Onshore Wind,763798,ofgem,0,763798
+SP0317-GP,Onshore Wind,762656,ofgem,0,762656
+Glenleslie 150,Onshore Wind,762378,turver+ofgem,52913,709465
+Halls Wind.,Onshore Wind,762087,ofgem,0,762087
+1015,Onshore Wind,760817,ofgem,0,760817
+"East Kilbride Wind Turbine - C,D",Onshore Wind,757990,turver+ofgem,333892,424098
+Townview,Onshore Wind,757713,ofgem,0,757713
+Legavallon Road,Onshore Wind,756818,turver+ofgem,0,756818
+Valley Rd WH02,Onshore Wind,756087,ofgem,0,756087
+Tulnagallwindltdturbine,Onshore Wind,755790,ofgem,0,755790
+Drumlegagh Wind,Onshore Wind,755702,turver+ofgem,0,755702
+Ballyknock,Onshore Wind,754899,turver+ofgem,12730,742168
+Ballyligwindltd,Onshore Wind,751203,ofgem,0,751203
+"Drumard Road, Portadown – GP",Onshore Wind,749757,ofgem,0,749757
+MullanwindltdTurbine,Onshore Wind,748623,ofgem,0,748623
+Mountgrove Energy,Onshore Wind,748391,turver+ofgem,18576,729815
+Aghindaiagh,Onshore Wind,746823,turver+ofgem,62593,684230
+McKee150,Onshore Wind,746662,turver+ofgem,143749,602913
+RJV Wind 150.,Onshore Wind,745031,ofgem,0,745031
+Furnish Renewables Wind,Onshore Wind,744409,ofgem,0,744409
+ALG Biogas Wind,Onshore Wind,742560,turver+ofgem,98096,644464
+Camlough 01,Onshore Wind,739469,turver+ofgem,0,739469
+Alternative Heat Wind Turbine,Onshore Wind,738757,ofgem,0,738757
+SP1326,Onshore Wind,738415,ofgem,0,738415
+Tummery Wind,Onshore Wind,736564,turver+ofgem,18879,717685
+1025,Onshore Wind,736521,ofgem,0,736521
+Castlerainywind,Onshore Wind,735040,ofgem,0,735040
+Whitehouse Farm,Onshore Wind,733470,turver+ofgem,32778,700692
+WindPowerNI,Onshore Wind,732042,turver+ofgem,66682,665360
+Whitehill Station,Onshore Wind,729250,ofgem,0,729250
+Methil Docks Wind Turbine,Onshore Wind,728351,turver+ofgem,259874,468477
+Inishative 150,Onshore Wind,727757,turver+ofgem,0,727757
+Drumbrickwindltd,Onshore Wind,723792,turver+ofgem,53225,670567
+1097,Onshore Wind,723332,ofgem,0,723332
+Ballymack,Onshore Wind,722553,turver+ofgem,105538,617015
+Shilnavogie 150.,Onshore Wind,722165,ofgem,0,722165
+Allen Energy,Onshore Wind,720835,ofgem,0,720835
+Airtana,Onshore Wind,720748,ofgem,0,720748
+JP1,Onshore Wind,720090,turver+ofgem,0,720090
+Ballybogey,Onshore Wind,717833,turver+ofgem,0,717833
+CliffdonWind,Onshore Wind,714739,ofgem,0,714739
+Garvagh Energy,Onshore Wind,713715,turver+ofgem,47413,666301
+SkerdanHill,Onshore Wind,713328,turver+ofgem,86222,627106
+McCloskey  Farms T2,Onshore Wind,712441,turver+ofgem,0,712441
+SP0129-GP,Onshore Wind,712165,ofgem,0,712165
+Carncullagh Road - GP,Onshore Wind,710328,ofgem,0,710328
+Cladybeg 1,Onshore Wind,709832,turver+ofgem,0,709832
+Redhouse Wind,Onshore Wind,709672,turver+ofgem,77423,632249
+RJV Wind,Onshore Wind,709346,turver+ofgem,85121,624225
+Colinglen150,Onshore Wind,708039,turver+ofgem,0,708039
+MacreteWind,Onshore Wind,703846,turver+ofgem,71714,632132
+Clady Site,Onshore Wind,703545,ofgem,0,703545
+SP0765,Onshore Wind,702632,turver+ofgem,78114,624518
+Parkgate Road Wind Turbine,Onshore Wind,700634,turver+ofgem,11561,689073
+WO-004225-Randalstown,Onshore Wind,700534,turver+ofgem,37065,663469
+Herbst Wind 01.,Onshore Wind,700360,ofgem,0,700360
+Drumcross Energy,Onshore Wind,698859,turver+ofgem,0,698859
+Tivockmoy Farm,Onshore Wind,698816,turver+ofgem,100831,597985
+Gortagammon,Onshore Wind,698790,ofgem,0,698790
+Tirmegan wind,Onshore Wind,697246,turver+ofgem,48063,649183
+BarronWind,Onshore Wind,695419,ofgem,0,695419
+Curragh,Onshore Wind,694175,ofgem,0,694175
+Relagh Energy - GP,Onshore Wind,689705,ofgem,0,689705
+J. Dobbs,Onshore Wind,687985,turver+ofgem,0,687985
+Ulster University Coleraine Campus Wind Turbine Generator T2,Onshore Wind,687843,ofgem,0,687843
+Trillick KN185,Onshore Wind,687443,turver+ofgem,36631,650812
+Wind NI 1030,Onshore Wind,687096,turver+ofgem,0,687096
+Ballyatwood,Onshore Wind,685117,turver+ofgem,0,685117
+Wind NI 1012,Onshore Wind,681443,turver+ofgem,75779,605664
+Tycanny Hill 200.,Onshore Wind,680815,ofgem,0,680815
+Tamnadoey,Onshore Wind,678614,turver+ofgem,0,678614
+Raveagh,Onshore Wind,677474,turver+ofgem,48604,628871
+SP0361,Onshore Wind,677252,turver+ofgem,36675,640576
+Beagh Wind,Onshore Wind,677239,turver+ofgem,27798,649440
+"Delabole - A,C,D",Onshore Wind,676488,turver,676488,0
+RDA Renewables,Onshore Wind,675873,ofgem,0,675873
+Backtown Wind Turbine,Onshore Wind,675149,ofgem,0,675149
+Earney002,Onshore Wind,673940,turver+ofgem,30094,643846
+R.Gilmore,Onshore Wind,671587,turver+ofgem,35463,636124
+Quarry Road,Onshore Wind,669713,turver+ofgem,0,669713
+Keshwindltd-gp,Onshore Wind,667055,ofgem,0,667055
+Ballynahinch Site,Onshore Wind,665121,ofgem,0,665121
+Burnquarter,Onshore Wind,663595,turver+ofgem,0,663595
+NONQ No.1,Onshore Wind,657981,turver+ofgem,0,657981
+Wind NI 1021,Onshore Wind,654967,turver+ofgem,35160,619807
+K.McC.,Onshore Wind,654072,turver+ofgem,0,654072
+Irvinestown Wind,Onshore Wind,650323,ofgem,0,650323
+Diamond View,Onshore Wind,645871,ofgem,0,645871
+NWW Makenny - GP,Onshore Wind,645671,ofgem,0,645671
+Wind NI 1008,Onshore Wind,645502,turver+ofgem,87117,558386
+Gortatean,Onshore Wind,645445,turver+ofgem,21044,624401
+Boggs Wind Turbine,Onshore Wind,645004,turver+ofgem,3940,641064
+1032,Onshore Wind,643997,ofgem,0,643997
+Ballyknockan Road 150,Onshore Wind,641184,turver+ofgem,0,641184
+Conharlil 225,Onshore Wind,640486,ofgem,0,640486
+Carrickduff,Onshore Wind,639732,turver+ofgem,0,639732
+JAE Wind,Onshore Wind,634989,ofgem,0,634989
+Cavanaleewindltd-GP,Onshore Wind,634645,ofgem,0,634645
+Legananny250,Onshore Wind,633956,ofgem,0,633956
+Lisnahannaltd-GP,Onshore Wind,632900,ofgem,0,632900
+IPEH Wind,Onshore Wind,632808,turver+ofgem,98950,533858
+Tonnagh Wind,Onshore Wind,630560,turver+ofgem,33124,597436
+16 Ednego Road,Onshore Wind,630075,turver+ofgem,0,630075
+Battletown Wind,Onshore Wind,626943,ofgem,0,626943
+Leitrim 11 Turbine,Onshore Wind,626698,turver+ofgem,0,626697
+WindyPowers 225,Onshore Wind,622822,ofgem,0,622822
+Culvacullion Gortin,Onshore Wind,622475,ofgem,0,622475
+Townhill,Onshore Wind,621012,ofgem,0,621012
+Leirum,Onshore Wind,620563,ofgem,0,620563
+I&DMartin87-GP,Onshore Wind,619853,ofgem,0,619853
+WRE,Onshore Wind,617581,ofgem,0,617581
+Wind NI 1005,Onshore Wind,617320,turver+ofgem,81615,535705
+Woodhill 150,Onshore Wind,614248,turver+ofgem,30397,583852
+A&ISLimited,Onshore Wind,611664,turver+ofgem,0,611664
+MPG - Trillick 250,Onshore Wind,611359,ofgem,0,611359
+Goonhilly Downs Wind Farm - A,Onshore Wind,610183,turver,610183,0
+Cody,Onshore Wind,609564,turver+ofgem,35636,573928
+SP1338-GP,Onshore Wind,608504,ofgem,0,608504
+Macwindgen Whitesides Corner,Onshore Wind,607309,ofgem,0,607309
+Johnston150,Onshore Wind,607126,turver+ofgem,96044,511082
+High Sion 1 - GP,Onshore Wind,606510,ofgem,0,606510
+currieenergy,Onshore Wind,606463,turver+ofgem,185369,421094
+Lisnagreen energy,Onshore Wind,606251,turver+ofgem,54363,551888
+Wind NI 1018,Onshore Wind,606117,turver+ofgem,46552,559565
+Steeple Wind,Onshore Wind,605534,turver+ofgem,49799,555735
+Beech Tree Farm Wind Turbine,Onshore Wind,605181,ofgem,0,605181
+Stroan Road 250,Onshore Wind,603445,turver+ofgem,0,603445
+Nugent250,Onshore Wind,601828,ofgem,0,601828
+Huntly Road,Onshore Wind,597932,ofgem,0,597932
+Turcia Hill,Onshore Wind,595236,turver+ofgem,22732,572504
+Greenmount 225,Onshore Wind,594451,ofgem,0,594451
+Brockabuoy,Onshore Wind,593036,turver+ofgem,0,593036
+Watson-Crewmore Rd – GP,Onshore Wind,592441,ofgem,0,592441
+StewartstownWind,Onshore Wind,590070,turver+ofgem,68912,521158
+Lisard Nordtank,Onshore Wind,589824,turver+ofgem,45167,544656
+Shaneragh Wind,Onshore Wind,587269,turver+ofgem,0,587269
+Bullsbrook,Onshore Wind,586664,turver+ofgem,16844,569820
+Keeranbegwind,Onshore Wind,585040,turver+ofgem,0,585040
+SP0012,Onshore Wind,584127,turver+ofgem,59649,524478
+Drones Road 150.,Onshore Wind,583253,ofgem,0,583253
+SP0904,Onshore Wind,581090,turver+ofgem,63568,517522
+Armstrong 1,Onshore Wind,580319,ofgem,0,580319
+Fincairn Road,Onshore Wind,579265,ofgem,0,579265
+Ash Loughmallon Road,Onshore Wind,579024,ofgem,0,579024
+SP0238-GP,Onshore Wind,574595,ofgem,0,574595
+Middle Road,Onshore Wind,573736,turver+ofgem,72117,501618
+SP0335,Onshore Wind,572461,turver+ofgem,42001,530460
+PortglenonewindltdTurbine,Onshore Wind,571868,ofgem,0,571868
+Stewart Northwind,Onshore Wind,571569,turver+ofgem,96410,475160
+Avinger Wind,Onshore Wind,570534,turver+ofgem,0,570533
+Boggs Northwind,Onshore Wind,570237,turver+ofgem,102637,467600
+LGGLtd-GP,Onshore Wind,568767,ofgem,0,568767
+Aghanore rd,Onshore Wind,568256,turver+ofgem,0,568256
+Maddybenny Farms,Onshore Wind,567161,turver+ofgem,113237,453924
+Ballynacrosswindltd,Onshore Wind,566582,ofgem,0,566582
+Garrarooskywindltd,Onshore Wind,563117,ofgem,0,563117
+The Rock 150,Onshore Wind,561841,turver+ofgem,29963,531878
+Dunarnon Wind,Onshore Wind,560292,ofgem,0,560292
+Legilly150,Onshore Wind,559339,turver+ofgem,15025,544314
+Castlederg250,Onshore Wind,559299,ofgem,0,559299
+Drumcraig Wind,Onshore Wind,558403,ofgem,0,558403
+Eagleson Farm,Onshore Wind,558208,ofgem,0,558208
+Wind NI 1011,Onshore Wind,557994,turver+ofgem,107260,450734
+Kidsroadwindltd,Onshore Wind,557682,ofgem,0,557682
+TWGilpinTurbine,Onshore Wind,557410,ofgem,0,557410
+MRH Renewables,Onshore Wind,551265,turver+ofgem,0,551265
+Annaghorish,Onshore Wind,550042,ofgem,0,550042
+BLYTH OFFSHORE WIND FARM,Offshore Wind,549428,turver,549428,0
+SP0379,Onshore Wind,544558,turver+ofgem,52176,492382
+Brendan's Tip 150,Onshore Wind,540335,turver+ofgem,0,540335
+Kilcrenny,Onshore Wind,538673,turver+ofgem,123161,415512
+Beragh250,Onshore Wind,536705,ofgem,0,536705
+FoydraghwindltdTurbine,Onshore Wind,534881,ofgem,0,534881
+McCay250,Onshore Wind,532772,ofgem,0,532772
+Wind NI 1023,Onshore Wind,532308,turver+ofgem,0,532308
+BlaneyPower,Onshore Wind,531141,turver+ofgem,50601,480539
+SP0184,Onshore Wind,530974,ofgem,0,530974
+McConvilles Mill,Onshore Wind,530223,turver+ofgem,94296,435927
+Browndod 150.,Onshore Wind,529741,ofgem,0,529741
+SP0469,Onshore Wind,524979,ofgem,0,524979
+Airfield,Onshore Wind,519414,turver+ofgem,15372,504042
+Blythe Offshore Wind Turbine WTG 2,Offshore Wind,518940,turver,518940,0
+Tullyskeagh Wind Farm.,Onshore Wind,518519,ofgem,0,518519
+Barnes Farm,Onshore Wind,518359,ofgem,0,518359
+ST PATRICKS RENEWABLE ENERGY LTD,Onshore Wind,517501,turver+ofgem,153589,363912
+Croaghan 150KW Wind Turbine,Onshore Wind,517307,turver+ofgem,8357,508951
+Castlevennon 150,Onshore Wind,516616,ofgem,0,516616
+Oakley Renewables Ltd,Onshore Wind,515574,turver+ofgem,43643,471931
+MYNYDD GLANDULAS,Onshore Wind,515347,turver+ofgem,144352,370995
+Ardglass,Onshore Wind,514161,ofgem,0,514161
+Energair Wind 1.,Onshore Wind,513601,ofgem,0,513601
+Lough Power PAK,Onshore Wind,511770,ofgem,0,511770
+SP0418,Onshore Wind,510935,ofgem,0,510935
+MK Green Energy,Onshore Wind,510382,turver+ofgem,0,510382
+Mullawinny 150,Onshore Wind,508067,turver+ofgem,30093,477974
+Beechhill Wind,Onshore Wind,505653,turver+ofgem,0,505653
+Aughaglea,Onshore Wind,503921,ofgem,0,503921
+D Rice Northwind100,Onshore Wind,503858,turver+ofgem,10247,493611
+SP0282,Onshore Wind,503094,ofgem,0,503094
+Currie Northwind,Onshore Wind,502206,ofgem,0,502206
+Graham 150,Onshore Wind,500383,turver+ofgem,79727,420656
+CH Contracts,Onshore Wind,499040,turver+ofgem,65152,433889
+FEL2 - Annets,Onshore Wind,496325,ofgem,0,496325
+Drumahitt,Onshore Wind,490805,ofgem,0,490805
+Bunlougher Wind Limited,Onshore Wind,490381,turver+ofgem,40745,449636
+MCG Power,Onshore Wind,489999,ofgem,0,489999
+Maggie 7,Onshore Wind,487081,turver+ofgem,19182,467900
+Irwin Wind - GP,Onshore Wind,481261,ofgem,0,481261
+LYNCH KNOLL,Onshore Wind,480853,turver+ofgem,255448,225405
+AJM Turbine 150KW,Onshore Wind,479195,turver+ofgem,0,479195
+Ballymagerny,Onshore Wind,477276,ofgem,0,477276
+NTR-WPL2-001,Onshore Wind,476404,ofgem,0,476404
+Drumdreenagh Wind.,Onshore Wind,471678,ofgem,0,471678
+Pomeroy 225,Onshore Wind,471237,ofgem,0,471237
+Airfield 1,Onshore Wind,466424,ofgem,0,466424
+NTR WPL1 001,Onshore Wind,465737,ofgem,0,465737
+ABB,Onshore Wind,463553,turver+ofgem,0,463553
+Moyle Hills Turbine,Onshore Wind,462231,ofgem,0,462231
+Ecclesgreen 150,Onshore Wind,461774,turver+ofgem,26717,435057
+Lisnasure,Onshore Wind,460760,turver+ofgem,0,460760
+Wind NI 1006,Onshore Wind,459718,turver+ofgem,77586,382132
+Doherty & Gray Turbine,Onshore Wind,459284,ofgem,0,459284
+Barkers Road,Onshore Wind,456591,ofgem,0,456591
+Lagangreen Hill,Onshore Wind,455498,turver+ofgem,115695,339803
+Montgomery1,Onshore Wind,449318,turver+ofgem,97821,351496
+Drumcrow WT,Onshore Wind,445713,ofgem,0,445713
+McKeefry Northwind,Onshore Wind,443711,turver+ofgem,40779,402931
+Knockanloan,Onshore Wind,443310,turver+ofgem,0,443309
+TWF,Onshore Wind,441949,ofgem,0,441949
+MGT,Onshore Wind,440551,ofgem,0,440551
+Antrim Area Hospital Wind Turbine - D,Onshore Wind,440478,turver+ofgem,209360,231118
+S+T Wind 01.,Onshore Wind,440067,ofgem,0,440067
+ORRA Wind,Onshore Wind,438111,ofgem,0,438111
+Reenpro Cavan Rd,Onshore Wind,437762,ofgem,0,437762
+Moorfields,Onshore Wind,434006,ofgem,0,434006
+Slieve View Turbine,Onshore Wind,433847,turver+ofgem,84343,349504
+Minerstown Farm,Onshore Wind,430904,turver+ofgem,110033,320871
+St Mary's Wind Turbine,Onshore Wind,429575,turver+ofgem,0,429574
+Tyrone GAEL,Onshore Wind,427654,ofgem,0,427654
+Carland Wind 01,Onshore Wind,426782,turver+ofgem,0,426782
+Drumslade.,Onshore Wind,426691,ofgem,0,426691
+Cullybackey,Onshore Wind,425586,turver+ofgem,0,425586
+Lylehill Road,Onshore Wind,423878,turver+ofgem,0,423878
+Carrickrovaddy,Onshore Wind,423667,ofgem,0,423667
+CLAUDY,Onshore Wind,420317,turver+ofgem,27150,393168
+Reain-Levallyreagh Road,Onshore Wind,417488,ofgem,0,417488
+Tamlagh Energy,Onshore Wind,417278,ofgem,0,417278
+Birt150kW,Onshore Wind,415340,turver+ofgem,85407,329933
+Slieveboy,Onshore Wind,407525,turver+ofgem,60510,347015
+DrumkeeWindTurbine,Onshore Wind,406026,turver+ofgem,23993,382033
+Lavery Windworld – GP,Onshore Wind,403481,ofgem,0,403481
+Carrickbrack 2.0,Onshore Wind,402369,ofgem,0,402369
+Deerpark,Onshore Wind,402223,turver+ofgem,73069,329154
+Letterbreen,Onshore Wind,399760,ofgem,0,399760
+Culmore Renewables,Onshore Wind,399379,turver+ofgem,74810,324569
+Eden Road,Onshore Wind,397896,turver+ofgem,0,397896
+Energair Wind 2.,Onshore Wind,396073,ofgem,0,396073
+RNewell Northwind,Onshore Wind,394101,turver+ofgem,0,394101
+JE Wind,Onshore Wind,393422,turver+ofgem,0,393422
+Coolmagheny Wind,Onshore Wind,392629,ofgem,0,392629
+Hilltop 01,Onshore Wind,390587,ofgem,0,390587
+CKZ,Onshore Wind,389442,turver+ofgem,0,389441
+Mowhan,Onshore Wind,387227,turver+ofgem,0,387227
+Jill Hunter Turbine,Onshore Wind,387127,ofgem,0,387127
+Glassdrummond,Onshore Wind,382711,turver+ofgem,64769,317943
+Markethill,Onshore Wind,374666,turver+ofgem,0,374666
+Clady,Onshore Wind,374452,turver+ofgem,26337,348115
+Craighall Wind,Onshore Wind,365007,turver+ofgem,0,365007
+NTBSpark,Onshore Wind,362691,ofgem,0,362691
+Springvale,Onshore Wind,361296,turver+ofgem,30489,330807
+Naylor Hill,Onshore Wind,359222,turver+ofgem,146811,212411
+Carrowcolman,Onshore Wind,357904,turver+ofgem,0,357904
+Loguestown.,Onshore Wind,353272,ofgem,0,353272
+Curragh Road - Replacement,Onshore Wind,344687,turver+ofgem,0,344687
+MCRD Wind LTD.,Onshore Wind,344286,ofgem,0,344286
+NONQ No.2,Onshore Wind,340685,turver+ofgem,0,340685
+Loughdurance,Onshore Wind,340455,turver+ofgem,90414,250041
+T. A. & M. Enterprises,Onshore Wind,336911,turver+ofgem,0,336911
+Bellaghy 150,Onshore Wind,335792,turver+ofgem,0,335792
+Dungorman,Onshore Wind,332864,ofgem,0,332864
+Cloughfin,Onshore Wind,327101,turver+ofgem,45750,281351
+Rainoss,Onshore Wind,325480,turver+ofgem,47029,278451
+Barnmeen 2,Onshore Wind,325325,ofgem,0,325325
+RMEnergy.,Onshore Wind,324026,ofgem,0,324026
+Cahore,Onshore Wind,322164,turver+ofgem,85984,236180
+Feglish 150,Onshore Wind,321619,turver+ofgem,19615,302004
+BARANAILT,Onshore Wind,319781,turver+ofgem,95753,224028
+Drumneath,Onshore Wind,319058,turver+ofgem,27644,291414
+Cavan Hill 150,Onshore Wind,318834,ofgem,0,318834
+Swansea Docks 1 - D,Onshore Wind,318413,turver+ofgem,119665,198748
+ReidEndurance,Onshore Wind,316507,turver+ofgem,64476,252031
+Don Wind 01 - GP,Onshore Wind,313084,ofgem,0,313084
+Wind Turbine Fox,Onshore Wind,312401,ofgem,0,312401
+Edenamohill250,Onshore Wind,309713,ofgem,0,309713
+Nutfield Road,Onshore Wind,307057,ofgem,0,307057
+Orchard Road,Onshore Wind,306861,turver+ofgem,24728,282133
+Legananny Wind,Onshore Wind,306329,turver+ofgem,18446,287883
+Annaghmore,Onshore Wind,305683,turver+ofgem,75968,229715
+Clar Gen,Onshore Wind,301591,ofgem,0,301591
+Lodge,Onshore Wind,299218,turver+ofgem,0,299217
+NWW Tullynadall West,Onshore Wind,296773,turver+ofgem,0,296773
+Cloghfin Wind,Onshore Wind,296709,ofgem,0,296709
+Mullaghcreevy,Onshore Wind,294875,ofgem,0,294875
+Blackbridge,Onshore Wind,290131,turver+ofgem,41363,248768
+Springwell,Onshore Wind,287242,turver+ofgem,0,287242
+Dunman,Onshore Wind,283878,turver+ofgem,33052,250826
+Ladyhill,Onshore Wind,281976,turver+ofgem,77579,204397
+Cabragh,Onshore Wind,278474,turver+ofgem,0,278474
+Kilycolp,Onshore Wind,269778,turver+ofgem,0,269778
+Claremore 150,Onshore Wind,269519,ofgem,0,269519
+Beragh,Onshore Wind,269443,turver+ofgem,0,269443
+Ballygowan wind turbine,Onshore Wind,264538,turver+ofgem,0,264538
+Aer Fhorsa 250,Onshore Wind,256690,ofgem,0,256690
+ColtonWind,Onshore Wind,242401,ofgem,0,242401
+Clar Upper,Onshore Wind,239219,turver+ofgem,0,239219
+Olivia Menary,Onshore Wind,234238,turver+ofgem,18349,215889
+Dunaird Energy 150,Onshore Wind,225962,ofgem,0,225962
+Screen Energy T1,Onshore Wind,223053,turver+ofgem,0,223053
+Killeenan,Onshore Wind,219923,turver+ofgem,0,219923
+Naked Wind,Onshore Wind,216041,turver+ofgem,0,216041
+Ballintrain,Onshore Wind,214415,turver+ofgem,58496,155919
+Colton Quarries Wind,Onshore Wind,212538,ofgem,0,212538
+Crockanboy,Onshore Wind,203519,ofgem,0,203519
+Shannaragh Wind,Onshore Wind,201458,ofgem,0,201458
+TubberWind,Onshore Wind,197134,turver+ofgem,27822,169312
+Wilkinson Vestas V17,Onshore Wind,192684,turver+ofgem,44275,148409
+PMD 55,Onshore Wind,184981,turver+ofgem,0,184980
+Legilly55,Onshore Wind,177387,turver+ofgem,1689,175698
+Barnard Castle GSK Wind Turbines - D,Onshore Wind,167965,turver+ofgem,92393,75572
+Cameron 01,Onshore Wind,166936,ofgem,0,166936
+Moyola,Onshore Wind,161121,ofgem,0,161121
+Gortgole 150,Onshore Wind,159857,ofgem,0,159857
+Collins wind station,Onshore Wind,157996,turver+ofgem,46126,111870
+Dromore 150,Onshore Wind,157894,turver+ofgem,16237,141657
+Cairncastle East,Onshore Wind,156368,ofgem,0,156368
+Michael Lilly,Onshore Wind,147294,turver+ofgem,8027,139267
+Pitkinnie Wind Turbine (Forsyth),Onshore Wind,135785,ofgem,0,135785
+RAPID INTERNATIONAL,Onshore Wind,134431,turver+ofgem,76009,58421
+Spa Wind Turbines Ltd,Onshore Wind,131793,turver+ofgem,7319,124474
+Tullyhubbert,Onshore Wind,127818,ofgem,0,127818
+Bruxiehill Wind Energy Ltd,Onshore Wind,125634,turver,125634,0
+Torrard Turbine,Onshore Wind,123618,ofgem,0,123618
+Curragh Road,Onshore Wind,122115,ofgem,0,122115
+Crosscavanagh Wind 225,Onshore Wind,120015,ofgem,0,120015
+Newlands 2 - A,Onshore Wind,108155,turver,108155,0
+"The Renewable Energy Centre - A, C, D",Onshore Wind,105197,turver+ofgem,41765,63432
+Connaught (13/12/2007),Onshore Wind,104001,turver,104001,0
+gortlea windturbine,Onshore Wind,102305,turver+ofgem,0,102305
+Lough Moss Turbine,Onshore Wind,98553,turver+ofgem,21284,77269
+Hydrogen Mini Grid at the AMP,Onshore Wind,97863,turver+ofgem,35846,62017
+Skea01,Onshore Wind,96780,turver+ofgem,28344,68436
+Corranny Wind,Onshore Wind,95755,turver+ofgem,8444,87311
+Cooks Wind Station.,Onshore Wind,89735,ofgem,0,89735
+Graham Wind,Onshore Wind,87853,turver+ofgem,0,87853
+"Fair Isle - C,D,E",Onshore Wind,75404,turver+ofgem,60429,14975
+"Chelker Windfarm- A,C",Onshore Wind,71116,turver,71116,0
+"The ECO Centre, Hebburn - D",Onshore Wind,67023,turver+ofgem,59768,7255
+Gallowhill,Onshore Wind,64487,turver,64487,0
+Carnduff,Onshore Wind,57315,turver,57315,0
+131 Drumaney  Road,Onshore Wind,53994,turver+ofgem,25134,28860
+Birsay Energy,Onshore Wind,48905,turver,48905,0
+Wood Green Animal Shelters,Onshore Wind,48515,turver,48515,0
+Hill of Burns,Onshore Wind,48421,turver,48421,0
+Middlefields Wind Turbine - D,Onshore Wind,38128,turver,38128,0
+Ballyknockan Road,Onshore Wind,37977,turver,37977,0
+Faccombe Estates - A,Onshore Wind,32665,turver,32665,0
+"MT Waste (29/08/2007), D",Onshore Wind,32395,turver,32395,0
+Isle of Luing Wind Energy Scheme - A,Onshore Wind,30942,turver,30942,0
+The Greenhouse,Onshore Wind,28109,turver,28109,0
+Newstead,Onshore Wind,25884,turver,25884,0
+Dotterel Farm Wind Turbine- D,Onshore Wind,25837,turver,25837,0
+Bancran V20  - D,Onshore Wind,25236,turver,25236,0
+Grove House - Y,Onshore Wind,23379,turver,23379,0
+Carhill Wind Turbine,Onshore Wind,22496,turver,22496,0
+Pil Gen 1 - D,Onshore Wind,22387,turver+ofgem,10844,11543
+Cypex Ltd,Onshore Wind,20563,turver+ofgem,8367,12196
+BDCR Vestas V17,Onshore Wind,15703,turver+ofgem,4290,11413
+"West Beacon Farm - A,C,D",Onshore Wind,14553,turver+ofgem,8045,6508
+32a Clone Road,Onshore Wind,14541,turver,14541,0
+Discover Carmichael Visitor Centre,Onshore Wind,10923,turver+ofgem,0,10923
+Longley Farm,Onshore Wind,9607,turver,9607,0
+Cowhill,Onshore Wind,9112,turver,9112,0
+8 River road,Onshore Wind,7646,turver,7646,0
+Whannordtank,Onshore Wind,6365,turver,6365,0
+AMRC,Onshore Wind,5541,turver,5541,0
+wychbold windfarm,Onshore Wind,3161,turver,3161,0
+Portland Marina,Onshore Wind,3047,turver,3047,0
+SHL Turbine 1,Onshore Wind,1748,turver,1748,0
+GEN0183389,Onshore Wind,1562,turver,1562,0
+Trillick,Onshore Wind,909,turver,909,0
+Liniclate Wind Turbine - D,Onshore Wind,322,turver,322,0
+Lazyfold,Onshore Wind,149,turver,149,0

@@ -2,6 +2,18 @@
 
 Each version is a git tag. The Subsidy Clock reads `results/clock.json`; Report No. 2 reads `results/figures.json` as committed at its tag, pinned by sha256 in `report-series/model-register.yaml`. A version never changes an older one. The site's own changelog (`web-subsidy-clock`, `changelog.jsonl`) gets its entry when the Clock moves to a version.
 
+## 1.7.1 (7 Dec 2026), named Renewables Obligation stations from Ofgem's register from April 2016
+
+Richard, 7 Dec 2026 ("should we check turver's work?", then "2": Ofgem's figures from mid-2015 on, Turver's for the years before). The Clock's RO recipients table only (`results/clock.json`, `ro.extras.by_station`); no line, total or headline moves, and Report No. 2's figures file holds no station table. Branch `release-1.7.1`, built on `master` (1.7.0); `v1.8.0` and `release-1.8.0` are untouched, and a later 1.8.x takes this change by merging `master`.
+
+**What changed.** `reference/ro_stations.csv` is now built by `tools/ro_stations.py` (settings and sources in `reference/ro_stations_ofgem.yaml`; method `billpaid.stations.combine_ro_stations`): from April 2016 to March 2026 (compliance years 2016/17 to 2025/26), each station's certificates in Ofgem's Renewable Electricity Register ("Certificates (RO)", downloaded 7 Dec 2026, sha256 recorded; the rows for the table's stations saved in `reference/sources/ofgem-ro-stations/`), valued at Ofgem's buy-out price for each year; before April 2016, David Turver's reconstruction (kept as `reference/turver_ro_stations.csv`, to December 2025) less Ofgem's certificates for the same station from April 2016 to December 2025, never below zero, and nothing for a station commissioned from April 2016. 45 stations with no certificates in the register since April 2016 keep Turver's figure. Why April 2016: the register holds station figures only from 2015, and its 2016/17 and 2017/18 totals match Ofgem's 2006-2018 archive within 0.06% while 2015/16 is half there. Turver's figures match the register within 0.14% in total for the 679 stations commissioned from June 2015 (`private/turver-ro-check-2026-12-07`).
+
+**What moved.** The table's total £48.11bn to £49.90bn (cash, buy-out basis), mostly January to March 2026, which Turver's figures did not reach. The top 25 keep their order; each rises 2-5% (Drax £6.48bn to £6.65bn; London Array £2.92bn to £3.02bn; Race Bank £1.75bn to £1.83bn).
+
+**Limit.** For 166 older stations (two offshore, Scroby Sands among them; £0.85bn onshore, £1.01bn offshore) Turver's figure equals the register's from April 2016, so his record of them starts then; their years before April 2016 are in neither. Ofgem no longer publishes station figures before 2015 (its old register closed 14 May 2025).
+
+**Also.** `tests/test_results.py`: the test comparing a new run with the frozen results file failed since 1.7.0 went live (the daily robot rewrites the file); it now checks that a new run reproduces the committed file line by line.
+
 ## 1.6.3 (21 Nov 2026), who paid: households and businesses
 
 Richard, 21 Nov 2026 ("Was it not possible to do that for the bill paid to date?"; his "yes"). New keys only, `who_paid.*`: the money on households' own bills and the rest, on businesses, as national totals by year and for 2002-2024 (`docs/figures.md`, "Version 1.6.3"). Every key of 1.6.2 is exactly as it was (`tests/test_version_1_6_3.py`, `docs/1.6.3-against-1.6.2.md`). Tag `v1.6.3` on branch `release-1.6.0`, Gitea only (ADR 0228). `results/figures.json`: 3,170 keys, sha256 `0cd0a41b...`.
