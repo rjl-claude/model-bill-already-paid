@@ -1,0 +1,10 @@
+{
+  "scheme": "capacity_market",
+  "table": "payments",
+  "partition": "full",
+  "source_url": "https://dp.lowcarboncontracts.uk/dataset/capacity-obligation-by-auction",
+  "source_date": null,
+  "retrieved_at": "2026-12-11T22:18:26.706358+00:00",
+  "row_count": 834,
+  "sha256": "5fe9ee3a5332154ffbfd1515686f32667d2dfd1b7f24dfc7f22bb3f0cd83acdd"
+}
