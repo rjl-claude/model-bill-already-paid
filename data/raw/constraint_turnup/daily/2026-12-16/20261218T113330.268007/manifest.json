@@ -1,0 +1,10 @@
+{
+  "scheme": "constraint_turnup",
+  "table": "daily",
+  "partition": "2026-12-16",
+  "source_url": "https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/stack/all/offer",
+  "source_date": "2026-12-16",
+  "retrieved_at": "2026-12-18T11:33:30.268007+00:00",
+  "row_count": 10,
+  "sha256": "27b285b3e8704564090109b06c486adf579826136df4139f607fc2e08de71dde"
+}
