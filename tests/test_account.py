@@ -18,9 +18,9 @@ def _to_2024(rows):
 
 def test_the_frozen_file_counted_by_the_account_gives_the_paper_s_headline(counted):
     total = sum(_to_2024(s["annual"]["rows"]) for s in counted["model"]["schemes"])
-    # all.headline.real at 1.8.0 (1.7.0: £258.6bn; the onshore-only share £257.9bn; then the cable charges out of
-    # the generators' share line, decision 0297, re-typed on purpose from 257.9)
-    assert round(total / 1e9, 1) == 254.6
+    # 1.9.0: account.counted holds v4-s48 GO5/GO4/CM, demand-side (1-g) balancing, and bsuos_only generators' share
+    # (RO/FiT stay on obligation years for the live Clock; figures.py calendarises them to £250.1bn).
+    assert round(total / 1e9, 1) == 252.4
 
 
 def test_the_clock_s_own_totals_carry_the_new_line(counted):
@@ -29,10 +29,8 @@ def test_the_clock_s_own_totals_carry_the_new_line(counted):
     m = counted["model"]
     indirect = _to_2024(m["indirect"]["annual"]["rows"])
     direct = _to_2024(m["perspectives"]["renewables"]["annual"]["rows"])
-    assert round((direct + indirect) / 1e9, 1) == 254.6   # re-typed on purpose from 257.9 (decision 0297)
-    # the two layers at 1.8.0 (1.7.0: £125.9bn and £132.8bn; only the indirect layer moves: £132.0bn, then £128.8bn
-    # with the cable charges out, re-typed on purpose)
-    assert round(direct / 1e9, 1) == 125.9 and round(indirect / 1e9, 1) == 128.8
+    assert round((direct + indirect) / 1e9, 1) == 252.4
+    assert round(direct / 1e9, 1) == 125.0 and round(indirect / 1e9, 1) == 127.4
     for name, block, members in (("indirect", m["indirect"], [s for s in m["schemes"] if s["layer"] == "indirect"]),
                                  ("renewables", m["perspectives"]["renewables"],
                                   [s for s in m["schemes"] if "renewables" in s["perspectives"]])):

@@ -2,6 +2,19 @@
 
 Each version is a git tag. The Subsidy Clock reads `results/clock.json`; Report No. 2 reads `results/figures.json` as committed at its tag, pinned by sha256 in `report-series/model-register.yaml`. A version never changes an older one. The site's own changelog (`web-subsidy-clock`, `changelog.jsonl`) gets its entry when the Clock moves to a version.
 
+## 1.9.0 (18 Dec 2026), pre-crisis rebuild: v4-s48 pin, calendarisation through 31 Dec 2025, Ruling D5 split, bsuos_only generators' share, demand-side balancing split, GB-only RO, ex-VAT share of bill, combined ranges, and non-git reproducibility
+
+Local branch `pre-crisis/v1.9.0`, tag `v1.9.0`. Integrates `v1.7.1`'s Ofgem RO station register (`0f8db926`, `e3e34782`), re-pins to Report No. 1 `v4-s48` (commit `2e67d29e`, 18 Dec 2026), and closes all Stage 1 audit findings (`M2A-01`–`M2A-08`, `X-01`, `X-02`):
+
+- **Non-git reproducibility (`M2A-08`):** Vendored `reference/frozen/clock-1.0.0.json` (`sha256: 738ac005...`), removing `git show` from `billpaid.figures.frozen_bytes`.
+- **Calendarisation & exact 2024 base-year deflation (`M2A-02`, `X-01`):** Wired `calendar_years.calendar_annual` (`CY(y) = 0.25 * FY(y-1) + 0.75 * FY(y)`) into `figures.py` and `provisional.py` for 2002–2024 and 2025 provisional (ending strictly 31 Dec 2025, zero Q1 2026 overlap with Report 2B), recomputed VAT on calendarised series, and deflated all lines on calendar CPIH so `all.2024.real == all.2024.cash` to `£0.000`. Obligation-year totals preserved as `<obl>.obligation_year.*` memos for Ofgem/OBR checks.
+- **Ruling D5 split (`M2A-01`):** Added `cash_and_tax` (£167.852bn real 2002–24; £14.654bn 2025p) and `modelled_uplifts` (£82.224bn real 2002–24; £8.739bn 2025p), summing identically to `all` (£250.076bn real 2002–24; £23.393bn 2025p).
+- **Generators' share (`M2A-03`):** Aligned central line to `v4-s48` volumetric pre-April-2023 generator BSUoS only (`tnuos_gen_share: out`, £3.072bn real 2002–24, £0 in 2025p) and scaled DUKES 6.2 denominator to GB generation; preserved `option.with_onshore_tnuos_gen_share.*` and `option.with_offshore_local.*`.
+- **Ex-VAT `share_of_bill`, exact GB-only RO, dynamic ONS households (`M2A-05`):** Like-for-like ex-VAT `share_of_bill` (23.55% headline, 31.26% in 2024, 36.68% in 2025p) + incl-VAT memo; exact Ofgem GB/UK ROC obligation split (`ro.gb.*`) for undiluted GB `per_household.year_by_year` (£9,329.80 total, £3,325.65 own bills); retired static 29,000,000 divisor in favour of dynamic ONS GB households (27,867,000 in 2024).
+- **Ranges & uniform VAT (`M2A-04`):** Imported `v4-s48` demand-side bounds for `tnuos` (`rpi_x` / zero `R`) and `bsuos` (`nao_2005|max` / `ibc|min`), propagated 5% domestic VAT uniformly across all ranged lines, and exported combined bounds `all.range.{low,high}.headline.{cash,real}` (£213.197bn – £276.646bn real).
+- **Demand-side `(1 - g)` balancing split & `soFlag` separation (`M2A-07`):** Split whole BSUoS before applying demand share `(1 - g)`, eliminating premature 2015/2018/2022 turn-up capping and 2010–13 over-netting while keeping `constraints + constraint_turnup + bsuos == NZ6 - GO4` (`bridge.balancing == 0` in 2002–2024); exported `constraints.gross.*`, `constraints.so_flagged.*`, `constraints.energy_balancing.*`, `constraints.so_share.*`, and `constraint_turnup.gross.*`.
+- **2025 Bridge (`X-02`) & Clock reconciliation:** Extended `bridge.py` to 2025 provisional (closing `<£0.001` to `v4-s48` £112.544bn 2002–24 and £9.738bn 2025p); reconciled 2025 settled BSUoS across `results/clock.json` and `results/figures.json` and fixed `account.py` VAT carry-forward consistency.
+
 ## 1.8.0 (29 Nov 2026), power stations' share taken off the gas-led alternative's grid for the onshore network only, and offshore wind farms' own cable charges out of the generators' share line
 
 Richard's rulings of 29 Nov 2026 ("a", report-series ADR 0296; "b", ADR 0297; aios-harness#311). Tag `v1.8.0` on branch `release-1.8.0`, built on `v1.7.0`, Gitea only (ADR 0228). `results/figures.json`: 3,481 keys, sha256 `785107f3...`. Key by key against 1.7.0 (the same values as 1.6.3, the paper's pin): `docs/1.8.0-against-1.7.0.md`. Method: `docs/figures.md`, "Version 1.8.0".
@@ -17,6 +30,10 @@ Richard's rulings of 29 Nov 2026 ("a", report-series ADR 0296; "b", ADR 0297; ai
 **Not checked.** Whether any offshore wind farm paid these charges in a spell before its contract started, when it drew no subsidy (`docs/figures.md`, the line's limits).
 
 **The Clock is not changed.** `results/clock.json` is as at 1.7.0, and `master` and the GitHub remote are not touched. What a morning's file would show under 1.8.0 is measured on one day's data by `tools/clock_against.py` (`docs/1.8.0-clock-against-1.7.0.md`, when made on the Mac Mini); the Clock moves only on Richard's say-so, with its own entry in the site's changelog.
+
+## 1.7.1 (7 Dec 2026), named Renewables Obligation stations from Ofgem's register from April 2016
+
+Integrated into `1.9.0` from `origin/master` commits `0f8db926` and `e3e34782`. `reference/ro_stations.csv` is built by `tools/ro_stations.py` (`reference/ro_stations_ofgem.yaml`, `billpaid.stations.combine_ro_stations`) from Ofgem's Renewable Electricity Register from April 2016 and David Turver's reconstruction (`reference/turver_ro_stations.csv`) before.
 
 ## 1.7.0 (22 Nov 2026), the Clock counts the bill as the paper does
 

@@ -28,9 +28,16 @@ def _sha(path):
     return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
 
 
-def test_the_pin_names_v4_s47_and_its_files_are_the_release_s():
+def test_the_pin_names_v4_s48_and_v4_s47_files_are_kept():
     mp = yaml.safe_load((ROOT / "reference/model_pin.yaml").read_text())
-    assert {k: mp[k] for k in V4_S47} == V4_S47
+    assert mp["engine_version"] == "v4-s48"
+    assert mp["clock_export_file"] == "reference/engine/v4-s48.json"
+    assert mp["sha256"] == "2aee0d0ef58419bc2dce80bc8447a6df8cf1c595370be09277315e427387471b"
+    assert mp["run_file"] == "reference/engine/v4-s48-run.json"
+    assert mp["run_sha256"] == "f0fb0d9c77748c037a7c8dcb7fb9d6352fbd80ac157dfc3e1ab504854dc944c2"
+    assert _sha(mp["clock_export_file"]) == mp["sha256"]
+    assert _sha(mp["run_file"]) == mp["run_sha256"]
+    # v4-s47's files stay in reference/engine/ for backward reference
     assert _sha(V4_S47["clock_export_file"]) == V4_S47["sha256"]
     assert _sha(V4_S47["run_file"]) == V4_S47["run_sha256"]
 

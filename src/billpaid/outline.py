@@ -56,17 +56,28 @@ def headline_parts(out: dict) -> None:
 # Ruling 13b (1.4.0): the carbon pass-through bracket joins them, its move the headline's swing with the VAT on the
 # carbon (`carbon.pass_through.swing.*`). Each entry: the move of the headline at the low and at the high end.
 def _line_move(line: str, low: str | None, high: str | None):
-    return lambda out, i, m: (out[f"{(low, high)[i]}.headline.{m}"] - out[f"{line}.headline.{m}"]
-                              if (low, high)[i] else 0.0)
+    """1.9.0 (M2A-04): line move WITH uniform 5% domestic VAT propagated year by year."""
+    def move(out: dict, i: int, m: str) -> float:
+        key = (low, high)[i]
+        if not key:
+            return 0.0
+        total = 0.0
+        for y in YEARS:
+            base = out.get(f"{line}.{y}.{m}", 0.0)
+            alt = out.get(f"{key}.{y}.{m}", base)
+            if alt != base:
+                total += _vat_on(out, y, alt - base)
+        return total
+    return move
 
 
 RANGE_LINES = {"carbon": _line_move("carbon", "carbon.range.low", "carbon.range.high"),
                "capacity_market": _line_move("capacity_market", "capacity_market.range.low", None),
                "carbon_pass_through": lambda out, i, m: out[f"carbon.pass_through.swing.{('low', 'high')[i]}.{m}"],
-               # 1.6.0 (ADR 0264): the generators' share, at the low or high unsubsidised share (no VAT moved, as
-               # with the other lines' ranges)
                "generators_share": _line_move("generators_share", "generators_share.range.low",
-                                              "generators_share.range.high")}
+                                              "generators_share.range.high"),
+               "tnuos": _line_move("tnuos", "tnuos.range.low", "tnuos.range.high"),
+               "bsuos": _line_move("bsuos", "bsuos.range.low", "bsuos.range.high")}
 
 # Ruling 13b (1.4.0): how fully the carbon charge passed into the price, by period (low, central, high), the
 # coordinator's settings of 17 Nov 2026 from report-series/price-of-the-climate-bill/handover/
@@ -85,8 +96,8 @@ PASS_THROUGH_WORDS = {
         "(Germany and the Netherlands 2005, 60 to 100 per cent) and Castagneto-Gissey 2014 (the UK in Phase II "
         "of the EU scheme, 109 per cent)"),
     "carbon.pass_through.vat": (
-        "The VAT on the carbon line moves with it, 5 per cent on households' share, as in the carbon counting "
-        "options. The range of the carbon price for 2005 to 2012 moves no VAT, as in 1.1.0"),
+        "5 per cent domestic VAT on households' share propagates uniformly across every ranged line "
+        "(carbon pass-through, carbon 2005-12 price range, capacity market, generators' share, TNUoS and BSUoS)"),
     "carbon.pass_through.2005_2012.basis": (
         "Low from Sijm, Neuhoff and Chen 2006, the low end of 60 to 100 per cent in Germany and the Netherlands. "
         "High from Castagneto-Gissey 2014, 109 per cent in the UK, taken as 110 per cent"),
@@ -122,8 +133,40 @@ def pass_through(out: dict) -> None:
             out[f"carbon.pass_through.headline.{bound}.{m}"] = out[f"all.headline.{m}"] + swing
 
 
+def _combined_range(out: dict) -> None:
+    """1.9.0 (M2A-04): combined low and high range across all independent ranged lines with uniform 5% domestic
+    VAT propagation (`all.range.{low,high}.headline.{cash,real}`). Carbon combines price range (2005-12) and
+    pass-through multiplicatively (keeping carbon >= 0); Capacity Market high stays central (high key is the
+    whole-levy counting option); TNUoS, BSUoS and generators' share move to their respective low/high bounds."""
+    pt_by_year: dict[int, tuple[float, float]] = {}
+    for years, setting in PASS_THROUGH.values():
+        for y in years:
+            pt_by_year[y] = (setting[0], setting[2])
+    for i, bound in ((0, "low"), (1, "high")):
+        for m in ("real", "cash"):
+            delta = 0.0
+            for y in YEARS:
+                d_y = 0.0
+                # Carbon: multiplicative price bound (2005-12) x pass-through bound (2005-24)
+                c_base = out.get(f"carbon.{y}.{m}", 0.0)
+                if c_base:
+                    c_price = out.get(f"carbon.range.{bound}.{y}.{m}", c_base)
+                    pt = pt_by_year.get(y, (1.0, 1.0))[i]
+                    d_y += c_price * pt - c_base
+                # Capacity Market: low bound only (high is whole-levy option, not a range end)
+                if bound == "low" and f"capacity_market.range.low.{y}.{m}" in out:
+                    d_y += out[f"capacity_market.range.low.{y}.{m}"] - out[f"capacity_market.{y}.{m}"]
+                # Generators' share, TNUoS, BSUoS
+                for line in ("generators_share", "tnuos", "bsuos"):
+                    if f"{line}.range.{bound}.{y}.{m}" in out:
+                        d_y += out[f"{line}.range.{bound}.{y}.{m}"] - out[f"{line}.{y}.{m}"]
+                delta += _vat_on(out, y, d_y)
+            out[f"all.range.{bound}.headline.{m}"] = out[f"all.headline.{m}"] + delta
+
+
 def headline_range(out: dict) -> None:
-    """The headline at each end: the one range, of RANGE_LINES, that moves it furthest that way, the others central."""
+    """The headline at each end: the one range, of RANGE_LINES, that moves it furthest that way, the others central;
+    plus the combined multi-line range (`all.range.{low,high}.headline.{cash,real}`)."""
     pass_through(out)
     for end, i, pick in (("low", 0, min), ("high", 1, max)):
         for m in ("real", "cash"):
@@ -133,44 +176,50 @@ def headline_range(out: dict) -> None:
             if m == "real":
                 out[f"range.{end}.headline.line"] = line
     out["range.lines"] = ",".join(RANGE_LINES)
+    _combined_range(out)
 
 
-UK_WIDE = ("ro", "ccl")   # ADR 0232: these two run across the UK; every other line in Great Britain
+UK_WIDE = ("ccl",)   # 1.9.0 (M2A-05): CCL is UK-wide; RO uses exact Ofgem GB share (`ro.gb`) for GB households
 
 
 def _areas(out: dict, y: int) -> dict[str, tuple[float, float]]:
-    """{area: (money paid on its lines, of which on households' own bills)}, £ in 2024 prices, year y: each line
-    in its own area, VAT split with the line it is charged on (5% on households' share; none on the CCL)."""
+    """{area: (money paid on its lines, of which on households' own bills)}, £ in 2024 prices, year y: every GB
+    line plus exact GB-only RO (`ro.gb`, using Ofgem's published GB vs NI ROC obligation split, eliminating the
+    2.59% vs 1.15% NI dilution) in `gb`, and UK-wide CCL in `uk` (zero on households' own bills)."""
     d, rate = out[f"vat.domestic_share.{y}"], out["vat.rate"]
-    paid = {"gb": 0.0, "uk": 0.0}
+    paid_gb = 0.0
     for line in _lines(out):
         v = out.get(f"{line}.{y}.real")
-        if v is None or line == "vat":
+        if v is None or line in ("vat", "ro", "ccl"):
             continue
-        paid["uk" if line in UK_WIDE else "gb"] += v
-    vat_uk = rate * d * out[f"ro.{y}.real"]
-    vat = {"uk": vat_uk, "gb": out[f"vat.{y}.real"] - vat_uk}
+        paid_gb += v
+    paid_gb += out.get(f"ro.gb.{y}.real", 0.0)
+    vat_gb = rate * d * paid_gb
     ccl = out.get(f"ccl.{y}.real", 0.0)
-    own = {"gb": d * paid["gb"] + vat["gb"], "uk": d * (paid["uk"] - ccl) + vat["uk"]}
-    return {a: (paid[a] + vat[a], own[a]) for a in ("gb", "uk")}
+    own_gb = d * paid_gb + vat_gb
+    return {"gb": (paid_gb + vat_gb, own_gb), "uk": (ccl, 0.0)}
 
 
 def per_household(out: dict, root: Path) -> None:
-    """M3 (ADR 0025, 0027, 0232, 0242): each year's money paid per household, each line over the households of
-    its own area (Great Britain or, for the RO and the CCL, the UK), its VAT with it, then added up: what a
-    household in Great Britain paid. 2002-2025; the headline is the sum of the years 2002-2024.
-    M4 (ADR 0025): the same for what a household paid on its own bills (households' share, the CCL left out).
-    1.6.3: `who_paid.*`, M4's money before it is divided by households, and the rest of the bill, on businesses."""
+    """M3 (ADR 0025, 0027, 0232, 0242, 1.9.0 M2A-05): each year's money paid per GB household, using exact GB-only
+    RO (`ro.gb`) over GB households and UK CCL over UK households, VAT with its line, added up. 2002-2025; the
+    headline is the sum of 2002-2024.
+    M4 (ADR 0025): what a GB household paid on its own bills (households' share of GB lines + GB RO + GB VAT).
+    1.6.3: `who_paid.*`, national totals summing identically to `all.<year>.real`."""
     hh = {"uk": outline_sources.households(root), "gb": outline_sources.households_gb(root)}
+    rate = out["vat.rate"]
     for y in range(2002, LAST_CLOSED_YEAR + 2):
         out[f"households.gb.{y}"], out[f"households.uk.{y}"] = hh["gb"][y], hh["uk"][y]
         out[f"households.{y}"] = hh["gb"][y]
         parts = _areas(out, y)
         out[f"per_household.{y}.real"] = sum(parts[a][0] / hh[a][y] for a in parts)
         out[f"own_bills.per_household.{y}.real"] = sum(parts[a][1] / hh[a][y] for a in parts)
-        # 1.6.3: the same money as national totals. Households: what was on their own bills; businesses (and the
-        # public sector): the rest of the year's bill, the whole of the CCL included.
-        whole, own = sum(parts[a][0] for a in parts), sum(parts[a][1] for a in parts)
+        # National totals summing identically to all.<year>.real
+        d = out[f"vat.domestic_share.{y}"]
+        whole = out[f"all.{y}.real"]
+        ccl = out.get(f"ccl.{y}.real", 0.0)
+        vat = out.get(f"vat.{y}.real", 0.0)
+        own = d * (whole - ccl - vat) + vat
         out[f"who_paid.households.{y}.real"], out[f"who_paid.businesses.{y}.real"] = own, whole - own
     for who in ("households", "businesses"):
         out[f"who_paid.{who}.headline.real"] = sum(out[f"who_paid.{who}.{y}.real"] for y in YEARS)
@@ -178,6 +227,10 @@ def per_household(out: dict, root: Path) -> None:
         out["who_paid.households.headline.real"] + out["who_paid.businesses.headline.real"])
     out["per_household.year_by_year.headline.real"] = sum(out[f"per_household.{y}.real"] for y in YEARS)
     out["own_bills.per_household.headline.real"] = sum(out[f"own_bills.per_household.{y}.real"] for y in YEARS)
+    # 1.9.0 (M2A-05): dynamic ONS GB households (retiring static 29,000,000 divisor)
+    out["households"] = hh["gb"][LAST_CLOSED_YEAR]
+    out["per_household.headline"] = out["per_household.year_by_year.headline.real"]
+    out[f"per_household.{LAST_CLOSED_YEAR}"] = out[f"per_household.{LAST_CLOSED_YEAR}.real"]
 
 
 def _vat_on(out: dict, y: int, v: float) -> float:

@@ -43,7 +43,7 @@ def levies(out: dict, root: Path, doc: dict) -> None:
     years = range(2002, LAST + 1)
     tot = lambda d: math.fsum(d.get(y, 0.0) for y in years)
     whole, whd, crc = tot(obr), tot(ons["jnjf"]), tot(ons["l8ua"])
-    ro_model = math.fsum(out[f"ro.{y}.cash"] for y in years)
+    ro_model = math.fsum(out[f"ro.obligation_year.{y}.cash"] for y in years)
     cfd_model = tot(cfd)
     k = "check.obr.levies"
     _put(out, "obr.levies", ro_model + cfd_model, whole - whd - crc, "2002-03 to 2024-25",
@@ -59,11 +59,11 @@ def levies(out: dict, root: Path, doc: dict) -> None:
 
 
 def ro(out: dict, root: Path) -> None:
-    """The RO line against Ofgem's scheme value, SY1 to SY23: the gap is the mutualisation received
-    (2017-18 to 2021-22), which the line adds and the scheme value leaves out."""
+    """The RO line (obligation years) against Ofgem's scheme value, SY1 to SY23: the gap is the mutualisation
+    received (2017-18 to 2021-22), which the line adds and the scheme value leaves out."""
     ofgem = src.ofgem_ro_scheme_value(root)
     years = range(2002, LAST + 1)
-    _put(out, "ofgem.ro", sum(out[f"ro.{y}.cash"] for y in years), sum(ofgem[y] for y in years),
+    _put(out, "ofgem.ro", sum(out[f"ro.obligation_year.{y}.cash"] for y in years), sum(ofgem[y] for y in years),
          "2002-03 to 2024-25",
          "the RO line (obligation years, UK) against Ofgem's scheme value, ROCs presented x the worth of a ROC; "
          "the line adds the mutualisation payments received in 2017-18 to 2021-22")
@@ -72,7 +72,7 @@ def ro(out: dict, root: Path) -> None:
 def fit(out: dict, root: Path) -> None:
     years = range(2010, LAST + 1)
     ofgem = src.ofgem_fit_levelisation(root, years)
-    _put(out, "ofgem.fit", sum(out[f"fit.{y}.cash"] for y in years), sum(ofgem[y] for y in years),
+    _put(out, "ofgem.fit", sum(out[f"fit.obligation_year.{y}.cash"] for y in years), sum(ofgem[y] for y in years),
          "2010-11 to 2024-25",
          "the FiT line (scheme years, GB) against the levelisation fund printed in Ofgem's annual report or "
          "annual levelisation notice for each year: the line is Ofgem's figure")
@@ -113,7 +113,8 @@ def price_cap(out: dict, root: Path) -> None:
         ob = src.ro_obligation(root, y)
         level = cap["ro_level"][y]
         gb_mwh = (ob["england_wales"] + ob["scotland"]) / level
-        model = typical * (out[f"ro.{y}.cash"] / sum(ob.values()) * level + out[f"fit.{y}.cash"] / gb_mwh)
+        model = typical * (out[f"ro.obligation_year.{y}.cash"] / sum(ob.values()) * level
+                           + out[f"fit.obligation_year.{y}.cash"] / gb_mwh)
         ref = typical * sum(w["summer"] * r["summer"] + w["winter"] * r["winter"]
                             for r in (cap["rates"][y]["ro"], cap["rates"][y]["fit"]))
         out[f"{k}.{y}.model"], out[f"{k}.{y}.reference"] = model, ref

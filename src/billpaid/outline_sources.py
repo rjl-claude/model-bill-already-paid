@@ -211,6 +211,61 @@ def ro_obligation(root: Path, fy: int) -> dict[str, float]:
     return out
 
 
+def ro_gb_share_fy(root: Path = ROOT) -> dict[int, float]:
+    """{obligation year (its April): GB share of UK RO obligations (0 to 1)}, 2002-2025: read directly from Ofgem's
+    saved annual reports (2002-03 to 2009-10, ROCs presented by country; NIRO began 1 April 2005, so 2002-04 = 1.0)
+    and Ofgem's saved total obligation notices (2019-20 to 2025-26, E&W + Scotland over UK total). Years 2010-11 to
+    2018-19 are linearly interpolated between 2009-10 and 2019-20 (matching v4-s48's subsidies.ro_gb_share_fy)."""
+    import re
+    measured: dict[int, float] = {}
+    t06 = pdf_text(root, "ofgem-ro-2005-06")
+    b = re.split(r"Table [123]: How suppliers complied", t06)[1:4]
+    ew, sc = _after(b[0], "Total number", 4, False), _after(b[1], "Total number", 4, False)
+    ni = _after(b[2], "Total number of ROCs presented", 1, False)[0]
+    for k, y in enumerate(range(2002, 2006)):
+        gb = ew[k] + sc[k]
+        measured[y] = gb / (gb + (ni if y == 2005 else 0.0))
+    t09 = pdf_text(root, "ofgem-ro-2009-10")
+    b = re.split(r"Table [123]: How suppliers complied", t09)[1:4]
+    rocs = [_after(x, "Total ROCs presented", 4, False) for x in b]
+    for k, y in enumerate(range(2006, 2010)):
+        gb = rocs[0][k] + rocs[1][k]
+        measured[y] = gb / (gb + rocs[2][k])
+    for y in range(2019, 2026):
+        ob = ro_obligation(root, y)
+        gb = ob["england_wales"] + ob["scotland"]
+        measured[y] = gb / sum(ob.values())
+    out = dict(measured)
+    s09, s19 = measured[2009], measured[2019]
+    for y in range(2010, 2019):
+        out[y] = s09 + (s19 - s09) * (y - 2009) / 10.0
+    return dict(sorted(out.items()))
+
+
+def ro_gb_share_cy(root: Path = ROOT, years=range(2002, 2026)) -> dict[int, float]:
+    """{calendar year: GB share of UK RO obligations (0 to 1)}, time-weighted 0.25 x FY(y-1) + 0.75 x FY(y)
+    (CY 2002 = FY 2002-03 = 1.0)."""
+    fy = ro_gb_share_fy(root)
+    return {y: fy[2002] if y == 2002 else 0.25 * fy[y - 1] + 0.75 * fy[y] for y in years}
+
+
+def gb_consumption_share(root: Path = ROOT) -> dict[int, float]:
+    """{calendar year: GB share of UK electricity consumption (0 to 1)}, 2002-2025, from Report No. 1's pinned
+    run file (DESNZ subnational electricity consumption Table 7.1, carried on bills[y].netzero NZ8)."""
+    import re
+    from billpaid import register as reg_mod
+    _, mp = reg_mod.engine_export(root)
+    run = reg_mod._run_file(root, mp)
+    out: dict[int, float] = {}
+    for ys, bill in run["bills"].items():
+        nz8 = next(i for i in bill["netzero"] if i["id"] == "NZ8")
+        m = re.search(r"GB share of consumption (\d+\.\d+)", nz8.get("years_note", ""))
+        if not m:
+            raise ValueError(f"run file NZ8 {ys}: GB share of consumption not found in years_note")
+        out[int(ys)] = float(m.group(1))
+    return dict(sorted(out.items()))
+
+
 def _row_with(t: list[list], text: str, start: int = 0, exact: bool = False) -> int:
     """The first row at or after `start` with a cell that starts with (or is) `text`."""
     for i in range(start, len(t)):

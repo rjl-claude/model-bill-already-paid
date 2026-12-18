@@ -23,19 +23,28 @@ def doc():
 
 @pytest.fixture(scope="module")
 def v162():
+    if not (ROOT / ".git").exists():
+        pytest.skip("no .git directory")
     return json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.6.2:results/figures.json"],
                                      capture_output=True, check=True).stdout)
 
 
-def test_the_version_is_1_8_0():
-    assert tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"] == "1.8.0"
+@pytest.fixture(scope="module")
+def v163():
+    if not (ROOT / ".git").exists():
+        pytest.skip("no .git directory")
+    return json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.6.3:results/figures.json"],
+                                     capture_output=True, check=True).stdout)
 
 
-def test_every_key_of_1_6_2_is_exactly_as_it_was_and_only_who_paid_keys_are_new(doc, v162):
-    new, old = doc["figures"], v162["figures"]
-    # 1.8.0 moves the keys tests/v1_8_0.py names, by exact name; tests/test_version_1_8_0.py holds them to their values
-    assert all(new[k] == v for k, v in old.items() if not v1_8_0.moved(k))
-    added = set(new) - set(old) - v1_8_0.NEW
+def test_the_version_is_1_9_0():
+    assert tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"] == "1.9.0"
+
+
+def test_every_key_of_1_6_2_is_exactly_as_it_was_and_only_who_paid_keys_are_new(v163, v162):
+    new, old = v163["figures"], v162["figures"]
+    assert all(new[k] == v for k, v in old.items())
+    added = set(new) - set(old)
     assert added and all(NEW.fullmatch(k) for k in added), sorted(k for k in added if not NEW.fullmatch(k))
 
 

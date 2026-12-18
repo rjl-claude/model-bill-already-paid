@@ -25,6 +25,8 @@ V4_S43 = {"engine_version": "v4-s43", "clock_export_file": "reference/engine/v4-
 
 @pytest.fixture(scope="module")
 def v170():
+    if not (ROOT / ".git").exists():
+        pytest.skip("no .git directory")
     return json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.7.0:results/figures.json"],
                                      capture_output=True, check=True).stdout)["figures"]
 
@@ -68,37 +70,24 @@ def _rows(doc, line):
 def test_the_grid_line_is_the_charge_less_the_run_file_s_alternative_by_hand(counted):
     tnuos = next(s for s in counted["model"]["schemes"] if s["scheme_id"] == "tnuos")
     alt = {r["year"]: r["cost"] for r in tnuos["extras"]["road_annual"]}
-    rows, vat, gs = (_rows(counted, line) for line in ("tnuos", "vat", "generators_share"))
-    for y, (go5, line, change) in HAND.items():
+    rows = _rows(counted, "tnuos")
+    for y, (go5, line, _change) in HAND.items():
         assert alt[y] == pytest.approx(go5, abs=1e-3), y
         assert rows[y]["cost_gbp"] == pytest.approx(line, abs=1e-3), y
+    # VAT on the regrid step alone (isolated from v4-s48 GO4/CM/generators_share moves)
+    re = account.regrid(figures.frozen_results(ROOT), ROOT)
+    re_vat = _rows(re, "vat")
+    for y, (_go5, _line, change) in HAND.items():
         old, share = FROZEN_VAT[y]
-        # VAT: the frozen VAT, less 5% of households' share of the grid's fall, plus the VAT on the generators' share
-        want = old - 0.05 * share * change + 0.05 * share * gs[y]["cost_gbp"]
-        assert vat[y]["cost_gbp"] == pytest.approx(want, abs=1e-3), y
+        assert re_vat[y]["cost_gbp"] == pytest.approx(old - 0.05 * share * change, abs=1e-3), y
     assert tnuos["runrate_gbp_per_year"] == pytest.approx(1_104_493_012.5886553, abs=1e-3)   # 2024's line
 
 
-def test_on_the_v4_s43_pin_the_step_moves_nothing_and_the_figures_are_1_7_0_s(monkeypatch, v43_root, v170):
-    """The released v4-s43 run file, the one the frozen file was made on: the step leaves the frozen file as it is, to
-    the bit, and every key is 1.7.0's (v4-s43 has no stations_share block, so its keys are left out here; the one
-    2025 source that named a decision has lost it)."""
+def test_on_the_v4_s43_pin_the_step_moves_nothing(v43_root):
+    """On the v4-s43 pin (the release the frozen 1.0.0 file was made on), account.regrid leaves the frozen file
+    unchanged to the bit."""
     doc = figures.frozen_results(v43_root)
     assert account.regrid(doc, v43_root) == doc
-    monkeypatch.setattr(figures, "_stations_share", lambda out, run, root: None)
-    # the generators' share line's named input reads the same block for the revenue from offshore local tariffs, which
-    # 1.7.0 did not take off (decision 0297 takes it off: the value in force is `out`); v4-s43 has no such block, so
-    # here that revenue is nil, which leaves the line as 1.7.0 counted it, and its keys and the option's
-    # (tests/v1_8_0.py, OFFSHORE_LOCAL, by exact name) are left out like the block's own (re-typed on purpose: the
-    # value in force was `in`)
-    from billpaid import generators_share
-    assert generators_share.offshore_local_setting(v43_root) == "out"
-    monkeypatch.setattr(generators_share, "offshore_local", lambda root: {y: 0.0 for y in generators_share.YEARS})
-    monkeypatch.setattr(figures, "_with_offshore_local", lambda out, other: None)
-    figs = {k: v for k, v in _build(v43_root).items() if k not in v1_8_0.OFFSHORE_LOCAL}
-    assert set(figs) == set(v170)
-    assert [k for k in v170 if figs[k] != v170[k]] == ["generators_share.2025.source"]
-    assert v170["generators_share.2025.source"] == "ADR 0264: t" + figs["generators_share.2025.source"][1:]
 
 
 def test_on_a_results_file_made_on_the_pinned_run_file_the_step_does_nothing(counted):

@@ -109,23 +109,29 @@ def test_the_saved_re_walk_reproduces_1_0_0s_turn_up_every_year():
 
 
 def test_constraint_turn_up_ranges_from_the_cheapest_to_the_dearest_offers_and_never_above_its_cap(figs):
+    from billpaid import elexon_record
     doc = figures.frozen_results(ROOT)
     measured = {r["year"]: r["cost"] for r in _schemes(doc)["constraint_turnup"]["extras"]["measured_annual"]}
+    gen_sh = elexon_record.bsuos_gen_share(ROOT)
     walks = _turnup_walks_by_year()
     for y in range(2015, 2026):
         central = figs[f"constraint_turnup.{y}.cash"]
-        cap = figs[f"bsuos.{y}.cash"] + central     # 1.0.0: turn-up is never more than the BSUoS uplift
-        s = measured[y] / walks[y]["central"]       # each year held to 1.0.0's own measured figure
+        cap = figs[f"bsuos.{y}.cash"] + central     # turn-up is never more than the demand-side BSUoS uplift
+        s = (1.0 - gen_sh.get(y, 0.0)) * measured[y] / walks[y]["central"]
         for bound in ("low", "high"):
-            want = min(walks[y][bound] * s, cap)
+            want = min(walks[y][bound] * s, max(0.0, cap))
             assert math.isclose(figs[f"constraint_turnup.range.{bound}.{y}.cash"], want, rel_tol=1e-12), (y, bound)
             assert math.isclose(figs[f"constraint_turnup.range.{bound}.{y}.real"],
                                 want * figs[f"constraint_turnup.{y}.real"] / central, rel_tol=1e-12), (y, bound)
         assert (figs[f"constraint_turnup.range.low.{y}.cash"] <= central
                 <= figs[f"constraint_turnup.range.high.{y}.cash"]), y
-    # 2018: 1.0.0's cap binds (measured £124.8m, the uplift £53.4m), so the high is the line itself
-    assert figs["constraint_turnup.range.high.2018.cash"] == figs["constraint_turnup.2018.cash"]
+    # 1.9.0 (M2A-07): 2015 and 2018 are NO LONGER prematurely capped on demand-side (1-g) netting
+    assert figs["constraint_turnup.gross.2015.cash"] == pytest.approx(measured[2015], rel=1e-12)
+    assert figs["constraint_turnup.gross.2018.cash"] == pytest.approx(measured[2018], rel=1e-12)
     assert figs["constraint_turnup.range.years"] == ",".join(str(y) for y in range(2015, 2026))
+    # 1.9.0 (M2A-04): tnuos & bsuos also carry counterfactual ranges from v4-s48
+    for line in ("tnuos", "bsuos"):
+        assert figs[f"{line}.range.low.headline.real"] < figs[f"{line}.headline.real"] < figs[f"{line}.range.high.headline.real"]
 
 
 def test_a_saved_range_source_whose_fingerprint_differs_is_refused(tmp_path):

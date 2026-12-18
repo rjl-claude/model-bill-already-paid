@@ -3,17 +3,16 @@
 # gas-led alternative (read from the pinned shared cost register and Report No. 1's pinned release, nothing typed),
 # times the share of each year's power made by stations with no subsidy (the files below). billpaid.generators_share.
 #
-# The grid part's offshore local tariffs (1.8.0, aios-harness#311), a named input with two values, both built and
-# tested (tests/test_offshore_local.py). The grid part is the generators' share of the charge as paid less the gas-led
-# alternative's (the onshore network's share). The charge as paid's generators' part holds the revenue from offshore
-# local tariffs, which only offshore wind farms pay, for their own links to shore; they are built under the
-# Renewables Obligation or a Contract for Difference.
-#   out: the tariffs (Report No. 1's run file, stations_share.cells, by calendar year) are taken off the grid part
-#        before the share of output with no subsidy is applied (Richard, 29 Nov 2026: "b", report-series ADR 0297;
-#        the value in force).
-#   in:  the tariffs stay in the grid part (the line as first measured for 1.8.0).
-# The line with the tariffs kept in is printed beside it as option.with_offshore_local.* (billpaid.figures). A change
-# of the value in force is a new version of the model: the tests and words that rest on it move with it.
+# The grid part's offshore local tariffs (1.8.0, aios-harness#311) and locational generator TNUoS (1.9.0, M2A-03):
+#   tnuos_gen_share:
+#     out: (1.9.0 in force, aligned with v4-s48 gen_nz_charge="bsuos_only") central line counts volumetric
+#          pre-April-2023 generator BSUoS only; locational generator TNUoS (paid predominantly by northern Scottish
+#          and offshore wind farms and recovered via RO/CfD) is excluded from the central line and preserved as
+#          sensitivity options (`option.with_onshore_tnuos_gen_share.*` and `option.with_offshore_local.*`).
+#     onshore_only: includes onshore generator TNUoS (offshore local tariffs out; 1.8.0 basis).
+#     in: includes all generator TNUoS (offshore local tariffs in).
+#   offshore_local_tariffs: retained as `out` for backward compatibility and `option.with_offshore_local.*`.
+tnuos_gen_share: out
 offshore_local_tariffs: out
 #
 # Each file is saved here as fetched and refused if its sha256 differs. A newer edition is never picked up by itself:
