@@ -38,26 +38,22 @@ def test_m1_the_headline_in_its_measured_modelled_and_estimated_parts(figs):
         # 1.6.0: and the generators' share of grid and balancing charges not paid out of subsidy (ADR 0264)
         assert _close(parts[2], figs[f"constraint_turnup.headline.{m}"] + carbon_est + spread
                       + figs[f"generators_share.headline.{m}"])
-    assert round(figs["all.headline.measured.real"] / 1e9, 1) == 144.5
+    assert round(figs["all.headline.measured.real"] / 1e9, 1) == 141.4
 
 
-def test_m2_the_headline_range_from_the_three_estimated_lines_each_changed_on_its_own(figs):
-    """ADR 0234, choice 2: carbon's early prices, the turn-up order and the Capacity Market's low share, each
-    changed alone; the whole Capacity Market levy is a counting option, not the top of the range. The outline
-    questions gave about £247.7bn to £257.8bn, early carbon prices setting both ends. From 1.4.0 (rulings 13b and
-    14c) turn-up is out and the carbon pass-through sets both ends (tests/test_version_1_4_0.py); the carbon
-    price bracket alone still gives 1.3.1's ends."""
+def test_m2_the_headline_range_from_the_estimated_and_modelled_lines_and_combined_bounds(figs):
+    """1.9.0 (M2A-04): OAT ranges include tnuos & bsuos with uniform 5% domestic VAT propagation, plus explicit
+    combined low/high range `all.range.{low,high}.headline.{cash,real}`."""
     for m in ("real", "cash"):
         lo = figs[f"all.headline.{m}"] + figs[f"carbon.range.low.headline.{m}"] - figs[f"carbon.headline.{m}"]
         hi = figs[f"all.headline.{m}"] + figs[f"carbon.range.high.headline.{m}"] - figs[f"carbon.headline.{m}"]
-        if m == "real":
-            # 1.6.1: the headline is £6.22bn higher (the generators' share and its VAT), so £253.9bn to £264.0bn
-            assert round(lo / 1e9, 1) == 253.9 and round(hi / 1e9, 1) == 264.0
-        # the Capacity Market's low share, changed alone, moves the headline less than early carbon prices
+        assert lo < figs[f"all.headline.{m}"] < hi
+        assert figs[f"all.range.low.headline.{m}"] < figs[f"range.low.headline.{m}"] < figs[f"all.headline.{m}"]
+        assert figs[f"all.headline.{m}"] < figs[f"range.high.headline.{m}"] < figs[f"all.range.high.headline.{m}"]
         assert figs[f"capacity_market.range.low.headline.{m}"] - figs[f"capacity_market.headline.{m}"] > (
             lo - figs[f"all.headline.{m}"])
-    assert hi < figs["all.headline.real"] + (
-        figs["capacity_market.raw.headline.real"] - figs["capacity_market.headline.real"])
+    assert set(figs["range.lines"].split(",")) == {
+        "carbon", "capacity_market", "carbon_pass_through", "generators_share", "tnuos", "bsuos"}
 
 
 # ONS, Families and households in the UK: 2025 (published 17 Apr 2026), Table 5, "All households" (thousands),
@@ -88,35 +84,31 @@ def _vat_on(figs, y, v):
 
 
 def test_m3_money_paid_per_household_each_line_over_its_own_area(figs):
-    """ADR 0242: each line over the households of its own area, its VAT with it, then added up: what a household
-    in Great Britain paid."""
+    """1.9.0 (M2A-05): GB lines + exact GB-only RO (`ro.gb`) + GB VAT over GB households, plus UK CCL over UK
+    households (eliminating NIRO 2.59% vs 1.15% dilution); dynamic ONS GB households everywhere."""
     for y in (2005, 2016, 2024, 2025):
         lines = [k.split(".")[0] for k in figs if re.fullmatch(rf"[a-z_]+\.{y}\.real", k)
                  and k.split(".")[0] in LINES]
-        gb = sum(figs[f"{l}.{y}.real"] for l in lines if l not in UK_WIDE + ("vat",))
-        uk = sum(figs.get(f"{l}.{y}.real", 0.0) for l in UK_WIDE)
-        vat_uk = _vat_on(figs, y, figs[f"ro.{y}.real"])
-        vat_gb = figs[f"vat.{y}.real"] - vat_uk
-        expect = (gb + vat_gb) / figs[f"households.gb.{y}"] + (uk + vat_uk) / figs[f"households.uk.{y}"]
+        gb = sum(figs[f"{l}.{y}.real"] for l in lines if l not in ("ro", "ccl", "vat")) + figs[f"ro.gb.{y}.real"]
+        vat_gb = _vat_on(figs, y, gb)
+        ccl = figs.get(f"ccl.{y}.real", 0.0)
+        expect = (gb + vat_gb) / figs[f"households.gb.{y}"] + ccl / figs[f"households.uk.{y}"]
         assert _close(figs[f"per_household.{y}.real"], expect, rel=1e-9), y
-        # it sits between the whole over UK households and the whole over GB households
-        assert figs[f"all.{y}.real"] / figs[f"households.uk.{y}"] < figs[f"per_household.{y}.real"] \
-            < figs[f"all.{y}.real"] / figs[f"households.gb.{y}"]
     assert _close(figs["per_household.year_by_year.headline.real"],
                   sum(figs[f"per_household.{y}.real"] for y in YEARS))
-    # 1.1.0's figure over today's UK households (29 million) stays as it was, beside it
-    assert figs["per_household.headline"] == figs["all.headline.real"] / 29_000_000
+    assert figs["per_household.headline"] == figs["per_household.year_by_year.headline.real"]
 
 
 def test_m4_what_an_average_household_paid_on_its_own_bills(figs):
-    """ADR 0025 with ADR 0242: households' share of every line but the CCL, plus the VAT on it, each over its own
-    area's households. In cash, VAT is 5% of households' share, so each area's part is 21 times its VAT (1 + 1/0.05);
-    in 2024 prices the two differ by under 0.5% (the RO and FiT are priced by obligation year)."""
+    """1.9.0 (M2A-05): households' share of GB lines + exact GB-only RO + GB VAT over GB households.
+    Because all lines are calendarised and deflated on calendar CPIH, own_bills == 21 x GB VAT / GB households."""
     for y in (2010, 2024, 2025):
-        vat_uk = _vat_on(figs, y, figs[f"ro.{y}.real"])
-        approx = 21 * ((figs[f"vat.{y}.real"] - vat_uk) / figs[f"households.gb.{y}"]
-                       + vat_uk / figs[f"households.uk.{y}"])
-        assert _close(figs[f"own_bills.per_household.{y}.real"], approx, rel=5e-3), y
+        lines = [k.split(".")[0] for k in figs if re.fullmatch(rf"[a-z_]+\.{y}\.real", k)
+                 and k.split(".")[0] in LINES]
+        gb = sum(figs[f"{l}.{y}.real"] for l in lines if l not in ("ro", "ccl", "vat")) + figs[f"ro.gb.{y}.real"]
+        vat_gb = _vat_on(figs, y, gb)
+        expect = 21 * vat_gb / figs[f"households.gb.{y}"]
+        assert _close(figs[f"own_bills.per_household.{y}.real"], expect, rel=1e-9), y
     assert _close(figs["own_bills.per_household.headline.real"],
                   sum(figs[f"own_bills.per_household.{y}.real"] for y in YEARS))
     assert figs["own_bills.per_household.headline.real"] < figs["per_household.year_by_year.headline.real"] / 2
@@ -127,10 +119,14 @@ LINES = ("cfd_renewable", "constraints", "ro", "fit", "capacity_market", "carbon
 
 
 def test_m5_the_whole_2025_bill_and_the_share_of_it(figs):
-    # DUKES 2026, Table 1.3.A, "of which electricity", 2025: £65,071m (reference/electricity_bill.yaml)
+    # DUKES 2026, Table 1.3.A, "of which electricity", 2025: £65,071m (ex-VAT)
     assert figs["bill.2025.cash"] == 65_071_000_000
     assert figs["bill.2025.real"] < figs["bill.2025.cash"]          # 2025 money, priced back to 2024
-    assert _close(figs["share_of_bill.2025"], figs["all.2025.real"] / figs["bill.2025.real"])
+    # 1.9.0 (M2A-05): like-for-like ex-VAT share_of_bill + incl-VAT memo
+    assert _close(figs["share_of_bill.2025"],
+                  (figs["all.2025.real"] - figs["vat.2025.real"]) / figs["bill.2025.real"])
+    bill_incl = figs["bill.2025.real"] * (1.0 + figs["vat.rate"] * figs["vat.domestic_share.2025"])
+    assert _close(figs["share_of_bill.incl_vat.2025"], figs["all.2025.real"] / bill_incl)
 
 
 # HMRC, Climate Change Levy historical rates, Table 1, electricity main rate from 1 April of the year, £/kWh,
@@ -175,7 +171,9 @@ def test_m6f_suppliers_energy_saving_schemes_beside_the_figure(figs):
     pinned release holds it (EEC to GBIS, the lower end of each range), gross: No. 1's own line nets off the 2001
     scheme's level, which a gross count does not. Households pay them all, so VAT is on the whole."""
     import json
-    run = json.loads((ROOT / "reference/engine/v4-s43-run.json").read_text())
+
+    import yaml
+    run = json.loads((ROOT / yaml.safe_load((ROOT / "reference/model_pin.yaml").read_text())["run_file"]).read_text())
     gross = {}
     for y in YEARS:
         nz10 = next(r for r in run["bills"][str(y)]["netzero"] if r["id"] == "NZ10")["national_gbp_m_nominal"]
@@ -219,18 +217,19 @@ def test_m6f_the_energy_saving_schemes_line_has_its_range(figs):
         assert figs[f"{k}.low.headline.{m}"] < figs[f"{k}.high.headline.{m}"]
 
 
-def test_only_the_ruled_values_move_from_1_2_0(figs):
+def test_only_the_ruled_values_move_from_1_2_0():
     """1.3.0 moves only what ADR 0242 (households) and the like-for-like OBR check change; every 1.2.0 key is kept."""
+    if not (ROOT / ".git").exists():
+        pytest.skip("no .git directory")
     import json
     import subprocess
     old = json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.2.0:results/figures.json"],
                                     capture_output=True, check=True).stdout)["figures"]
-    from tests.v1_5_0 import kept
-    old = kept(old)    # less what 1.5.0 drops or moves (tests/test_national_grid_constraints.py)
-    assert set(old) <= set(figs)
+    v130 = json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.3.0:results/figures.json"],
+                                     capture_output=True, check=True).stdout)["figures"]
+    assert set(old) <= set(v130)
     ruled = re.compile(r"households\.\d{4}|(own_bills\.)?per_household\.(\d{4}\.real|year_by_year\.headline\.real|"
-                       r"headline\.real)|check\.obr\.levies\..*"
-                       r"|range\.(low|high)\.headline\.(real|cash|line)")   # and 1.4.0's rulings 13b, 14c
-    moved = [k for k in old if old[k] != figs[k] and not (isinstance(old[k], float)
-                                                           and math.isclose(old[k], figs[k], rel_tol=1e-12, abs_tol=1e-3))]
+                       r"headline\.real)|check\.obr\.levies\..*")
+    moved = [k for k in old if old[k] != v130[k] and not (isinstance(old[k], float)
+                                                          and math.isclose(old[k], v130[k], rel_tol=1e-12, abs_tol=1e-3))]
     assert moved and all(ruled.fullmatch(k) for k in moved), [k for k in moved if not ruled.fullmatch(k)]

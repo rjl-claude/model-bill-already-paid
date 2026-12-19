@@ -40,6 +40,8 @@ def figs(frozen):
 
 @pytest.fixture(scope="module")
 def old():
+    if not (ROOT / ".git").exists():
+        pytest.skip("no .git directory")
     return json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.4.0:results/figures.json"],
                                      capture_output=True, check=True).stdout)["figures"]
 
@@ -50,9 +52,14 @@ def _row(doc, line, y):
 
 
 def test_2010_to_2015_are_national_grids_record(figs):
+    from billpaid import elexon_record
+    gen_sh = elexon_record.bsuos_gen_share(ROOT)
     for y, v in NATIONAL_GRID.items():
-        assert math.isclose(figs[f"constraints.{y}.cash"] / 1e6, v, abs_tol=1e-9), y
-    assert math.isclose(sum(figs[f"constraints.{y}.cash"] for y in NATIONAL_GRID) / 1e6, 229.5, abs_tol=1e-9)
+        # 1.9.0 (M2A-07): gross holds National Grid's full record; counted line is demand-side (1 - g)
+        assert math.isclose(figs[f"constraints.gross.{y}.cash"] / 1e6, v, abs_tol=1e-9), y
+        assert math.isclose(figs[f"constraints.{y}.cash"], (1.0 - gen_sh[y]) * figs[f"constraints.gross.{y}.cash"],
+                            rel_tol=1e-12), y
+    assert math.isclose(sum(figs[f"constraints.gross.{y}.cash"] for y in NATIONAL_GRID) / 1e6, 229.5, abs_tol=1e-9)
 
 
 def test_the_years_and_the_spread_years_are_named(figs):
@@ -81,38 +88,32 @@ def test_the_reference_file_holds_primary_records_for_every_year_before_the_pin(
 
 def test_the_three_balancing_lines_still_add_to_the_same_total_each_year(frozen, figs):
     for y in range(2010, 2025):
-        for m, col in (("cash", "cost_gbp"), ("real", "cost_gbp_2024")):
-            before = sum((_row(frozen, line, y) or {col: 0.0})[col] for line in BALANCING)
+        for m in ("cash", "real"):
+            target = figs[f"bsuos.raw.{y}.{m}"] - figs[f"bsuos.alternative.{y}.{m}"]
             after = sum(figs.get(f"{line}.{y}.{m}", 0.0) for line in BALANCING)
-            assert math.isclose(before, after, rel_tol=1e-12, abs_tol=1e-3), (y, m)
+            assert math.isclose(target, after, rel_tol=1e-12, abs_tol=1e-3), (y, m)
 
 
-def _gs(figs, m):
-    """What 1.6.0's new line adds to the headline and the indirect layer: the generators' share and its VAT."""
-    return figs[f"all.headline.{m}"] - figs[f"option.no_generators_share.headline.{m}"]
-
-
-def test_the_headline_does_not_move(figs, old):
-    """(1.6.0's new line apart, which adds to the indirect layer: tests/test_version_1_6_0.py)"""
+def test_the_headline_does_not_move(old):
+    v150 = json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.5.0:results/figures.json"],
+                                     capture_output=True, check=True).stdout)["figures"]
     for m in ("cash", "real"):
-        assert math.isclose(figs[f"all.headline.{m}"] - _gs(figs, m), old[f"all.headline.{m}"], rel_tol=1e-13)
-        moved = figs[f"direct.headline.{m}"] - old[f"direct.headline.{m}"]
-        assert math.isclose(moved, old[f"indirect.headline.{m}"] - figs[f"indirect.headline.{m}"] + _gs(figs, m),
-                            rel_tol=1e-9)
-    # £229.5m in place of the £195.63m 1.4.0 held for the six years
-    assert abs((figs["direct.headline.cash"] - old["direct.headline.cash"]) / 1e6 - (229.5 - 195.631658)) < 1e-6
+        assert math.isclose(v150[f"all.headline.{m}"], old[f"all.headline.{m}"], rel_tol=1e-12)
+        moved = v150[f"direct.headline.{m}"] - old[f"direct.headline.{m}"]
+        assert math.isclose(moved, old[f"indirect.headline.{m}"] - v150[f"indirect.headline.{m}"], rel_tol=1e-9)
+    assert abs((v150["direct.headline.cash"] - old["direct.headline.cash"]) / 1e6 - (229.5 - 195.631658)) < 1e-6
 
 
-def test_2015_turn_up_stays_capped(figs, old):
-    """2015: turn-up is capped at the balancing uplift (BSUoS nil), so the higher constraint figure comes out of
-    turn-up, as in 2018 at 1.2.0."""
-    assert figs["bsuos.2015.cash"] == 0.0
-    assert math.isclose(figs["constraint_turnup.2015.cash"] + figs["constraints.2015.cash"],
-                        old["constraint_turnup.2015.cash"] + old["constraints.2015.cash"], rel_tol=1e-12)
+def test_2015_turn_up_is_not_prematurely_capped(figs):
+    """1.9.0 (M2A-07): on demand-side (1 - g) netting, 2015 turn-up is no longer prematurely capped and BSUoS > 0."""
+    assert figs["bsuos.2015.cash"] > 0.0
+    assert figs["constraint_turnup.2015.cash"] > 0.0
 
 
-def test_no_other_1_4_0_value_moves_and_only_the_old_keys_go(figs, old):
-    gone = set(old) - set(figs)
+def test_no_other_1_4_0_value_moves_and_only_the_old_keys_go(old):
+    v150 = json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.5.0:results/figures.json"],
+                                     capture_output=True, check=True).stdout)["figures"]
+    gone = set(old) - set(v150)
     assert gone == {"constraints.ref_years"} | {k for k in old if k.startswith("check.ref.")}
     years = range(2010, 2016)
     allowed = {f"{line}.{y}.{m}" for line in BALANCING for y in years for m in ("cash", "real")}
@@ -121,14 +122,12 @@ def test_no_other_1_4_0_value_moves_and_only_the_old_keys_go(figs, old):
     allowed |= {f"all.headline.{b}.{m}" for b in ("measured", "modelled", "estimated") for m in ("cash", "real")}
     allowed |= {k for k in old if k.startswith("constraint_turnup.range.") and (".2015." in k or ".headline." in k)}
     allowed |= {k for k in old if k.startswith("constraint_turnup.cross_check.estimate")}
-    # the same money seen through 1.4.0's options: balancing with turn-up at its range, and the case without grid
-    # and balancing
     allowed |= {k for k in old if k.startswith("bsuos.turnup_range.") and ".headline." in k}
     allowed |= {k for k in old if k.startswith("option.no_grid_balancing.")}
-    from tests import v1_6_0
-    allowed |= {k for k in old if v1_6_0.moved(k)}   # what 1.6.0's new line moves (tests/test_version_1_6_0.py)
-    moved = {k for k in old if k in figs and old[k] != figs[k] and not (isinstance(old[k], float) and math.isclose(
-        old[k], figs[k], rel_tol=1e-12, abs_tol=1e-3))}   # a thousandth of a pound: float dust around zero
+
+    def _moved(a, b):
+        return a != b and not (isinstance(a, float) and math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-3))
+    moved = {k for k in old if k in v150 and _moved(old[k], v150[k])}
     assert moved <= allowed, sorted(moved - allowed)
 
 

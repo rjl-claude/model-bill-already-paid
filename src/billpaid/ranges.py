@@ -131,12 +131,19 @@ def carbon_prices(root: Path = ROOT) -> dict[int, dict[str, float]]:
 METHOD = {
     "constraint_turnup": ("2015-2025: the same switched-off wind volume priced on each half-hour's accepted offers "
                           "cheapest first (low) and dearest first (high) instead of 1.0.0's order, from a re-walk of "
-                          "Elexon's settlement stacks held to 1.0.0's measured figure, never above 1.0.0's cap at the "
-                          "BSUoS uplift; before Nov 2015 no stack data, so no turn-up line and no range"),
+                          "Elexon's settlement stacks held to 1.0.0's measured figure and scaled to demand's BSUoS "
+                          "share (1 - g), never above the demand-side BSUoS uplift; before Nov 2015 no stack data, "
+                          "so no turn-up line and no range"),
     "carbon": ("2005-2012: the line at the lowest and highest of the EEA's yearly allowance price and every "
                "price in that year's record: the Phase I spot exchange's daily closes (BlueNext, from 24 Jun 2005) "
                "for 2005-2007, the UK Government's auction clearing prices (DMO) for 2008-2012; the engine's merit "
                "order held as it is"),
+    "tnuos": ("2002-2025: Report No. 1's demand-side alternative grid bounds (v4-s48 one-at-a-time): low = "
+              "price-control RPI-X indexation (larger alternative grid, smaller net-zero cost); high = zero "
+              "grid renewal allowance R (smaller alternative grid, larger net-zero cost)"),
+    "bsuos": ("2002-2025: Report No. 1's demand-side alternative balancing bounds (v4-s48 one-at-a-time): low = "
+              "NAO 2005/06 baseline at upper energy share (larger alternative balancing, smaller net-zero cost); "
+              "high = IBC baseline at lower energy share (smaller alternative balancing, larger net-zero cost)"),
 }
 
 
@@ -165,19 +172,23 @@ def turnup_walks_by_year(root: Path = ROOT) -> dict[int, dict[str, float]]:
 
 def _turnup(out: dict, doc: dict, root: Path) -> list[int]:
     """Each year 1.0.0 measures turn-up: the cheapest-first and dearest-first walks, scaled so the central walk
-    is 1.0.0's own measured figure, then capped at the BSUoS uplift as 1.0.0 caps the line."""
+    is 1.0.0's own measured figure times demand's BSUoS share (1 - g), then capped at the demand-side BSUoS uplift."""
+    from billpaid import elexon_record
     s = next(s for s in doc["model"]["schemes"] if s["scheme_id"] == "constraint_turnup")
     measured = {r["year"]: r["cost"] for r in s["extras"]["measured_annual"]}
+    gen_sh = elexon_record.bsuos_gen_share(root)
     walks = turnup_walks_by_year(root)
     years = sorted(y for y in walks if y in measured)
     for y in years:
         central = out[f"constraint_turnup.{y}.cash"]
         cap = out[f"bsuos.{y}.cash"] + central
-        scale = measured[y] / walks[y]["central"]
+        dem_factor = 1.0 - gen_sh.get(y, 0.0)
+        scale = dem_factor * measured[y] / walks[y]["central"]
         for bound in ("low", "high"):
-            cash = min(walks[y][bound] * scale, cap)
+            cash = min(walks[y][bound] * scale, max(0.0, cap))
             out[f"constraint_turnup.range.{bound}.{y}.cash"] = cash
-            out[f"constraint_turnup.range.{bound}.{y}.real"] = cash * out[f"constraint_turnup.{y}.real"] / central
+            out[f"constraint_turnup.range.{bound}.{y}.real"] = (
+                cash * out[f"constraint_turnup.{y}.real"] / central if central else 0.0)
     _turnup_split(out, years)
     return years
 
@@ -197,7 +208,48 @@ def _turnup_split(out: dict, years: list[int]) -> None:
             out[f"bsuos.turnup_range.{bound}.headline.{m}"] = head
 
 
-def build(out: dict, doc: dict, root: Path = ROOT) -> None:
+def _grid_and_balancing(out: dict, doc: dict, run: dict) -> None:
+    """1.9.0 (M2A-04): import Report No. 1's demand-side counterfactual bounds for TNUoS (RPI-X low, renewal=low
+    high) and BSUoS (nao_2005|max low, ibc|min high) from the pinned run file's one_at_a_time.ranked."""
+    ranked = run["one_at_a_time"]["ranked"]
+    cpih = {r["year"]: r["index"] for r in doc["deflators"]["rows"]}
+    base = cpih[LAST_CLOSED_YEAR]
+    years = list(range(2002, LAST_CLOSED_YEAR + 2))
+
+    # TNUoS bounds: GO5 rise -> TNUoS falls (low); GO5 fall -> TNUoS rises (high)
+    rpi_x = ranked["grid index at the controls' own X (RPI-X, 0091)"][0]["lines_moved_gbp_m_nominal"]
+    ren_low = next(e for e in ranked["grid renewal R (low / high)"]
+                   if e["settings"].get("renewal") == "low")["lines_moved_gbp_m_nominal"]
+    for y in years:
+        ys = str(y)
+        fac = base / cpih[y]
+        d_low_go5 = rpi_x.get(ys, {}).get("GO5", 0.0) * 1e6
+        d_high_go5 = ren_low.get(ys, {}).get("GO5", 0.0) * 1e6
+        for bound, d_go5 in (("low", d_low_go5), ("high", d_high_go5)):
+            cash = out[f"tnuos.{y}.cash"] - d_go5
+            out[f"tnuos.range.{bound}.{y}.cash"] = cash
+            out[f"tnuos.range.{bound}.{y}.real"] = cash * fac
+    _headline(out, "tnuos", years)
+
+    # BSUoS bounds: GO4 rise -> BSUoS falls (low = nao_2005|max); GO4 fall -> BSUoS rises (high = ibc|min)
+    bal_entries = ranked["balancing (other sourced share / baseline)"]
+    nao_entries = [e for e in bal_entries if e["settings"].get("bal_option") == "nao_2005"]
+    ibc_entries = [e for e in bal_entries if e["settings"].get("bal_option") == "ibc"]
+    nao_max = max(nao_entries, key=lambda e: e["settings"]["bal_share"])["lines_moved_gbp_m_nominal"]
+    ibc_min = min(ibc_entries, key=lambda e: e["settings"]["bal_share"])["lines_moved_gbp_m_nominal"]
+    for y in years:
+        ys = str(y)
+        fac = base / cpih[y]
+        d_low_go4 = nao_max.get(ys, {}).get("GO4", 0.0) * 1e6
+        d_high_go4 = ibc_min.get(ys, {}).get("GO4", 0.0) * 1e6
+        for bound, d_go4 in (("low", d_low_go4), ("high", d_high_go4)):
+            cash = out[f"bsuos.{y}.cash"] - d_go4
+            out[f"bsuos.range.{bound}.{y}.cash"] = cash
+            out[f"bsuos.range.{bound}.{y}.real"] = cash * fac
+    _headline(out, "bsuos", years)
+
+
+def build(out: dict, doc: dict, root: Path = ROOT, run: dict | None = None) -> None:
     """Add the range keys to `out` (the figures built so far from `doc`, the frozen results file)."""
     _headline(out, "constraint_turnup", _turnup(out, doc, root))
     prices = carbon_prices(root)
@@ -208,3 +260,7 @@ def build(out: dict, doc: dict, root: Path = ROOT) -> None:
             for m in MEASURES:
                 out[f"carbon.range.{bound}.{y}.{m}"] = out[f"carbon.{y}.{m}"] * p[bound] / p["central"]
     _headline(out, "carbon", sorted(prices))
+    if run is None:
+        from billpaid import bridge
+        run = bridge.no1_release(root).run
+    _grid_and_balancing(out, doc, run)

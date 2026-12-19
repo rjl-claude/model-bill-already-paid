@@ -139,32 +139,42 @@ def test_vendored_register_is_the_register_homes_file():
     assert hashlib.sha256(home.read_bytes()).hexdigest() == pin["pin"]["sha256"]
 
 
-def test_pins_name_v4_s43():
+def test_pins_name_the_register_v4_s43_and_the_engine_v4_s48():
+    """1.9.0: the engine pin moves to v4-s48; the shared cost register stays at v4-s43."""
     pin = R.load_pinned(ROOT)
     assert pin["pin"]["release"] == "v4-s43"
     assert pin["pin"]["sha256"] == "e38ae577d255e3cb6e350d8b4c4483d58c7903766d65ad879c49b7b6c3adf5b8"
     assert pin["product"] == "clock_live"
     import yaml
     mp = yaml.safe_load((ROOT / "reference/model_pin.yaml").read_text())
-    assert mp["engine_version"] == "v4-s43"
-    assert mp["sha256"] == "e1cf23af9fd6129cc7e4b1dc7b1a5b058c9f20d0e1a64077d6817decea3828cf"
-    assert mp["engine_commit"] == "8a5b0e1a070b561a4a964e55c5d29fbc6d03274b"
+    assert mp["engine_version"] == "v4-s48"
+    assert mp["sha256"] == "2aee0d0ef58419bc2dce80bc8447a6df8cf1c595370be09277315e427387471b"
+    assert mp["engine_commit"] == "2e67d29e154ff2b98d60a8451f829758a0713632"
 
 
 def test_vendored_engine_export_is_the_engine_release_file():
     import yaml
     mp = yaml.safe_load((ROOT / "reference/model_pin.yaml").read_text())
-    src = ENGINE / "out" / "clock" / Path(mp["clock_export_file"]).name
-    if not src.is_file():
-        pytest.skip(f"engine not reachable from here: {src}")
-    assert hashlib.sha256(src.read_bytes()).hexdigest() == mp["sha256"]
+    name = Path(mp["clock_export_file"]).name
+    src = ENGINE / "out" / "clock" / name
+    if src.is_file():
+        data = src.read_bytes()
+    else:   # the release's own bytes from its tag, where the engine's folder is not yet on that release
+        import subprocess
+        r = subprocess.run(["git", "-C", str(ENGINE), "show", f"refs/tags/{mp['engine_version']}:out/clock/{name}"],
+                           capture_output=True)
+        if r.returncode != 0:
+            pytest.skip(f"engine not reachable from here: {src}")
+        data = r.stdout
+    assert hashlib.sha256(data).hexdigest() == mp["sha256"]
 
 
 def test_engine_pin_refuses_other_bytes(tmp_path, monkeypatch):
     import shutil
     root = tmp_path / "root"
     shutil.copytree(ROOT / "reference", root / "reference")
-    p = root / "reference/engine/v4-s43.json"
+    import yaml
+    p = root / yaml.safe_load((root / "reference/model_pin.yaml").read_text())["clock_export_file"]
     p.write_bytes(p.read_bytes() + b"\n")
     with pytest.raises(ValueError, match="sha256"):
         R.cm_share_from_engine(root, R.load_pinned(root))

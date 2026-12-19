@@ -3,21 +3,26 @@
 #
 # The Clock reads three things from the engine (the third, carbon, below): the Capacity Market's net-zero part (netzero_gbp, low and high,
 # per year, divided by the CM paid in the shared cost register), and the no-net-zero road TNUoS and BSUoS are
-# counted above (grid = GO5, balancing = GO4, central, per calendar year, generators' share included; years
+# counted above (grid = GO5, balancing = GO4, central, per calendar year, power stations' share removed: for the grid,
+# from v4-s47, the onshore network's share alone from 2010; years
 # after carry_forward.from carried by CPIH; ruling C, aios-harness#43). This replaces
 # reference/capacity_market_netzero_share.yaml (shares hand-copied from the engine's s32 run of 13 Oct, commit
 # e0bfd735). In v4-s43 the export's cm_paid_gbp equals the register's CM_PAID to the penny; the register's is
-# the one used (one number, one source).
+# the one used (one number, one source). v4-s47's export equals v4-s43's in every block but its meta (tested).
+#
+# 1.8.0 (aios-harness#311): v4-s47 in place of v4-s43. v4-s43's two files stay in reference/engine/
+# (model-bill-still-to-come reads v4-s43.json from here).
+# 1.9.0 (pre-crisis rebuild): v4-s48 in place of v4-s47. v4-s43's and v4-s47's files stay in reference/engine/.
 #
 # Engine registry: model-gas-counterfactual/releases.yaml (Gitea). A new engine release is never applied
 # automatically: vendor its out/clock/<version>.json, edit this pin, rebuild, measure, and log it.
-engine_version: v4-s43
-clock_export_file: reference/engine/v4-s43.json
-sha256: e1cf23af9fd6129cc7e4b1dc7b1a5b058c9f20d0e1a64077d6817decea3828cf
-engine_commit: 8a5b0e1a070b561a4a964e55c5d29fbc6d03274b
-release_date: "2026-10-24"
+engine_version: v4-s48
+clock_export_file: reference/engine/v4-s48.json
+sha256: 2aee0d0ef58419bc2dce80bc8447a6df8cf1c595370be09277315e427387471b
+engine_commit: 2e67d29e154ff2b98d60a8451f829758a0713632
+release_date: "2026-12-18"
 # Carbon (aios-harness#44; Richard, 1 Nov 2026, 0022 for the Clock): the full carbon effect on the electricity
 # price, per calendar year 2002-24, GB, from the release's run file (carbon_crosscheck: in_wholesale_gbp_m =
 # NZ1c, collected_gbp_m = the tax collected on power). Same release and sha256 as releases.yaml's run_sha256.
-run_file: reference/engine/v4-s43-run.json
-run_sha256: dccd97d56efa9b4b26bc68604b8ae7f0204e40a9c1126a653886e268d28b49e4
+run_file: reference/engine/v4-s48-run.json
+run_sha256: f0fb0d9c77748c037a7c8dcb7fb9d6352fbd80ac157dfc3e1ab504854dc944c2

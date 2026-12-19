@@ -170,7 +170,9 @@ def _run_file(root: Path, mp: dict) -> dict:
 def road_from_engine(root: Path) -> dict:
     """The no-net-zero road TNUoS and BSUoS are counted above (ruling C, aios-harness#43): GO5 grid and GO4
     balancing per calendar year, GB, GBP nominal, with the generators' share REMOVED (Richard, 1 Nov 2026:
-    ruling B, 0024 stands for the Clock; aios-harness#45), from the pinned run file's fossil-Britain bill.
+    ruling B, 0024 stands for the Clock; aios-harness#45), from the pinned run file's fossil-Britain bill. From
+    v4-s47 (this model's 1.8.0) the share taken off GO5 is the onshore network's alone from 2010 (the run file's
+    stations_share block; the four part-printed charging years estimated by NESO's rule).
     The Clock export carries only the share-included basis, so it gives the carry-forward year only.
     {"tnuos": road, "bsuos": road}."""
     ex, mp = engine_export(root)
@@ -185,7 +187,8 @@ def road_from_engine(root: Path) -> dict:
             years[int(y)] = float(item["national_gbp_m_nominal"]) * 1e6
         out[key] = {"years": years, "carry_forward_from": int(ex["carry_forward"]["from"]),
                     "engine_version": mp["engine_version"],
-                    "what": f"{what}, generators' share removed",
+                    "what": f"{what}, power stations' share removed (for the grid, the onshore network's alone from 2010)"
+                        if go == "GO5" else f"{what}, generators' share removed",
                     "method": ex["grid" if go == "GO5" else "balancing"].get("method", "")}
     return out
 

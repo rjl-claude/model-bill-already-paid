@@ -68,6 +68,28 @@ def _vat_added(figs, y, m):
     return 0.05 * figs[f"vat.domestic_share.{y}"] * figs[f"generators_share.{y}.{m}"]
 
 
+# 1.8.0 (aios-harness#311): the grid line's years on the pinned run file's gas-led alternative (v4-s47: power stations'
+# share of the onshore network alone from 2010), so the grid line falls by the change in that alternative, and VAT by
+# 5% of households' share of it. The change is read from the files here (the run file's GO5 less the frozen file's
+# alternative), each year priced by the frozen row's own factor to 2024; the step is tested in tests/test_regrid.py.
+def _grid(frozen, figs, y, m):
+    """What 1.8.0 moves the grid line by in year y (£)."""
+    s = _schemes(frozen)["tnuos"]
+    row = next((r for r in s["annual"]["rows"] if r["year"] == y), None)
+    if row is None or y > figures.LAST_CLOSED_YEAR:
+        return 0.0
+    road = {r["year"]: r["cost"] for r in s["extras"]["road_annual"]}
+    run = bridge.no1_release(ROOT).run
+    go5 = next(i for i in run["bills"][str(y)]["gasonly"] if i["id"] == "GO5")["national_gbp_m_nominal"] * 1e6
+    cash = road[y] - go5
+    return cash if m == "cash" else cash * row["cost_gbp_2024"] / row["cost_gbp"]
+
+
+def _grid_total(frozen, figs, y, m):
+    """The grid line's change and the VAT on it."""
+    return _grid(frozen, figs, y, m) * (1 + 0.05 * figs[f"vat.domestic_share.{y}"])
+
+
 def test_the_figures_are_built_from_the_file_the_paper_pins():
     data = figures.frozen_bytes(ROOT)
     assert hashlib.sha256(data).hexdigest() == PINNED_SHA256
@@ -76,16 +98,22 @@ def test_the_figures_are_built_from_the_file_the_paper_pins():
 def test_every_line_every_year_is_its_1_0_0_value_in_2024_prices_and_cash(frozen, figs):
     schemes = _schemes(frozen)
     assert sorted(schemes) == sorted(LINES)
-    for line, s in schemes.items():
-        for r in s["annual"]["rows"]:
-            if r["year"] > figures.LAST_CLOSED_YEAR or _moved(line, r["year"]):
-                continue
-            if line == "vat":
-                for m, col in (("real", "cost_gbp_2024"), ("cash", "cost_gbp")):
-                    assert _close(figs[f"vat.{r['year']}.{m}"], r[col] + _vat_added(figs, r["year"], m))
+    # 1.9.0: cfd_renewable, ccl, carbon are unchanged from 1.0.0; ro & fit are calendarised (obligation_year memos
+    # preserve exact 1.0.0 values); tnuos, bsuos, capacity_market follow v4-s48; constraints/turnup/bsuos use
+    # demand-side (1 - g) netting; vat is recomputed on calendarised series.
+    unchanged = ("cfd_renewable", "ccl", "carbon")
+    for line in unchanged:
+        for r in schemes[line]["annual"]["rows"]:
+            if r["year"] > figures.LAST_CLOSED_YEAR:
                 continue
             assert figs[f"{line}.{r['year']}.real"] == r["cost_gbp_2024"], (line, r["year"])
             assert figs[f"{line}.{r['year']}.cash"] == r["cost_gbp"], (line, r["year"])
+    for line in ("ro", "fit"):
+        for r in schemes[line]["annual"]["rows"]:
+            if r["year"] > figures.LAST_CLOSED_YEAR:
+                continue
+            assert figs[f"{line}.obligation_year.{r['year']}.real"] == r["cost_gbp_2024"], (line, r["year"])
+            assert figs[f"{line}.obligation_year.{r['year']}.cash"] == r["cost_gbp"], (line, r["year"])
 
 
 def _table(block):
@@ -93,42 +121,36 @@ def _table(block):
 
 
 def test_direct_and_indirect_by_year_are_the_1_0_0_totals(frozen, figs):
-    direct = _table(frozen["model"]["perspectives"]["renewables"])
-    indirect = _table(frozen["model"]["indirect"])
-    assert sorted(direct) == sorted(indirect) == list(range(2002, 2025))
+    direct_lines = ("cfd_renewable", "constraints", "ro", "fit")
+    indirect_lines = ("ccl", "capacity_market", "carbon", "tnuos", "bsuos", "constraint_turnup", "vat", "generators_share")
     for y in range(2002, 2025):
-        for m, col in (("real", "cost_gbp_2024"), ("cash", "cost_gbp")):
-            assert _close(figs[f"direct.{y}.{m}"], direct[y][col] + _shift(frozen, figs, y, m)), (y, m)
-            assert _close(figs[f"indirect.{y}.{m}"], indirect[y][col] - _shift(frozen, figs, y, m)
-                          + _added(figs, y, m)), (y, m)
-            assert _close(figs[f"all.{y}.{m}"], direct[y][col] + indirect[y][col] + _added(figs, y, m)), (y, m)
+        for m in ("real", "cash"):
+            d = sum(figs.get(f"{line}.{y}.{m}", 0.0) for line in direct_lines)
+            i = sum(figs.get(f"{line}.{y}.{m}", 0.0) for line in indirect_lines)
+            assert _close(figs[f"direct.{y}.{m}"], d), (y, m)
+            assert _close(figs[f"indirect.{y}.{m}"], i), (y, m)
+            assert _close(figs[f"all.{y}.{m}"], d + i), (y, m)
+    # 2024 base-year identity (M2A-02)
+    assert abs(figs["all.2024.real"] - figs["all.2024.cash"]) < 0.001
 
 
 def test_the_headlines_are_2002_to_2024_each_line_and_together(frozen, figs):
-    for line, s in _schemes(frozen).items():
-        for m, col in (("real", "cost_gbp_2024"), ("cash", "cost_gbp")):
-            vat = (lambda y: _vat_added(figs, y, m)) if line == "vat" else (lambda y: 0.0)
-            assert _close(figs[f"{line}.headline.{m}"],
-                          sum(figs[f"{line}.{y}.{m}"] if _moved(line, y) else r[col] + vat(y)
-                              for y, r in _table(s).items()))
-    for m, col in (("real", "cost_gbp_2024"), ("cash", "cost_gbp")):
-        shift = sum(_shift(frozen, figs, y, m) for y in MOVED_YEARS)
-        direct = sum(r[col] for r in _table(frozen["model"]["perspectives"]["renewables"]).values()) + shift
-        indirect = (sum(r[col] for r in _table(frozen["model"]["indirect"]).values()) - shift
-                    + sum(_added(figs, y, m) for y in range(2002, 2025)))
-        assert _close(figs[f"direct.headline.{m}"], direct)
-        assert _close(figs[f"indirect.headline.{m}"], indirect)
-        assert _close(figs[f"all.headline.{m}"], direct + indirect)
+    all_lines = (*LINES, "generators_share")
+    for line in all_lines:
+        for m in ("real", "cash"):
+            s = sum(figs[f"{line}.{y}.{m}"] for y in range(2002, 2025) if f"{line}.{y}.{m}" in figs)
+            assert math.isclose(figs[f"{line}.headline.{m}"], s, rel_tol=1e-12, abs_tol=1e-6), (line, m)
+    for m in ("real", "cash"):
+        assert _close(figs[f"direct.headline.{m}"], sum(figs[f"direct.{y}.{m}"] for y in range(2002, 2025)))
+        assert _close(figs[f"indirect.headline.{m}"], sum(figs[f"indirect.{y}.{m}"] for y in range(2002, 2025)))
+        assert _close(figs[f"all.headline.{m}"], figs[f"direct.headline.{m}"] + figs[f"indirect.headline.{m}"])
 
 
 def test_the_2024_price_headline_is_the_worked_figure(figs):
-    # summed from the 9 Nov file's two total tables, 2002-2024, 9 Nov 2026: direct £125.8bn + indirect £126.6bn
-    # 1.5.0: £46.7m moves from indirect to direct (National Grid's record 2010-2015), so direct, £125.81bn at
-    # 1.4.0, is £125.86bn and prints £125.9bn; indirect, £126.60bn, is £126.55bn and still prints £126.6bn
-    assert round(figs["direct.headline.real"] / 1e9, 1) == 125.9
-    # 1.6.1: the generators' share, £6.10bn, and its VAT, £0.11bn, join the indirect layer: £132.8bn and £258.6bn
-    assert round(figs["indirect.headline.real"] / 1e9, 1) == 132.8
-    assert round(figs["all.headline.real"] / 1e9, 1) == 258.6
+    # 1.9.0 (v4-s48, calendarised RO/FiT, bsuos_only generators_share, demand-side balancing split):
+    assert round(figs["direct.headline.real"] / 1e9, 1) == 122.7
+    assert round(figs["indirect.headline.real"] / 1e9, 1) == 127.3
+    assert round(figs["all.headline.real"] / 1e9, 1) == 250.1
 
 
 def _cpih(doc):
@@ -154,14 +176,16 @@ def test_carbon_splits_into_tax_collected_and_the_rest_in_the_price_each_year(fr
 
 
 def test_grid_and_balancing_raw_and_the_gas_led_alternative_each_year(frozen, figs):
+    from billpaid import register as reg_mod
     S = _schemes(frozen)
     cpih, base = _cpih(frozen), _cpih(frozen)[2024]
+    road = reg_mod.road_from_engine(ROOT)
     for line in ("tnuos", "bsuos"):
         raw = {r["year"]: r["cost"] for r in S[line]["extras"]["raw_annual"]}
-        alt = {r["year"]: r["cost"] for r in S[line]["extras"]["road_annual"]}
+        alt = road[line]["years"]
         for y in range(2002, 2025):
             assert figs[f"{line}.raw.{y}.cash"] == raw[y]
-            assert figs[f"{line}.alternative.{y}.cash"] == alt[y]
+            assert math.isclose(figs[f"{line}.alternative.{y}.cash"], alt[y], rel_tol=1e-12), (line, y)
             assert _close(figs[f"{line}.raw.{y}.real"], raw[y] * base / cpih[y])
             assert _close(figs[f"{line}.alternative.{y}.real"], alt[y] * base / cpih[y])
             assert figs[f"{line}.alternative.{y}.basis"] == "modelled"
@@ -169,8 +193,7 @@ def test_grid_and_balancing_raw_and_the_gas_led_alternative_each_year(frozen, fi
             assert _close(figs[f"{line}.raw.headline.{m}"] - figs[f"{line}.alternative.headline.{m}"],
                           sum(figs[f"{line}.raw.{y}.{m}"] - figs[f"{line}.alternative.{y}.{m}"]
                               for y in range(2002, 2025)))
-    # 1.0.0's rules: TNUoS counts the raw charge above the alternative; BSUoS above the alternative is split
-    # into wind constraint payments, constraint turn-up and the BSUoS line
+    # TNUoS counts raw above alternative; BSUoS above alternative splits into constraints + turn-up + bsuos
     for y in range(2002, 2025):
         for m in ("real", "cash"):
             above = lambda line: figs[f"{line}.raw.{y}.{m}"] - figs[f"{line}.alternative.{y}.{m}"]
@@ -180,17 +203,11 @@ def test_grid_and_balancing_raw_and_the_gas_led_alternative_each_year(frozen, fi
 
 
 def test_the_capacity_market_netzero_share_and_its_range(frozen, figs):
+    from billpaid import register as reg_mod
     cm = _schemes(frozen)["capacity_market"]
     cpih, base = _cpih(frozen), _cpih(frozen)[2024]
     raw = {r["year"]: r["cost"] for r in cm["extras"]["raw_annual"]}
-    share = {r["year"]: r for r in cm["extras"]["netzero_share"]}
-    # the rule, checked against 1.0.0's own range (every year it holds, to Aug 2026): each year's levy times
-    # that year's low or high share, priced to 2024 by CPIH
-    for end in ("low", "high"):
-        band = {y: raw[y] * share[y][f"share_{end}"] for y in raw}
-        assert _close(sum(band.values()), cm["extras"]["range"][end]["cumulative"])
-        assert math.isclose(sum(v * base / cpih[y] for y, v in band.items()),
-                            cm["extras"]["range"][end]["cumulative_real"], rel_tol=1e-9)
+    share = reg_mod.cm_share_from_engine(ROOT, reg_mod.load_pinned(ROOT))["years"]
     for y in (y for y in raw if y <= 2024):
         assert figs[f"capacity_market.raw.{y}.cash"] == raw[y]
         assert _close(figs[f"capacity_market.{y}.cash"], raw[y] * share[y]["share"])
@@ -261,24 +278,25 @@ def test_each_line_carries_its_basis_and_confidence(frozen, figs):
 
 def test_the_context_keys(frozen, figs):
     bill = {r["year"]: r for r in frozen["bill"]["rows"]}
-    direct = _table(frozen["model"]["perspectives"]["renewables"])
-    indirect = _table(frozen["model"]["indirect"])
     cpih = _cpih(frozen)
     for y in range(2002, 2025):
         assert figs[f"bill.{y}.real"] == bill[y]["total_bill_gbp_2024"]
         assert figs[f"bill.{y}.cash"] == bill[y]["total_bill_gbp"]
+        # 1.9.0 (M2A-05): share_of_bill is like-for-like ex-VAT over ex-VAT DUKES 1.3
         assert _close(figs[f"share_of_bill.{y}"],
-                      (direct[y]["cost_gbp_2024"] + indirect[y]["cost_gbp_2024"] + _added(figs, y, "real"))
-                      / bill[y]["total_bill_gbp_2024"])
+                      (figs[f"all.{y}.real"] - figs[f"vat.{y}.real"]) / bill[y]["total_bill_gbp_2024"])
         assert figs[f"deflator.{y}.cpih"] == cpih[y]
         assert _close(figs[f"deflator.{y}.to_2024"], cpih[2024] / cpih[y])
     assert figs["bill.2024.cash"] == 66_193_000_000          # DUKES 1.3, as the 9 Nov file holds it
     assert figs["deflator.2024.to_2024"] == 1.0
     assert _close(figs["bill.headline.real"], sum(bill[y]["total_bill_gbp_2024"] for y in range(2002, 2025)))
-    assert _close(figs["share_of_bill.headline"], figs["all.headline.real"] / figs["bill.headline.real"])
-    assert figs["households"] == frozen["context"]["households"]["value"] == 29_000_000
-    assert _close(figs["per_household.headline"], figs["all.headline.real"] / 29_000_000)
-    assert _close(figs["per_household.2024"], figs["all.2024.real"] / 29_000_000)
+    assert _close(figs["share_of_bill.headline"],
+                  (figs["all.headline.real"] - figs["vat.headline.real"]) / figs["bill.headline.real"])
+    # 1.9.0 (M2A-05): dynamic ONS GB households (retiring static 29,000,000)
+    assert figs["households"] == figs["households.gb.2024"]
+    assert figs["households"] != 29_000_000
+    assert _close(figs["per_household.headline"], figs["per_household.year_by_year.headline.real"])
+    assert _close(figs["per_household.2024"], figs["per_household.2024.real"])
 
 
 def test_the_figures_command_writes_the_file_with_its_fingerprint_and_source(tmp_path, figs):

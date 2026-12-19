@@ -30,28 +30,26 @@ FROM_1_0_0 = ("cfd_renewable", "constraints", "capacity_market", "constraint_tur
 SOURCES = {
     "cfd_renewable": "1.0.0 (LCCC settlement), the whole year",
     "constraints": "1.0.0 (Elexon), the whole year",
-    "capacity_market": "1.0.0 (LCCC payments x the gas model's net-zero share), the whole year",
+    "capacity_market": "LCCC payments x Report No. 1 release {no1} net-zero share, the whole year",
     "constraint_turnup": "1.0.0 (Elexon, estimated), the whole year",
-    "bsuos": "1.0.0 (NESO, above the gas-led alternative), the whole year",
-    "ro": ("Ofgem, ROCs presented and buy-out fund redistributed 2025-26 (2 Nov 2026); provisional: the "
-           "late-payment fund is not yet paid out"),
-    "fit": ("Ofgem FiT quarterly reports 61-64, the four levelisations of 2025-26 (shared cost register "
-            "v4-s43); provisional: before Ofgem's annual reconciliation"),
+    "bsuos": "NESO settled daily BSUoS 2025 above Report No. 1 release {no1} gas-led alternative, the whole year",
+    "ro": ("Calendarised 2025 (0.25 x FY 2024-25 + 0.75 x FY 2025-26, ending 31 Dec 2025) from Ofgem ROCs "
+           "presented and buy-out fund redistributed; provisional: 2025-26 late-payment fund not yet paid out"),
+    "fit": ("Calendarised 2025 (0.25 x FY 2024-25 + 0.75 x FY 2025-26, ending 31 Dec 2025) from Ofgem FiT "
+            "levelisation fund and quarterly reports 61-64; provisional: before 2025-26 annual reconciliation"),
     "ccl": ("HMRC Environmental Taxes Bulletin, 31 Mar 2026, Table 1b, electricity, calendar 2025 (shared cost "
             "register v4-s43); provisional"),
-    "carbon": ("Report No. 1's release v4-s43, carbon in the wholesale price 2025; provisional there (CPS and "
+    "carbon": ("Report No. 1's release {no1}, carbon in the wholesale price 2025; provisional there (CPS and "
                "UK ETS auction receipts not yet final)"),
     "tnuos": ("NESO final TNUoS reports 2024-25 and 2025-26 (shared cost register v4-s43), above the gas-led "
-              "alternative of Report No. 1's release v4-s43"),
-    "vat": "1.0.0's rule on every line above, the Climate Change Levy apart",
-    "generators_share": ("ADR 0264: the shared cost register's TNUoS and BSUoS 2025 and Report No. 1's release v4-s43 "
-                         "(the gas-led alternative), times the share of 2025's output with no subsidy (DUKES 2026 "
-                         "Table 6.2, LCCC; Feed-in Tariff output for April to December 2025 carried from Ofgem's "
-                         "2024-25 report, the 2025-26 one not yet published)"),
+              "alternative of Report No. 1's release {no1}"),
+    "vat": "1.0.0's rule on every calendarised 2025 line above, the Climate Change Levy apart",
+    "generators_share": ("The shared cost register's volumetric generator BSUoS 2025 (zero post-CMP308) and Report "
+                         "No. 1's release {no1}, times the share of GB 2025 output with no subsidy"),
     "sizewell_c": "LCCC, actual nuclear RAB supplier payments, December 2025; provisional: settlement runs continue",
 }
 # lines read from the shared cost register, as 1.0.0 reads their closed years (billpaid.register.REF_LINES)
-FROM_REGISTER = ("fit", "ccl")
+FROM_REGISTER = ("ccl",)
 
 
 def _pinned(root: Path) -> dict:
@@ -111,11 +109,10 @@ def _deflators(doc: dict) -> pl.DataFrame:
     return pl.DataFrame(t["rows"], schema={k: getattr(pl, v) for k, v in t["schema"].items()}, orient="row")
 
 
-def _real(doc: dict, line: str, cash: float) -> float:
-    """2024 prices by 1.0.0's rule: calendar years at their index, April-March years by quarter."""
+def _real(doc: dict, line: str, cash: float, *, basis: str = "calendar") -> float:
+    """2024 prices: calendar years at their calendar CPIH index; obligation-year memos by quarter."""
     t = add_real(pl.DataFrame({"year": [YEAR], "cost_gbp": [float(cash)]},
-                              schema={"year": pl.Int64, "cost_gbp": pl.Float64}), _deflators(doc),
-                 "obligation_apr" if line in OBLIGATION_YEAR_LINES else "calendar")
+                              schema={"year": pl.Int64, "cost_gbp": pl.Float64}), _deflators(doc), basis)
     return t["cost_gbp_2024"][0]
 
 
@@ -131,7 +128,8 @@ def carbon(run: dict) -> dict[str, float]:
 
 def tnuos_parts(root: Path) -> tuple[dict[int, float], dict[int, float]]:
     """(raw, alternative), £ cash by year: the whole TNUoS charge less the generators' share, as the register
-    holds it for the Clock, and the gas-led alternative's (the engine's GO5, generators' share removed), each
+    holds it for the Clock, and the gas-led alternative's (the engine's GO5, power stations' share removed: from
+    2010 the onshore network's share alone, 1.8.0), each
     read as 1.0.0 reads them (billpaid.register)."""
     return register_line(root, "tnuos"), reg_mod.road_from_engine(root)["tnuos"]["years"]
 
@@ -152,13 +150,17 @@ def vat(lines: dict[str, float], share: float) -> float:
     return vat_mod.RATE * share * sum(v for line, v in lines.items() if line not in vat_mod.NOT_IN_BASE)
 
 
-def _put(out: dict, doc: dict, key: str, line: str, cash: float) -> None:
-    out[f"{key}.{YEAR}.cash"], out[f"{key}.{YEAR}.real"] = cash, _real(doc, line, cash)
+def _put(out: dict, doc: dict, key: str, line: str, cash: float, *, basis: str = "calendar") -> None:
+    out[f"{key}.{YEAR}.cash"], out[f"{key}.{YEAR}.real"] = cash, _real(doc, line, cash, basis=basis)
 
 
 def build(out: dict, doc: dict, run: dict, root: Path = ROOT) -> None:
-    """Add the 2025 keys to `out` from `doc`, the frozen results file, `run`, No. 1's pinned run file, and the
-    pinned sources under `root`."""
+    """Add the 2025 keys to `out` from `doc`, the frozen results file (through account.counted), `run`, No. 1's
+    pinned run file, and the pinned sources under `root`.
+    1.9.0 (M2A-02 & X-01): RO and FiT are strictly calendarised to calendar year 2025 (0.25 x FY 2024-25 + 0.75 x
+    FY 2025-26, ending 31 Dec 2025) and deflated on calendar CPIH; obligation-year 2025-26 totals are retained as
+    explicit memo keys (`ro.obligation_year.2025.*`, `fit.obligation_year.2025.*`)."""
+    from billpaid import outline_sources
     for s in doc["model"]["schemes"]:
         if s["scheme_id"] not in FROM_1_0_0:
             continue
@@ -167,7 +169,19 @@ def build(out: dict, doc: dict, run: dict, root: Path = ROOT) -> None:
             out[f"{s['scheme_id']}.{YEAR}.{m}"] = r[col]
     for line in FROM_REGISTER:
         _put(out, doc, line, line, register_line(root, line)[YEAR])
-    _put(out, doc, "ro", "ro", ro_outturn(root, "2025-26"))
+    # RO and FiT: record FY 2025-26 obligation-year memos and calendarise CY 2025 = 0.25 * FY24 + 0.75 * FY25
+    ro_fy25 = ro_outturn(root, "2025-26")
+    fit_fy25 = register_line(root, "fit")[YEAR]
+    _put(out, doc, "ro.obligation_year", "ro", ro_fy25, basis="obligation_apr")
+    _put(out, doc, "fit.obligation_year", "fit", fit_fy25, basis="obligation_apr")
+    ro_cy25 = 0.25 * out[f"ro.obligation_year.{YEAR - 1}.cash"] + 0.75 * ro_fy25
+    fit_cy25 = 0.25 * out[f"fit.obligation_year.{YEAR - 1}.cash"] + 0.75 * fit_fy25
+    _put(out, doc, "ro", "ro", ro_cy25)
+    _put(out, doc, "fit", "fit", fit_cy25)
+    ro_gb_sh = outline_sources.ro_gb_share_cy(root, [YEAR])[YEAR]
+    out[f"ro.gb_share.{YEAR}"] = ro_gb_sh
+    _put(out, doc, "ro.gb", "ro", ro_cy25 * ro_gb_sh)
+    # Carbon, TNUoS, Sizewell C
     for key, cash in carbon(run).items():
         _put(out, doc, key, "carbon", cash)
     raw, alt = (v[YEAR] for v in tnuos_parts(root))
@@ -175,22 +189,37 @@ def build(out: dict, doc: dict, run: dict, root: Path = ROOT) -> None:
     _put(out, doc, "tnuos.alternative", "tnuos", alt)
     _put(out, doc, "tnuos", "tnuos", raw - alt)
     out[f"tnuos.alternative.{YEAR}.basis"] = "modelled"
+    # BSUoS raw & alternative 2025 (from doc after account.rebalance)
+    bs_s = next(s for s in doc["model"]["schemes"] if s["scheme_id"] == "bsuos")
+    bs_raw_25 = next(r["cost"] for r in bs_s["extras"]["raw_annual"] if r["year"] == YEAR)
+    bs_alt_25 = next(r["cost"] for r in bs_s["extras"]["road_annual"] if r["year"] == YEAR)
+    _put(out, doc, "bsuos.raw", "bsuos", bs_raw_25)
+    _put(out, doc, "bsuos.alternative", "bsuos", bs_alt_25)
+    out[f"bsuos.alternative.{YEAR}.basis"] = "modelled"
     _put(out, doc, "sizewell_c", "sizewell_c", sizewell_c(root))
     out.update({"sizewell_c.basis": "measured", "sizewell_c.confidence": "high", "sizewell_c.layer": "direct"})
-    # VAT: 1.0.0's base lines and Sizewell C, now that each has a 2025 figure, at the engine's 2025 share
+    # VAT: 1.0.0's rule on every calendarised 2025 line above (incl. Sizewell C), CCL apart
     v = next(s for s in doc["model"]["schemes"] if s["scheme_id"] == "vat")["extras"]
     share = next(r["share"] for r in v["domestic_share"] if r["year"] == YEAR)
     base = {line: out[f"{line}.{YEAR}.cash"] for line in [*v["base_lines"], "sizewell_c"]}
     _put(out, doc, "vat", "vat", vat(base, share))
     out[f"vat.domestic_share.{YEAR}"] = share
     out[f"carbon.{YEAR}.basis"] = "modelled"
-    _totals(out)
+    _totals(out, run["meta"]["engine_version"])
+    # Ruling D5 split (cash_and_tax vs modelled_uplifts) for 2025
+    for m in MEASURES:
+        ct_pre_vat = sum(out[f"{k}.{YEAR}.{m}"] for k in ("ro", "fit", "cfd_renewable", "sizewell_c", "constraints")) \
+            + out[f"carbon.tax_collected.{YEAR}.{m}"]
+        mu_pre_vat = out[f"carbon.rest_in_price.{YEAR}.{m}"] + sum(
+            out[f"{k}.{YEAR}.{m}"] for k in ("tnuos", "bsuos", "constraint_turnup", "capacity_market", "generators_share"))
+        out[f"cash_and_tax.{YEAR}.{m}"] = ct_pre_vat * (1.0 + vat_mod.RATE * share) + out[f"ccl.{YEAR}.{m}"]
+        out[f"modelled_uplifts.{YEAR}.{m}"] = mu_pre_vat * (1.0 + vat_mod.RATE * share)
 
 
-def _totals(out: dict) -> None:
+def _totals(out: dict, no1: str) -> None:
     """direct, indirect and all for 2025, and all's measured, modelled and estimated parts (each line's basis)."""
     for line, text in SOURCES.items():
-        out[f"{line}.{YEAR}.source"] = text
+        out[f"{line}.{YEAR}.source"] = text.replace("{no1}", no1)   # 1.8.0: the pinned release's name
         for m in MEASURES:
             v = out[f"{line}.{YEAR}.{m}"]
             for key in (f"{out[f'{line}.layer']}.{YEAR}.{m}", f"all.{YEAR}.{m}",

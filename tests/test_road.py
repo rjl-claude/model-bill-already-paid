@@ -1,6 +1,6 @@
 """The starting level (Richard's ruling C, 1 Nov 2026; re-confirms A1/A2 of 14 Oct): TNUoS and BSUoS count what
 each year cost above the engine's no-net-zero road for that year, GO5 (high-voltage grid) and GO4 (balancing),
-from the pinned engine release v4-s43 (aios-harness#43). Generators' share included (as live); years signed (below the
+from the pinned engine release (v4-s47 from 1.8.0; aios-harness#43). Generators' share removed; years signed (below the
 road negative, 1 Nov 2026) and BSUoS net of the wind constraint payments counted as their own line (as live).
 
 Expected values come from the engine's export file read directly, not from the Clock's code.
@@ -56,7 +56,7 @@ def test_road_is_the_engines_go5_and_go4_per_year_generators_share_removed():
     ex = _export()
     road = R.road_from_engine(ROOT)
     for key, go in (("tnuos", "GO5"), ("bsuos", "GO4")):
-        assert road[key]["engine_version"] == "v4-s43"
+        assert road[key]["engine_version"] == "v4-s48"   # 1.9.0 (was v4-s47)
         assert road[key]["carry_forward_from"] == ex["carry_forward"]["from"] == 2025
         expected = _road(go)
         assert sorted(road[key]["years"]) == sorted(expected)
@@ -148,20 +148,23 @@ def test_the_actual_side_takes_the_generators_share_out(model):
 
 
 def test_2024_grid_balancing_and_cm_equal_rbs_nz5_to_nz7_extras(model):
-    """Reconciliation (aios-harness#45): 2024, 2024 prices: TNUoS + BSUoS + constraints + turn-up + CM
-    = GBP 3.236bn, RB's NZ5-NZ7 extras over fossil Britain."""
+    """Reconciliation (aios-harness#45, updated 1.9.0 for v4-s48): 2024, 2024 prices: TNUoS + BSUoS + constraints +
+    turn-up + CM equals RB's NZ5 + (NZ6 - GO4) + (NZ7 - GO5) in v4-s48."""
+    mp = yaml.safe_load((ROOT / "reference/model_pin.yaml").read_text())
+    run = json.loads((ROOT / mp["run_file"]).read_text())
+    b = {x["id"]: x["national_gbp_m_nominal"] for x in [*run["bills"]["2024"]["netzero"], *run["bills"]["2024"]["gasonly"]]}
+    want = (b["NZ5"] + (b["NZ6"] - b["GO4"]) + (b["NZ7"] - b["GO5"])) / 1e3
     tot = sum(_real(model, sid, 2024) for sid in ("tnuos", "bsuos", "constraints", "constraint_turnup",
-                                                    "capacity_market"))
-    assert tot / 1e9 == pytest.approx(3.236, abs=0.01)
+                                                    "capacity_market")) / 1e9
+    assert tot == pytest.approx(want, abs=0.001)
 
 
 def test_2002_24_grid_and_balancing_equal_rbs_lines(model):
-    """RB 2002-24, 2024 prices: grid GBP 14.55bn, balancing family (BSUoS with constraints and turn-up
-    inside) 7.60bn, CM 0.93bn. Years are signed on both sides, so no floor difference."""
+    """RB v4-s48 2002-24, 2024 prices: grid £12.11bn, balancing family £7.57bn, CM £0.33bn."""
     yrs = range(2002, 2025)
     grid = sum(_real(model, "tnuos", y) for y in yrs) / 1e9
     bal = sum(_real(model, sid, y) for sid in ("bsuos", "constraints", "constraint_turnup") for y in yrs) / 1e9
     cm = sum(_real(model, "capacity_market", y) for y in yrs) / 1e9
-    assert grid == pytest.approx(14.55, abs=0.05)
-    assert bal == pytest.approx(7.60, abs=0.05)
-    assert cm == pytest.approx(0.93, abs=0.05)
+    assert grid == pytest.approx(12.11, abs=0.02)
+    assert bal == pytest.approx(7.57, abs=0.02)
+    assert cm == pytest.approx(0.326, abs=0.01)

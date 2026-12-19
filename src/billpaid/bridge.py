@@ -2,8 +2,8 @@
 Report No. 2's money paid (gross, scheme by scheme) to Report No. 1's extra cost (net: two whole bills
 compared), every year 2002-2024 and the headline, each step named.
 
-Both ends are frozen: No. 2's lines are the 1.0.0 values of the frozen results file; No. 1's are read from its
-pinned release, the v4-s43 run file (reference/model_pin.yaml: run_file, run_sha256). Nothing is modelled
+No. 2's lines are the figures file's (the frozen results file through the one account, billpaid.account); No. 1's
+are read from its pinned release's run file (reference/model_pin.yaml: run_file, run_sha256). Nothing is modelled
 here: each step is a No. 1 figure less the No. 2 lines it answers to. The keys are listed in docs/figures.md.
 """
 from __future__ import annotations
@@ -16,7 +16,9 @@ from pathlib import Path
 import yaml
 
 LAST_CLOSED_YEAR = 2024
+PROVISIONAL_YEAR = 2025
 YEARS = range(2002, LAST_CLOSED_YEAR + 1)
+ALL_YEARS = range(2002, PROVISIONAL_YEAR + 1)
 M = 1e6   # No. 1's run file is in £m
 
 
@@ -62,32 +64,35 @@ STEPS = (
     # share of switch-off payments and turn-up), so the step is the subsidised stations' part. The power step loses
     # No. 1's figure, so the walk still adds up.
     ("generators_share", "GEN", ("generators_share",)),
+    # 1.9.0 (X-02): Sizewell C began 1 Dec 2025 in No. 2; not in No. 1 (zero in 2002-2024)
+    ("sizewell_c", "", ("sizewell_c",)),
     # in No. 1 only
     ("energy_saving_schemes", "NZ10", ()),
     ("power_before_carbon", "NZ1 - NZ1c - GO1 - GO1k - GEN", ()),
 )
 START, END = "no2_money_paid", "no1_extra_cost"
 KIND = {**{n: "same" for n in ("cfd_renewable", "capacity_market", "carbon", "tnuos", "balancing")},
-        **{n: "counted_differently" for n in ("ro", "fit", "ccl", "vat", "generators_share")},
+        **{n: "counted_differently" for n in ("ro", "fit", "ccl", "vat", "generators_share", "sizewell_c")},
         **{n: "no1_only" for n in ("energy_saving_schemes", "power_before_carbon")},
         START: "total", END: "total"}
 # The table's row labels, in the series glossary's words (report-series/GLOSSARY.md).
 LABELS = {
-    START: "Money paid: Report No. 2's twelve lines, gross",
+    START: "Money paid: Report No. 2's counted lines, gross",
     "cfd_renewable": "Contracts for Difference: counted alike in both reports",
     "capacity_market": "Capacity Market, the part net zero caused: counted alike",
     "carbon": "Carbon in the price of power: counted alike",
     "tnuos": "High-voltage grid above the gas-led alternative's: counted alike",
     "balancing": "Balancing and constraints above the gas-led alternative's: counted alike",
-    "ro": "Renewables Obligation: No. 1 counts Great Britain only, by calendar year, above the 2001 levy",
-    "fit": "Feed-in Tariffs: No. 1 counts by calendar year, No. 2 by scheme year",
+    "ro": "Renewables Obligation: No. 1 counts Great Britain only above the 2001 levy; both by calendar year",
+    "fit": "Feed-in Tariffs: counted by calendar year in both reports",
     "ccl": "Climate Change Levy: No. 1 counts only the levy above its 2001 rate, Great Britain only",
     "vat": "VAT: No. 1 charges it on households' share of the extra cost, No. 2 on the money paid",
-    "generators_share": ("Generators' grid and balancing charges: No. 1 counts all net zero added, No. 2 only what "
+    "generators_share": ("Generators' balancing charges: No. 1 counts all net zero added, No. 2 only what "
                          "unsubsidised stations pay"),
+    "sizewell_c": "Sizewell C nuclear levy: in No. 2 from December 2025, not in No. 1",
     "energy_saving_schemes": "Suppliers' energy-saving schemes on electricity bills: in No. 1 only",
-    "power_before_carbon": ("Power itself, before carbon and generators' grid charges: the actual cost less the gas-led "
-                            "alternative's"),
+    "power_before_carbon": ("Power itself, before carbon and generators' balancing charges: the actual cost less "
+                            "the gas-led alternative's"),
     END: "Extra cost: Report No. 1's figure, net",
 }
 TOLERANCE = 0.001   # £: a tenth of a penny
@@ -114,10 +119,12 @@ def _signed(formula: str, lines: dict[str, float]) -> float:
 
 def build(out: dict, doc: dict, no1: No1Release) -> None:
     """Add the bridge's keys to the figures in `out` (which already holds every line's `<line>.<year>.<m>`
-    and `all.<year>.<m>`). Refuses to write a walk that does not add up, or that leaves a No. 2 line out."""
+    and `all.<year>.<m>` for 2002-2025). Refuses to write a walk that does not add up, or that leaves a No. 2 line
+    out. Covers 2002-2024 (and their headline) plus 2025 provisional (1.9.0, X-02)."""
     counted = sorted(line for _, _, no2 in STEPS for line in no2)
-    if counted != sorted(s["scheme_id"] for s in doc["model"]["schemes"]):
-        raise ValueError(f"the bridge's No. 2 lines {counted} are not the model's lines, each once")
+    expected = sorted([*(s["scheme_id"] for s in doc["model"]["schemes"]), "sizewell_c"])
+    if counted != expected:
+        raise ValueError(f"the bridge's No. 2 lines {counted} are not the model's lines {expected}, each once")
     cpih = {r["year"]: r["index"] for r in doc["deflators"]["rows"]}
     names = [START, *(name for name, _, _ in STEPS), END]
     out["bridge.steps"] = ",".join(names)
@@ -126,7 +133,8 @@ def build(out: dict, doc: dict, no1: No1Release) -> None:
     out["bridge.no1.version"], out["bridge.no1.sha256"] = no1.version, no1.sha256
     for n in names:
         out[f"bridge.{n}.label"], out[f"bridge.{n}.kind"] = LABELS[n], KIND[n]
-    for y in YEARS:
+    years_to_run = ALL_YEARS if f"all.{PROVISIONAL_YEAR}.cash" in out else YEARS
+    for y in years_to_run:
         factor = {"cash": 1.0, "real": cpih[LAST_CLOSED_YEAR] / cpih[y]}
         lines = _no1_lines(no1.run, y)
         gap = no1.run["gap"][str(y)]["national_gbp_m_nominal"] * M
@@ -139,4 +147,5 @@ def build(out: dict, doc: dict, no1: No1Release) -> None:
                 raise ValueError(f"the bridge misses No. 1's extra cost by £{miss:.4f} in {y} ({m})")
             for n in names:
                 out[f"bridge.{n}.{y}.{m}"] = row[n]
-                out[f"bridge.{n}.headline.{m}"] = out.get(f"bridge.{n}.headline.{m}", 0.0) + row[n]
+                if y <= LAST_CLOSED_YEAR:
+                    out[f"bridge.{n}.headline.{m}"] = out.get(f"bridge.{n}.headline.{m}", 0.0) + row[n]

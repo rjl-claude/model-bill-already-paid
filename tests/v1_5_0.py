@@ -22,6 +22,8 @@ def moved(key: str) -> bool:
 
 
 def kept(old: dict) -> dict:
-    """An older version's figures less the keys 1.5.0 drops or moves, and those 1.6.0 moves (tests/v1_6_0.py)."""
-    from tests import v1_6_0
-    return {k: v for k, v in old.items() if not gone(k) and not moved(k) and not v1_6_0.moved(k)}
+    """An older version's figures less the keys 1.5.0 drops or moves, those 1.6.0 moves (tests/v1_6_0.py) and those
+    1.8.0 names by exact name (tests/v1_8_0.py; held to their values in tests/test_version_1_8_0.py)."""
+    from tests import v1_6_0, v1_8_0
+    return {k: v for k, v in old.items()
+            if not gone(k) and not moved(k) and not v1_6_0.moved(k) and not v1_8_0.moved(k)}

@@ -1,7 +1,19 @@
 # Version 1.6.0 (report-series ADR 0264; Richard, 19 Nov 2026): the part of the generators' share of grid (TNUoS) and
 # balancing (BSUoS) charges that is not paid out of subsidy. The line is the generators' share of the cost above the
-# gas-led alternative (read from the pinned shared cost register and Report No. 1's release v4-s43, nothing typed),
+# gas-led alternative (read from the pinned shared cost register and Report No. 1's pinned release, nothing typed),
 # times the share of each year's power made by stations with no subsidy (the files below). billpaid.generators_share.
+#
+# The grid part's offshore local tariffs (1.8.0, aios-harness#311) and locational generator TNUoS (1.9.0, M2A-03):
+#   tnuos_gen_share:
+#     out: (1.9.0 in force, aligned with v4-s48 gen_nz_charge="bsuos_only") central line counts volumetric
+#          pre-April-2023 generator BSUoS only; locational generator TNUoS (paid predominantly by northern Scottish
+#          and offshore wind farms and recovered via RO/CfD) is excluded from the central line and preserved as
+#          sensitivity options (`option.with_onshore_tnuos_gen_share.*` and `option.with_offshore_local.*`).
+#     onshore_only: includes onshore generator TNUoS (offshore local tariffs out; 1.8.0 basis).
+#     in: includes all generator TNUoS (offshore local tariffs in).
+#   offshore_local_tariffs: retained as `out` for backward compatibility and `option.with_offshore_local.*`.
+tnuos_gen_share: out
+offshore_local_tariffs: out
 #
 # Each file is saved here as fetched and refused if its sha256 differs. A newer edition is never picked up by itself:
 # save the new file beside the old, change file and sha256 here, rebuild, and measure what moves.

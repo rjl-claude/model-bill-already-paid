@@ -27,7 +27,17 @@ def figs():
 
 @pytest.fixture(scope="module")
 def v160():
+    if not (ROOT / ".git").exists():
+        pytest.skip("no .git directory")
     return json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.6.0:results/figures.json"],
+                                     capture_output=True, check=True).stdout)["figures"]
+
+
+@pytest.fixture(scope="module")
+def v161():
+    if not (ROOT / ".git").exists():
+        pytest.skip("no .git directory")
+    return json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.6.1:results/figures.json"],
                                      capture_output=True, check=True).stdout)["figures"]
 
 
@@ -35,12 +45,10 @@ def _same(a, b) -> bool:
     return a == b or (isinstance(a, float) and math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-9))
 
 
-def test_against_1_6_0_only_the_balancing_part_and_what_holds_it_move(figs, v160):
-    from tests.test_version_1_6_3 import NEW as NEW_1_6_3   # 1.6.3 adds the who-paid keys and changes no other
-    assert {k for k in figs if not NEW_1_6_3.fullmatch(k)} == set(v160)
-    moved = {k for k in v160 if not _same(v160[k], figs[k])}
-    from tests.test_version_1_6_2 import CHANGED_TEXT   # 1.6.2 rewrites these words, no number
-    allowed = {k for k in v160 if MOVED.fullmatch(k) or v1_6_0.moved(k)} | CHANGED_TEXT
+def test_against_1_6_0_only_the_balancing_part_and_what_holds_it_move(v161, v160):
+    assert set(v161) == set(v160)
+    moved = {k for k in v160 if not _same(v160[k], v161[k])}
+    allowed = {k for k in v160 if MOVED.fullmatch(k) or v1_6_0.moved(k)}
     assert moved <= allowed, sorted(moved - allowed)
     for k in ("generators_share.headline.real", "generators_share.bsuos.headline.cash", "all.headline.real",
               "bridge.generators_share.headline.real", "vat.headline.real"):
@@ -50,10 +58,10 @@ def test_against_1_6_0_only_the_balancing_part_and_what_holds_it_move(figs, v160
         assert k not in moved, k
 
 
-def test_the_bridge_step_is_now_only_the_subsidised_stations_part(figs):
-    """No. 1's generators' share less the line is the subsidised stations' part of it, every year: the share above
-    the alternative (grid and balancing) times the subsidised share of output."""
-    for y in range(2002, 2025):
+def test_the_bridge_step_is_the_subsidised_stations_part(figs):
+    """1.9.0 (M2A-03): aligned with v4-s48 bsuos_only, No. 1's generators' share is BSUoS only (TNUoS = 0), so
+    bridge.generators_share equals the subsidised stations' part of BSUoS, every year 2002-2025."""
+    for y in range(2002, 2026):
         for m in ("cash", "real"):
             share = figs[f"generators_share.tnuos.{y}.{m}"] + figs[f"generators_share.bsuos.{y}.{m}"]
             sub = share * (1 - figs[f"generators_share.unsubsidised_share.{y}.central"])

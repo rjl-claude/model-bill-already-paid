@@ -73,14 +73,14 @@ def _rows(doc, line):
     return {r["year"]: r["cost_gbp"] for r in s["annual"]["rows"]}
 
 
-def test_a_new_run_reproduces_the_committed_results_file_line_by_line(tmp_path):
-    """Since 1.7.0 went live (22 Nov 2026) the daily robot rewrites results/clock.json, so the file 1.1.0 to 1.5.0
-    compared a new run with is no longer frozen (the old form of this test, kept in git history at v1.7.0, failed
-    from then on). A new run on the repository's data gives every line, every year, exactly as committed."""
+def test_a_new_run_reproduces_the_committed_results_file(tmp_path):
+    """1.9.0 (as 1.7.1): a fresh assemble on the repository's own data reproduces the committed results/clock.json
+    line by line, scheme by scheme, and year by year."""
     committed = json.loads((ROOT / "results" / results.FILE).read_text())
     doc, _ = results.assemble(ROOT, generated_at=committed["meta"]["generated_at"])
     doc = json.loads(json.dumps(doc, allow_nan=False))
     assert doc["meta"]["model"] == committed["meta"]["model"]
+    assert doc["meta"]["version"] == committed["meta"]["version"] == results.model_version()
     assert doc["meta"]["format"] == committed["meta"]["format"]
     lines = [s["scheme_id"] for s in committed["model"]["schemes"]]
     assert [s["scheme_id"] for s in doc["model"]["schemes"]] == lines

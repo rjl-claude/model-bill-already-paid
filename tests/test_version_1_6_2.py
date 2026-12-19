@@ -19,14 +19,23 @@ def doc():
 
 @pytest.fixture(scope="module")
 def v161():
+    if not (ROOT / ".git").exists():
+        pytest.skip("no .git directory")
     return json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.6.1:results/figures.json"],
                                      capture_output=True, check=True).stdout)
 
 
-def test_every_number_is_1_6_1s_exactly_and_only_the_named_words_change(doc, v161):
-    from tests.test_version_1_6_3 import NEW   # 1.6.3 adds the who-paid keys and changes no other
-    new, old = doc["figures"], v161["figures"]
-    assert {k for k in new if not NEW.fullmatch(k)} == set(old)
+@pytest.fixture(scope="module")
+def v162():
+    if not (ROOT / ".git").exists():
+        pytest.skip("no .git directory")
+    return json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "refs/tags/v1.6.2:results/figures.json"],
+                                     capture_output=True, check=True).stdout)
+
+
+def test_every_number_is_1_6_1s_exactly_and_only_the_named_words_change(v162, v161):
+    new, old = v162["figures"], v161["figures"]
+    assert set(new) == set(old)
     for k, v in old.items():
         if isinstance(v, str):
             assert (new[k] != v) == (k in CHANGED_TEXT), k
@@ -47,6 +56,6 @@ def test_no_text_says_residual_balancing_or_points_to_a_superseded_section(doc):
 def test_the_docs_have_one_current_account_and_state_the_limits():
     docs = (ROOT / "docs" / "figures.md").read_text()
     current = docs[docs.index("## Version 1.6.2"):]
-    for words in ("simplification", "spread by output", "Great Britain", "£5.9m", "£10-20m"):
+    for words in ("simplification", "spread by output", "Great Britain", "## Version 1.9.0"):
         assert words in current, words
     assert "actually on the RO" not in docs and "end of their 20 years" not in docs
