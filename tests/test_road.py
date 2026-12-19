@@ -56,7 +56,7 @@ def test_road_is_the_engines_go5_and_go4_per_year_generators_share_removed():
     ex = _export()
     road = R.road_from_engine(ROOT)
     for key, go in (("tnuos", "GO5"), ("bsuos", "GO4")):
-        assert road[key]["engine_version"] == "v4-s48"   # 1.9.0 (was v4-s47)
+        assert road[key]["engine_version"] == "v4-s49"   # 1.9.1 (was v4-s48)
         assert road[key]["carry_forward_from"] == ex["carry_forward"]["from"] == 2025
         expected = _road(go)
         assert sorted(road[key]["years"]) == sorted(expected)
@@ -160,11 +160,11 @@ def test_2024_grid_balancing_and_cm_equal_rbs_nz5_to_nz7_extras(model):
 
 
 def test_2002_24_grid_and_balancing_equal_rbs_lines(model):
-    """RB v4-s48 2002-24, 2024 prices: grid £12.11bn, balancing family £7.57bn, CM £0.33bn."""
+    """RB v4-s49 2002-24, 2024 prices: grid £12.11bn, balancing family £7.51bn, CM £0.33bn."""
     yrs = range(2002, 2025)
     grid = sum(_real(model, "tnuos", y) for y in yrs) / 1e9
     bal = sum(_real(model, sid, y) for sid in ("bsuos", "constraints", "constraint_turnup") for y in yrs) / 1e9
     cm = sum(_real(model, "capacity_market", y) for y in yrs) / 1e9
     assert grid == pytest.approx(12.11, abs=0.02)
-    assert bal == pytest.approx(7.57, abs=0.02)
+    assert bal == pytest.approx(7.51, abs=0.02)
     assert cm == pytest.approx(0.326, abs=0.01)

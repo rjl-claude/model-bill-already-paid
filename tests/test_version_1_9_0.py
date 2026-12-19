@@ -29,9 +29,9 @@ from billpaid.__main__ import ROOT
 YEARS = range(2002, 2025)
 ALL_YEARS = range(2002, 2026)
 
-V4_S48_CLOCK_SHA = "2aee0d0ef58419bc2dce80bc8447a6df8cf1c595370be09277315e427387471b"
-V4_S48_RUN_SHA = "f0fb0d9c77748c037a7c8dcb7fb9d6352fbd80ac157dfc3e1ab504854dc944c2"
-V4_S48_COMMIT = "2e67d29e154ff2b98d60a8451f829758a0713632"
+V4_S49_CLOCK_SHA = "c4acb6e81cc96840403e70e21389c396a39b8171de6248f9bd6330113eb96cc7"
+V4_S49_RUN_SHA = "1a97654c08fb523084f5c9cde619308646e8be38a4e9f9bd872dc8dd66668d9f"
+V4_S49_COMMIT = "9dc87627ab5e576e43b0c0139eaed38e46a84dc5"
 FROZEN_1_0_0_SHA = "738ac005d5fca69015139cbf6857fa1cf87320c6e16a8a234fcdf1557f2f059b"
 
 
@@ -45,19 +45,19 @@ def figs(doc):
     return doc["figures"]
 
 
-def test_version_and_pin_are_1_9_0_and_v4_s48(doc):
-    assert tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"] == "1.9.0"
-    assert results.model_version() == "1.9.0"
-    assert doc["meta"]["version"] == "1.9.0"
+def test_version_and_pin_are_1_9_1_and_v4_s49(doc):
+    assert tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"] == "1.9.1"
+    assert results.model_version() == "1.9.1"
+    assert doc["meta"]["version"] == "1.9.1"
     mp = yaml.safe_load((ROOT / "reference/model_pin.yaml").read_text())
-    assert mp["engine_version"] == "v4-s48"
-    assert mp["engine_commit"] == V4_S48_COMMIT
-    assert mp["sha256"] == V4_S48_CLOCK_SHA
-    assert mp["run_sha256"] == V4_S48_RUN_SHA
-    assert hashlib.sha256((ROOT / mp["clock_export_file"]).read_bytes()).hexdigest() == V4_S48_CLOCK_SHA
-    assert hashlib.sha256((ROOT / mp["run_file"]).read_bytes()).hexdigest() == V4_S48_RUN_SHA
-    assert doc["meta"]["no1"]["version"] == "v4-s48"
-    assert doc["meta"]["no1"]["sha256"] == V4_S48_RUN_SHA
+    assert mp["engine_version"] == "v4-s49"
+    assert mp["engine_commit"] == V4_S49_COMMIT
+    assert mp["sha256"] == V4_S49_CLOCK_SHA
+    assert mp["run_sha256"] == V4_S49_RUN_SHA
+    assert hashlib.sha256((ROOT / mp["clock_export_file"]).read_bytes()).hexdigest() == V4_S49_CLOCK_SHA
+    assert hashlib.sha256((ROOT / mp["run_file"]).read_bytes()).hexdigest() == V4_S49_RUN_SHA
+    assert doc["meta"]["no1"]["version"] == "v4-s49"
+    assert doc["meta"]["no1"]["sha256"] == V4_S49_RUN_SHA
 
 
 def test_committed_clock_and_figures_match_version_and_sha256():
@@ -67,7 +67,7 @@ def test_committed_clock_and_figures_match_version_and_sha256():
         sha = hashlib.sha256(data).hexdigest()
         assert (ROOT / "results" / f"{name}.sha256").read_text() == f"{sha}  {name}\n"
         parsed = json.loads(data)
-        assert parsed["meta"]["version"] == "1.9.0"
+        assert parsed["meta"]["version"] == "1.9.1"
 
 
 def test_m2a_02_base_year_2024_real_equals_cash_exactly(figs):
@@ -177,8 +177,8 @@ def test_x02_bridge_closes_for_every_year_2002_to_2025_and_headline(figs):
         for m in ("cash", "real"):
             total = math.fsum(figs[f"bridge.{s}.{k}.{m}"] for s in steps)
             assert abs(total - figs[f"bridge.no1_extra_cost.{k}.{m}"]) < 1e-3, (k, m)
-    assert round(figs["bridge.no1_extra_cost.headline.real"] / 1e9, 3) == 112.544
-    assert round(figs["bridge.no1_extra_cost.2025.real"] / 1e9, 3) == 9.738
+    assert round(figs["bridge.no1_extra_cost.headline.real"] / 1e9, 3) == 110.045
+    assert round(figs["bridge.no1_extra_cost.2025.real"] / 1e9, 3) == 9.599
 
 
 def test_m2a_08_non_git_workspace_build_is_byte_for_byte_identical(tmp_path):

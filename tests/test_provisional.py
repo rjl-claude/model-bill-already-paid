@@ -155,14 +155,17 @@ def test_the_tnuos_reading_gives_1_0_0s_charge_and_alternative_in_every_closed_y
         assert math.isclose(alt[r["year"]], r["cost"], rel_tol=1e-12, abs_tol=1e-3), r["year"]
 
 
-def test_sizewell_c_2025_is_what_suppliers_paid_lccc_for_december_2025(figs):
-    # LCCC data portal, Actual Nuclear RAB ILR/TRA, Month 2025-12-01: Actual_Supplier_Payments_GBP 85,356,015.37
-    # (the levy began on 1 Dec 2025; interim levy rate £3.494/MWh on 24,429,311.73 MWh of eligible demand)
-    assert figs["sizewell_c.2025.cash"] == 85_356_015.37
-    assert math.isclose(figs["sizewell_c.2025.real"], _real_calendar(85_356_015.37), rel_tol=1e-12)
+def test_sizewell_c_2025_is_the_58_day_first_charging_year_allocation(figs):
+    # 1.9.1 (N-1): Sizewell C First Charging Year (4 Nov 2025 – 31 Mar 2027, FIRST_CY_AR = £1,443,625,216.26 nominal)
+    # exact 58-day 4 Nov – 31 Dec 2025 statutory allocation (£198,230,486.1037212 nominal, reconciling to the penny with
+    # model-bill-still-to-come v1.6.1 from 1 Jan 2026); deflated via billpaid calendar 2025 CPIH (132.9 / 138.0).
+    from billpaid import provisional
+    assert math.isclose(figs["sizewell_c.2025.cash"], 198_230_486.1037212, rel_tol=1e-12)
+    assert math.isclose(figs["sizewell_c.2025.real"], _real_calendar(198_230_486.1037212), rel_tol=1e-12)
+    assert provisional.sizewell_c_lccc_december(ROOT) == 85_356_015.37
     assert figs["sizewell_c.layer"] == "direct"
     assert figs["sizewell_c.basis"] == "measured"
-    assert "sizewell_c.headline.real" not in figs   # no levy before 1 Dec 2025: not in the 2002-2024 headline
+    assert "sizewell_c.headline.real" not in figs   # no levy before 4 Nov 2025: not in the 2002-2024 headline
 
 
 FILLED = ("ro", "fit", "carbon", "tnuos", "sizewell_c")   # the base lines 1.0.0's VAT 2025 had no figure for
@@ -205,8 +208,8 @@ def test_the_2025_total_and_its_measured_modelled_and_estimated_parts(frozen, fi
                             rel_tol=1e-12)
         assert math.isclose(parts["estimated"], _row(frozen, "constraint_turnup", 2025)[
             "cost_gbp_2024" if m == "real" else "cost_gbp"] + figs[f"generators_share.2025.{m}"], rel_tol=1e-12)
-    # 2025 stays out of the 2002-2024 headline (1.9.0: £250.1bn)
-    assert round(figs["all.headline.real"] / 1e9, 1) == 250.1
+    # 2025 stays out of the 2002-2024 headline (1.9.1: £250.0bn)
+    assert round(figs["all.headline.real"] / 1e9, 1) == 250.0
 
 
 def test_each_2025_line_names_its_source(figs):

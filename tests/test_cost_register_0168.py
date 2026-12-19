@@ -139,17 +139,17 @@ def test_vendored_register_is_the_register_homes_file():
     assert hashlib.sha256(home.read_bytes()).hexdigest() == pin["pin"]["sha256"]
 
 
-def test_pins_name_the_register_v4_s43_and_the_engine_v4_s48():
-    """1.9.0: the engine pin moves to v4-s48; the shared cost register stays at v4-s43."""
+def test_pins_name_the_register_v4_s43_and_the_engine_v4_s49():
+    """1.9.1: the engine pin moves to v4-s49; the shared cost register stays at v4-s43."""
     pin = R.load_pinned(ROOT)
     assert pin["pin"]["release"] == "v4-s43"
     assert pin["pin"]["sha256"] == "e38ae577d255e3cb6e350d8b4c4483d58c7903766d65ad879c49b7b6c3adf5b8"
     assert pin["product"] == "clock_live"
     import yaml
     mp = yaml.safe_load((ROOT / "reference/model_pin.yaml").read_text())
-    assert mp["engine_version"] == "v4-s48"
-    assert mp["sha256"] == "2aee0d0ef58419bc2dce80bc8447a6df8cf1c595370be09277315e427387471b"
-    assert mp["engine_commit"] == "2e67d29e154ff2b98d60a8451f829758a0713632"
+    assert mp["engine_version"] == "v4-s49"
+    assert mp["sha256"] == "c4acb6e81cc96840403e70e21389c396a39b8171de6248f9bd6330113eb96cc7"
+    assert mp["engine_commit"] == "9dc87627ab5e576e43b0c0139eaed38e46a84dc5"
 
 
 def test_vendored_engine_export_is_the_engine_release_file():

@@ -22,7 +22,7 @@ Version 1.1.0, parts 1 to 4 (aios-harness#222, #223, #224 and #225, Report No. 2
 A `<name>` stands for any of its values:
 
 - `<line>`: `cfd_renewable`, `constraints`, `ro`, `fit`, `sizewell_c` (direct; Sizewell C has 2025 keys only); `ccl`, `capacity_market`, `carbon`, `tnuos`, `bsuos`, `constraint_turnup`, `vat`, `generators_share` (indirect; the last from 1.6.0)
-- `<total>`: `direct`, `indirect`, `all`
+- `<total>`: `direct`, `indirect`, `all`, `cash_and_tax`, `modelled_uplifts`, `measured_ledgers`, `allocated_tax_and_vat`
 - `<year>`: a calendar year (RO and FiT: the obligation year starting April of that year, as 1.0.0 keys them)
 - `<m>`: `real` (£ in 2024 prices, CPIH) or `cash` (£ as paid)
 - `<part>`: `tax_collected`, `rest_in_price`
@@ -598,3 +598,15 @@ Kept so the tags can be read; the method and figures above are the current ones.
 - **1.6.0** (tag `v1.6.0`, never pinned) added the line, but its balancing part was the generators' share of the residual balancing line only, leaving out their share of switch-off payments and turn-up. The line was £4.85bn in 2024 prices (£3.91bn cash), range £4.51bn to £4.99bn; the headline £257.3bn. Key by key against 1.5.0: `docs/1.6.0-against-1.5.0.md`.
 - **1.6.1** (tag `v1.6.1`; the coordinator's ruling of 19 Nov 2026 on 1.6.0's judgement 6, under ADR 0264: a missing expense is added, nothing counted twice) took the generators' share of the whole balancing charge, giving the figures above. Against 1.6.0: `docs/1.6.1-against-1.6.0.md`.
 - **1.6.2** (the independent check of 1.6.1, `/srv/aios/staging/model-paid-1.6.1-check.md`, which passed every figure) changed words only: the key descriptions that still said "residual balancing", the method fields that pointed to the 1.6.0 section, and an unsupported sentence on why DUKES's RO row falls after 2020. No number moved (`tests/test_version_1_6_2.py`; `docs/1.6.2-against-1.6.1.md`).
+
+## Version 1.9.1: consolidated hardening pass (v4-s49 pin, C-1, N-1, M-20, M-7)
+
+- **C-1 (BSUoS 2025 cut-off pin):** `billpaid.account._settled_bsuos_2025` pins strictly to snapshots retrieved at or before `doc["meta"]["generated_at"]`, keeping `results/figures.json` byte-for-byte invariant to later daily Subsidy Clock fetches.
+- **N-1 (Sizewell C 58-day First Charging Year reconciliation):** 2025 provisional `sizewell_c` uses the exact 58-day (4 Nov–31 Dec 2025) statutory allocation (`£198,230,486.10` nominal, matching `model-bill-still-to-come` v1.6.1's `szc.elapsed_2025.nominal`), deflated on calendar 2025 CPIH (`132.9 / 138.0`), so `billpaid` + `billtocome` cover 100.00% of First Charging Year (`£1,443,625,216.26` nominal) with zero gap or overlap.
+- **M-20 (`option.uk_unilateral`):** Gross bill with EU ETS (2005–2020) carbon charges and their 5% domestic VAT excluded, keeping UK ETS and Carbon Price Support (matching Report No. 1's UK-unilateral scope):
+  - `option.uk_unilateral.headline.<m>` (via `option.<option>.headline.<m>`): 2002–2024 UK-unilateral gross total.
+  - `option.uk_unilateral.2025.<m>`: 2025 provisional UK-unilateral gross total (EU ETS ended 2020, so equal to `all.2025.<m>`).
+  - `option.uk_unilateral.less_than_headline.<m>`: 2002–2024 EU ETS carbon charges plus their 5% domestic VAT excluded.
+  - `option.uk_unilateral.words`: plain-language description of the UK-unilateral option.
+- **M-7 (`measured_ledgers` and `allocated_tax_and_vat`):** Splits `cash_and_tax` cleanly into strictly measured external ledgers (`measured_ledgers`: RO, FiT, CfD, Sizewell C, wind constraints, CCL) and allocated tax & VAT (`allocated_tax_and_vat`: collected carbon tax + 5% domestic VAT on recorded cash and tax) via `<total>.<year>.<m>` and `<total>.headline.<m>`, plus:
+  - `measured_ledgers.share_of_all`: `measured_ledgers.headline.real / all.headline.real` (0 to 1).

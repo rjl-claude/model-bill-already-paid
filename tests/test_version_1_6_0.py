@@ -50,6 +50,6 @@ def test_every_moved_total_moves_by_the_line_and_its_vat(v170, old):
             assert v170[f"bridge.no2_money_paid.{y}.{m}"] == v170[f"all.{y}.{m}"] if y < 2025 else True
 
 
-def test_the_version_is_1_9_0():
+def test_the_version_is_1_9_1():
     import tomllib
-    assert tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"] == "1.9.0"
+    assert tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"] == "1.9.1"

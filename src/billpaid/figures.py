@@ -68,7 +68,9 @@ NO_CONFIDENCE = "high"   # 1.0.0 gives no confidence for the direct lines: count
 # Every kind of key, with its meaning: the file's `meta.keys`, and docs/figures.md lists the same.
 # A <name> stands for any of PLACEHOLDERS[name]; each key in the file matches exactly one template.
 PLACEHOLDERS = {
-    "line": "|".join(BASIS), "total": "direct|indirect|all|cash_and_tax|modelled_uplifts", "year": r"\d{4}",
+    "line": "|".join(BASIS),
+    "total": "direct|indirect|all|cash_and_tax|modelled_uplifts|measured_ledgers|allocated_tax_and_vat",
+    "year": r"\d{4}",
     "m": "real|cash",
     "part": "tax_collected|rest_in_price", "grid": "tnuos|bsuos", "side": "raw|alternative",
     "end": "central|low|high", "bound": "low|high", "technology": "[a-z0-9_]+", "tm": "cash|mwh|share",
@@ -88,7 +90,7 @@ PLACEHOLDERS = {
     "obl": "ro|fit",
     "gsopt": "with_offshore_local|with_onshore_tnuos_gen_share",
     "option": ("carbon_tax_only|no_carbon|ccl_above_2001|no_ccl|grid_whole|cm_whole_levy|energy_saving_schemes"
-               "|no_grid_balancing|no_generators_share"),
+               "|no_grid_balancing|no_generators_share|uk_unilateral"),
 }
 MONEY = "real: £ in 2024 prices (CPIH); cash: £ as paid"
 KEYS = {
@@ -191,6 +193,13 @@ KEYS = {
                                                         "of the grid and balancing cost above the gas-led "
                                                         "alternative counted, nor its VAT (TNUoS and BSUoS)"),
     "option.no_grid_balancing.words": "that case in words, to print beside the headline",
+    "option.uk_unilateral.2025.<m>": ("1.9.1 (M-20): 2025 provisional gross bill under UK-unilateral scope "
+                                      "(EU ETS ended 2020, so equal to all.2025)"),
+    "option.uk_unilateral.less_than_headline.<m>": ("1.9.1 (M-20): 2002-2024 EU ETS carbon charges and their 5% "
+                                                    "domestic VAT excluded under UK-unilateral scope"),
+    "option.uk_unilateral.words": "the UK-unilateral counting option in words, matching Report No. 1's scope",
+    "measured_ledgers.share_of_all": ("1.9.1 (M-7): strictly measured external ledgers (RO, FiT, CfD, wind "
+                                      "constraints, CCL) as a share of all.headline.real (0 to 1)"),
     "energy_saving_schemes.<year>.<m>": ("suppliers' energy-saving schemes on electricity bills (EEC to GBIS), "
                                          "Report No. 1's figure gross of the 2001 scheme; not counted (ADR 0233)"),
     "energy_saving_schemes.headline.<m>": "the same, 2002-2024",
@@ -527,24 +536,35 @@ def _calendarise_and_vat(doc: dict, out: dict, root: Path) -> None:
 
 
 def _d5_split(out: dict) -> None:
-    """1.9.0 (Ruling D5, M2A-01): split 2002-2024 and headline into recorded `cash_and_tax` vs
-    `modelled_uplifts`, summing identically to `all` (<£0.001) in every year."""
+    """1.9.0 / 1.9.1 (Ruling D5, M2A-01 & M-7): split 2002-2024 and headline into strictly measured external
+    ledgers (`measured_ledgers`: RO, FiT, CfD, Sizewell C, constraints, CCL), allocated tax & VAT
+    (`allocated_tax_and_vat`: collected carbon tax + 5% domestic VAT on recorded cash/tax), their sum
+    `cash_and_tax`, and `modelled_uplifts`, summing identically to `all` (<£0.001) in every year."""
     rate = out["vat.rate"]
     for y in range(2002, LAST_CLOSED_YEAR + 1):
         d = out[f"vat.domestic_share.{y}"]
         for m in MEASURES:
-            ct_pre_vat = (sum(out.get(f"{k}.{y}.{m}", 0.0)
-                              for k in ("ro", "fit", "cfd_renewable", "sizewell_c", "constraints"))
-                          + out.get(f"carbon.tax_collected.{y}.{m}", 0.0))
+            direct_y = sum(out.get(f"{k}.{y}.{m}", 0.0)
+                           for k in ("ro", "fit", "cfd_renewable", "sizewell_c", "constraints"))
+            ccl_y = out.get(f"ccl.{y}.{m}", 0.0)
+            ctax_y = out.get(f"carbon.tax_collected.{y}.{m}", 0.0)
+            ct_pre_vat = direct_y + ctax_y
             mu_pre_vat = (out.get(f"carbon.rest_in_price.{y}.{m}", 0.0)
                           + sum(out.get(f"{k}.{y}.{m}", 0.0)
                                 for k in ("tnuos", "bsuos", "constraint_turnup", "capacity_market", "generators_share")))
-            ct = ct_pre_vat * (1.0 + rate * d) + out.get(f"ccl.{y}.{m}", 0.0)
+            ml = direct_y + ccl_y
+            atv = ctax_y + rate * d * ct_pre_vat
+            ct = ml + atv
             mu = mu_pre_vat * (1.0 + rate * d)
+            out[f"measured_ledgers.{y}.{m}"] = ml
+            out[f"allocated_tax_and_vat.{y}.{m}"] = atv
             out[f"cash_and_tax.{y}.{m}"] = ct
             out[f"modelled_uplifts.{y}.{m}"] = mu
+            _add(out, f"measured_ledgers.headline.{m}", ml)
+            _add(out, f"allocated_tax_and_vat.headline.{m}", atv)
             _add(out, f"cash_and_tax.headline.{m}", ct)
             _add(out, f"modelled_uplifts.headline.{m}", mu)
+    out["measured_ledgers.share_of_all"] = out["measured_ledgers.headline.real"] / out["all.headline.real"]
 
 
 def build(doc: dict, no1: bridge.No1Release, root: Path | None = None,

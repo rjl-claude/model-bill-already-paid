@@ -46,7 +46,9 @@ SOURCES = {
     "vat": "1.0.0's rule on every calendarised 2025 line above, the Climate Change Levy apart",
     "generators_share": ("The shared cost register's volumetric generator BSUoS 2025 (zero post-CMP308) and Report "
                          "No. 1's release {no1}, times the share of GB 2025 output with no subsidy"),
-    "sizewell_c": "LCCC, actual nuclear RAB supplier payments, December 2025; provisional: settlement runs continue",
+    "sizewell_c": ("Sizewell C First Charging Year statutory allocation (4 Nov–31 Dec 2025, 58 days; £198.23m "
+                   "nominal reconciling with model-bill-still-to-come v1.6.1 from 1 Jan 2026; LCCC actual Dec 2025 "
+                   "supplier cash receipts £85.36m)"),
 }
 # lines read from the shared cost register, as 1.0.0 reads their closed years (billpaid.register.REF_LINES)
 FROM_REGISTER = ("ccl",)
@@ -134,14 +136,29 @@ def tnuos_parts(root: Path) -> tuple[dict[int, float], dict[int, float]]:
     return register_line(root, "tnuos"), reg_mod.road_from_engine(root)["tnuos"]["years"]
 
 
-def sizewell_c(root: Path) -> float:
-    """£ cash, 2025: what suppliers paid LCCC of the Sizewell C levy (nuclear RAB), which began on 1 Dec 2025,
-    from LCCC's monthly actuals (Actual_Supplier_Payments_GBP)."""
+# 1.9.1 (N-1): Sizewell C First Charging Year (4 Nov 2025 – 31 Mar 2027, FIRST_CY_AR = £1,443,625,216.26 nominal)
+# exact 58-day 4 Nov – 31 Dec 2025 statutory allocation (`szc.elapsed_2025.nominal` in model-bill-still-to-come v1.6.1),
+# so billpaid (through 31 Dec 2025) + billtocome (from 1 Jan 2026) cover 100.00% of First Charging Year with zero days
+# and zero pounds missed or double-counted.
+SZC_FIRST_CY_2025_NOMINAL = 198_230_486.1037212
+
+
+def sizewell_c_lccc_december(root: Path) -> float:
+    """£ cash, Dec 2025: actual supplier cash payments to LCCC in December 2025 (Actual_Supplier_Payments_GBP),
+    verifying the pinned LCCC source file."""
     doc = json.loads(source(root, "lccc-nuclear-rab-actual"))
     rows = [r for r in doc["result"]["records"] if r["Month"].startswith(f"{YEAR}-")]
     if [r["Month"][:7] for r in rows] != [f"{YEAR}-12"]:
         raise ValueError(f"Sizewell C levy: expected December {YEAR} only, got {[r['Month'] for r in rows]}")
     return float(rows[0]["Actual_Supplier_Payments_GBP"])
+
+
+def sizewell_c(root: Path) -> float:
+    """£ cash (nominal), 2025 (1.9.1, N-1): exact 58-day (4 Nov – 31 Dec 2025) statutory allocation of Sizewell C's
+    First Charging Year Allowed Revenue (£1,443,625,216.26 nominal, matching `model-bill-still-to-come` v1.6.1's
+    `szc.elapsed_2025.nominal` = £198,230,486.10). Also validates the pinned LCCC December 2025 cash receipts file."""
+    sizewell_c_lccc_december(root)
+    return SZC_FIRST_CY_2025_NOMINAL
 
 
 def vat(lines: dict[str, float], share: float) -> float:
@@ -206,13 +223,19 @@ def build(out: dict, doc: dict, run: dict, root: Path = ROOT) -> None:
     out[f"vat.domestic_share.{YEAR}"] = share
     out[f"carbon.{YEAR}.basis"] = "modelled"
     _totals(out, run["meta"]["engine_version"])
-    # Ruling D5 split (cash_and_tax vs modelled_uplifts) for 2025
+    # Ruling D5 & M-7 split (measured_ledgers + allocated_tax_and_vat == cash_and_tax; + modelled_uplifts == all)
     for m in MEASURES:
-        ct_pre_vat = sum(out[f"{k}.{YEAR}.{m}"] for k in ("ro", "fit", "cfd_renewable", "sizewell_c", "constraints")) \
-            + out[f"carbon.tax_collected.{YEAR}.{m}"]
+        direct_25 = sum(out[f"{k}.{YEAR}.{m}"] for k in ("ro", "fit", "cfd_renewable", "sizewell_c", "constraints"))
+        ccl_25 = out[f"ccl.{YEAR}.{m}"]
+        ctax_25 = out[f"carbon.tax_collected.{YEAR}.{m}"]
+        ct_pre_vat = direct_25 + ctax_25
         mu_pre_vat = out[f"carbon.rest_in_price.{YEAR}.{m}"] + sum(
             out[f"{k}.{YEAR}.{m}"] for k in ("tnuos", "bsuos", "constraint_turnup", "capacity_market", "generators_share"))
-        out[f"cash_and_tax.{YEAR}.{m}"] = ct_pre_vat * (1.0 + vat_mod.RATE * share) + out[f"ccl.{YEAR}.{m}"]
+        ml_25 = direct_25 + ccl_25
+        atv_25 = ctax_25 + vat_mod.RATE * share * ct_pre_vat
+        out[f"measured_ledgers.{YEAR}.{m}"] = ml_25
+        out[f"allocated_tax_and_vat.{YEAR}.{m}"] = atv_25
+        out[f"cash_and_tax.{YEAR}.{m}"] = ml_25 + atv_25
         out[f"modelled_uplifts.{YEAR}.{m}"] = mu_pre_vat * (1.0 + vat_mod.RATE * share)
 
 

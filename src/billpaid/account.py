@@ -93,14 +93,24 @@ def regrid(doc: dict, root: Path) -> dict:
     return doc
 
 
-def _settled_bsuos_2025(root: Path) -> float | None:
-    """Settled 365-day calendar 2025 gross BSUoS (£ cash) from the local snapshot store, if present."""
-    from billpaid.store import SnapshotStore
+def _settled_bsuos_2025(root: Path, cutoff: str | None = None) -> float | None:
+    """Settled 365-day calendar 2025 gross BSUoS (£ cash) from the local snapshot store, pinned strictly to
+    snapshots retrieved at or before `cutoff` (the document's `meta.generated_at`, matching
+    `elexon_record._cutoff`). Prevents later daily Subsidy Clock fetches from changing frozen `figures.json`
+    reproducibility (1.9.1, C-1)."""
     bs_dir = root / "data" / "raw" / "bsuos" / "daily"
-    if not bs_dir.exists():
+    if not bs_dir.is_dir():
         return None
-    df = SnapshotStore(root / "data").read_all_partitions("bsuos", "daily")
-    if df is None or not df.height:
+    frames = []
+    for pdir in sorted(p for p in bs_dir.iterdir() if p.is_dir()):
+        versions = sorted(v for v in pdir.iterdir()
+                          if (v / "manifest.json").is_file() and (cutoff is None or v.name <= cutoff))
+        if versions:
+            frames.append(pl.read_parquet(versions[-1] / "data.parquet"))
+    if not frames:
+        return None
+    df = pl.concat(frames)
+    if not df.height:
         return None
     y25 = df.filter(pl.col("date").dt.year() == LAST_CLOSED_YEAR + 1).group_by("date").agg(pl.col("cost_gbp").sum())
     if y25.height != 365:
@@ -109,9 +119,10 @@ def _settled_bsuos_2025(root: Path) -> float | None:
 
 
 def rebalance(doc: dict, root: Path) -> dict:
-    """1.9.0: put the BSUoS line's alternative (GO4) on the pinned run file (v4-s48) for every year the run file
-    covers (2002-2025), and reconcile 2025 raw BSUoS to NESO's settled 365-day 2025 data in the store so clock.json
-    and figures.json agree to the penny. Keeps constraints + constraint_turnup + bsuos == raw - GO4."""
+    """1.9.0 / 1.9.1 (C-1): put the BSUoS line's alternative (GO4) on the pinned run file for every year the run
+    file covers (2002-2025), and reconcile 2025 raw BSUoS to NESO's settled 365-day 2025 snapshot pinned strictly to
+    the document's `meta.generated_at` cut-off so `figures.json` is byte-for-byte invariant to later daily fetches.
+    Keeps constraints + constraint_turnup + bsuos == raw - GO4."""
     doc = copy.deepcopy(doc)
     bs = _line(doc, "bsuos")
     road = register_mod.road_from_engine(root)["bsuos"]["years"]
@@ -119,7 +130,9 @@ def rebalance(doc: dict, root: Path) -> dict:
     raw_map = {r["year"]: r for r in bs["extras"]["raw_annual"]}
     deflators = pl.DataFrame(doc["deflators"]["rows"],
                              schema={k: getattr(pl, v) for k, v in doc["deflators"]["schema"].items()}, orient="row")
-    settled_25 = _settled_bsuos_2025(root)
+    gen_at = doc.get("meta", {}).get("generated_at")
+    cutoff = elexon_record._cutoff(doc) if gen_at else None
+    settled_25 = _settled_bsuos_2025(root, cutoff=cutoff) if cutoff else None
     moved = 0.0
     for r in bs["annual"]["rows"]:
         y = r["year"]

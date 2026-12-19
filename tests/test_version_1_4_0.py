@@ -29,11 +29,11 @@ def test_12e_the_headline_without_grid_and_balancing_and_their_vat(figs):
     (the TNUoS and BSUoS lines, £14.6bn and £2.0bn in the ruling), and the VAT on them taken out with them.
     By hand from 1.3.1's keys: £16.52bn of lines and £0.31bn of VAT, so £235.6bn in 2024 prices, £16.8bn less;
     in cash £13.68bn and £0.25bn, so £190.9bn, £13.9bn less."""
-    # 1.9.0: calendarised RO/FiT + bsuos_only generators_share + (1 - g) balancing split
+    # 1.9.1: v4-s49 GO4 + calendarised RO/FiT + bsuos_only generators_share + (1 - g) balancing split
     assert round(figs["option.no_grid_balancing.headline.real"] / 1e9, 1) == 230.9
-    assert round(figs["option.no_grid_balancing.less_than_headline.real"] / 1e9, 1) == 19.2
+    assert round(figs["option.no_grid_balancing.less_than_headline.real"] / 1e9, 1) == 19.1
     assert round(figs["option.no_grid_balancing.headline.cash"] / 1e9, 1) == 186.5
-    assert round(figs["option.no_grid_balancing.less_than_headline.cash"] / 1e9, 1) == 15.9
+    assert round(figs["option.no_grid_balancing.less_than_headline.cash"] / 1e9, 1) == 15.8
     for m in ("real", "cash"):
         assert _close(figs[f"option.no_grid_balancing.headline.{m}"]
                       + figs[f"option.no_grid_balancing.less_than_headline.{m}"], figs[f"all.headline.{m}"])
@@ -134,9 +134,9 @@ def test_13b_the_headline_at_the_bracket_carries_vat_with_carbon(figs):
         for m in ("real", "cash"):
             assert _close(figs[f"carbon.pass_through.headline.{bound}.{m}"],
                           figs[f"all.headline.{m}"] + figs[f"carbon.pass_through.swing.{bound}.{m}"])
-    # 1.9.0: headline £250.08bn + pass-through swings (-£24.21bn, +£14.81bn) -> £225.86bn to £264.88bn
-    assert round(figs["carbon.pass_through.headline.low.real"] / 1e9, 2) == 225.86
-    assert round(figs["carbon.pass_through.headline.high.real"] / 1e9, 2) == 264.88
+    # 1.9.1: headline £249.97bn + pass-through swings (-£24.21bn, +£14.81bn) -> £225.76bn to £264.78bn
+    assert round(figs["carbon.pass_through.headline.low.real"] / 1e9, 2) == 225.76
+    assert round(figs["carbon.pass_through.headline.high.real"] / 1e9, 2) == 264.78
 
 
 def test_13b_pass_through_joins_the_headline_range_and_sets_both_ends(figs):
@@ -147,8 +147,8 @@ def test_13b_pass_through_joins_the_headline_range_and_sets_both_ends(figs):
     for bound in ("low", "high"):
         for m in ("real", "cash"):
             assert _close(figs[f"range.{bound}.headline.{m}"], figs[f"carbon.pass_through.headline.{bound}.{m}"])
-    assert round(figs["range.low.headline.real"] / 1e9, 1) == 225.9
-    assert round(figs["range.high.headline.real"] / 1e9, 1) == 264.9
+    assert round(figs["range.low.headline.real"] / 1e9, 1) == 225.8
+    assert round(figs["range.high.headline.real"] / 1e9, 1) == 264.8
 
 
 def test_13b_words_name_the_sources_and_the_judgement(figs):
@@ -195,10 +195,10 @@ def test_no_1_3_1_key_moves_but_the_headline_range_and_none_is_dropped():
     assert round(whole["range.high.headline.real"] / 1e9, 1) == 257.8
 
 
-def test_the_model_is_version_1_9_0_and_its_figures_file_says_so():
-    assert results.model_version() == "1.9.0"
+def test_the_model_is_version_1_9_1_and_its_figures_file_says_so():
+    assert results.model_version() == "1.9.1"
     doc = figures.document(figures.frozen_results(ROOT), bridge.no1_release(ROOT))
-    assert doc["meta"]["version"] == "1.9.0"
+    assert doc["meta"]["version"] == "1.9.1"
     assert doc["meta"]["built_from"]["version"] == "1.0.0"
 
 
@@ -210,7 +210,7 @@ def test_the_committed_figures_file_is_the_one_the_model_builds(tmp_path):
     committed = ROOT / "results" / "figures.json"
     assert committed.read_bytes() == out.read_bytes()
     assert (ROOT / "results" / "figures.json.sha256").read_text() == f"{fp}  figures.json\n"
-    assert json.loads(committed.read_text())["meta"]["version"] == "1.9.0"
+    assert json.loads(committed.read_text())["meta"]["version"] == "1.9.1"
 
 
 def test_1_7_0_moved_no_figure_of_the_paper_s_and_1_8_0_only_what_it_names():

@@ -89,7 +89,7 @@ LABELS = {
     "vat": "VAT: No. 1 charges it on households' share of the extra cost, No. 2 on the money paid",
     "generators_share": ("Generators' balancing charges: No. 1 counts all net zero added, No. 2 only what "
                          "unsubsidised stations pay"),
-    "sizewell_c": "Sizewell C nuclear levy: in No. 2 from December 2025, not in No. 1",
+    "sizewell_c": "Sizewell C nuclear levy: in No. 2 from 4 Nov 2025 (58-day First Charging Year allocation), not in No. 1",
     "energy_saving_schemes": "Suppliers' energy-saving schemes on electricity bills: in No. 1 only",
     "power_before_carbon": ("Power itself, before carbon and generators' balancing charges: the actual cost less "
                             "the gas-led alternative's"),

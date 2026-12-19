@@ -325,6 +325,28 @@ def options(out: dict, root: Path, run: dict) -> None:
     # households pay the schemes' whole cost (obligations on domestic supply), so VAT is on the whole
     _option(out, "energy_saving_schemes",
             lambda y, m: out[f"energy_saving_schemes.{y}.{m}"] * (1 + out["vat.rate"]))
+    # 1.9.1 (M-20): UK-unilateral gross bill (EU ETS 2005-2020 and its VAT excluded; UK ETS + CPS kept),
+    # matching Report No. 1's UK-unilateral policy scope.
+    nz1c_bd = run.get("pre_crisis_v48", {}).get("nz1c_breakdown", {}).get("years", {})
+    eu_ets_cash = {y: float(nz1c_bd[str(y)]["eu_ets_gbp_m_nominal"]) * 1e6
+                   for y in range(2002, LAST_CLOSED_YEAR + 2) if str(y) in nz1c_bd}
+    eu_ets_real = {
+        y: eu_ets_cash[y] * (
+            out[f"deflator.{y}.to_2024"] if y <= LAST_CLOSED_YEAR
+            else (out[f"carbon.{y}.real"] / out[f"carbon.{y}.cash"] if out.get(f"carbon.{y}.cash") else 1.0)
+        )
+        for y in eu_ets_cash
+    }
+    eu_ets = {"cash": eu_ets_cash, "real": eu_ets_real}
+    _option(out, "uk_unilateral", lambda y, m: -v(y, eu_ets[m].get(y, 0.0)))
+    for m in ("real", "cash"):
+        out[f"option.uk_unilateral.less_than_headline.{m}"] = (
+            out[f"all.headline.{m}"] - out[f"option.uk_unilateral.headline.{m}"])
+        out[f"option.uk_unilateral.{LAST_CLOSED_YEAR + 1}.{m}"] = (
+            out[f"all.{LAST_CLOSED_YEAR + 1}.{m}"] - v(LAST_CLOSED_YEAR + 1, eu_ets[m].get(LAST_CLOSED_YEAR + 1, 0.0)))
+    out["option.uk_unilateral.words"] = (
+        "The headline with EU ETS (2005-2020) carbon charges and their VAT excluded, keeping UK ETS and "
+        "Carbon Price Support (matching Report No. 1's UK-unilateral scope)")
 
 
 def cfd_payments(doc: dict, root: Path):

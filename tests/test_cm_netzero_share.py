@@ -106,7 +106,7 @@ def test_reference_file_shares_match_the_engine_and_2025_carries():
     # v4-s48 Clock export: netzero 3,164,438.19 over CM paid 1,431,463,285.03 (register CM_PAID 2025;
     # kept coal now in notional CM when GO1 pays £0 fixed cost, M1-06)
     assert y25["share"] == pytest.approx(3.16443819 / 1431.46328503, rel=1e-6)
-    assert cm["provenance"]["engine"] == "gas-counterfactual v4-s48"   # 1.9.0
+    assert cm["provenance"]["engine"] == "gas-counterfactual v4-s49"   # 1.9.1
     for y, r in cm["years"].items():
         assert 0.0 <= r["share_low"] <= r["share"] <= r["share_high"] == pytest.approx(1.0), y
     assert all(cm["years"][y]["share"] < 0.5 for y in range(2017, 2026))

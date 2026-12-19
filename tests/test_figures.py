@@ -147,10 +147,10 @@ def test_the_headlines_are_2002_to_2024_each_line_and_together(frozen, figs):
 
 
 def test_the_2024_price_headline_is_the_worked_figure(figs):
-    # 1.9.0 (v4-s48, calendarised RO/FiT, bsuos_only generators_share, demand-side balancing split):
+    # 1.9.1 (v4-s49, calendarised RO/FiT, bsuos_only generators_share, demand-side balancing split):
     assert round(figs["direct.headline.real"] / 1e9, 1) == 122.7
-    assert round(figs["indirect.headline.real"] / 1e9, 1) == 127.3
-    assert round(figs["all.headline.real"] / 1e9, 1) == 250.1
+    assert round(figs["indirect.headline.real"] / 1e9, 1) == 127.2
+    assert round(figs["all.headline.real"] / 1e9, 1) == 250.0
 
 
 def _cpih(doc):

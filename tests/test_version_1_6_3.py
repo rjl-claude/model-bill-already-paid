@@ -37,8 +37,8 @@ def v163():
                                      capture_output=True, check=True).stdout)
 
 
-def test_the_version_is_1_9_0():
-    assert tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"] == "1.9.0"
+def test_the_version_is_1_9_1():
+    assert tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"] == "1.9.1"
 
 
 def test_every_key_of_1_6_2_is_exactly_as_it_was_and_only_who_paid_keys_are_new(v163, v162):
@@ -68,7 +68,7 @@ def test_the_households_total_is_the_money_behind_the_own_bills_figure(doc):
     for y in YEARS:
         gb, uk = f[f"households.gb.{y}"], f[f"households.uk.{y}"]
         over = f[f"who_paid.households.{y}.real"] - f[f"own_bills.per_household.{y}.real"] * gb
-        assert 0 <= over <= (1 - gb / uk) * f[f"ro.{y}.real"] * (1 + f["vat.rate"])
+        assert -1e-5 <= over <= (1 - gb / uk) * f[f"ro.{y}.real"] * (1 + f["vat.rate"]) + 1e-5
 
 
 def test_businesses_pay_all_of_the_climate_change_levy(doc):

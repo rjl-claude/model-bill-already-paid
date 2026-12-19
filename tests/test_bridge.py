@@ -60,10 +60,10 @@ def test_the_steps_add_up_exactly_every_year_and_in_the_headline(figs):
 def test_the_headline_ends_are_the_two_reports_own_headlines(figs):
     for m in ("cash", "real"):
         assert figs[f"bridge.no2_money_paid.headline.{m}"] == pytest.approx(figs[f"all.headline.{m}"], abs=0.001)
-    # No. 1 v4-s48 2002-2024 headline (2024 CPIH £): £112.543690bn
-    assert figs["bridge.no1_extra_cost.headline.real"] == pytest.approx(112.543690e9, rel=1e-5)
-    assert round(figs["bridge.no1_extra_cost.headline.real"] / 1e9, 1) == 112.5
-    assert round(figs["bridge.no2_money_paid.headline.real"] / 1e9, 1) == 250.1
+    # No. 1 v4-s49 2002-2024 headline (2024 CPIH £): £110.045438bn
+    assert figs["bridge.no1_extra_cost.headline.real"] == pytest.approx(110.045438e9, rel=1e-5)
+    assert round(figs["bridge.no1_extra_cost.headline.real"] / 1e9, 1) == 110.0
+    assert round(figs["bridge.no2_money_paid.headline.real"] / 1e9, 1) == 250.0
 
 
 def test_the_lines_both_reports_count_alike_are_steps_of_nothing(figs):
@@ -109,19 +109,19 @@ def test_each_step_has_a_plain_label_and_says_which_report_it_comes_from(figs):
         assert figs[f"bridge.{step}.kind"] == "counted_differently"
     for step in ("energy_saving_schemes", "power_before_carbon"):
         assert figs[f"bridge.{step}.kind"] == "no1_only"
-    assert figs["bridge.no1.version"] == "v4-s48"
+    assert figs["bridge.no1.version"] == "v4-s49"
     assert figs["bridge.no1.sha256"] == NO1_RUN_SHA256
 
 
-NO1_RUN_SHA256 = "f0fb0d9c77748c037a7c8dcb7fb9d6352fbd80ac157dfc3e1ab504854dc944c2"   # No. 1's v4-s48 run file
+NO1_RUN_SHA256 = "1a97654c08fb523084f5c9cde619308646e8be38a4e9f9bd872dc8dd66668d9f"   # No. 1's v4-s49 run file
 
 
 def test_no1s_release_is_refused_if_it_is_not_the_pinned_file(tmp_path):
     import hashlib, shutil
-    assert hashlib.sha256((ROOT / "reference/engine/v4-s48-run.json").read_bytes()).hexdigest() == NO1_RUN_SHA256
+    assert hashlib.sha256((ROOT / "reference/engine/v4-s49-run.json").read_bytes()).hexdigest() == NO1_RUN_SHA256
     (tmp_path / "reference/engine").mkdir(parents=True)
     shutil.copy(ROOT / "reference/model_pin.yaml", tmp_path / "reference/model_pin.yaml")
-    (tmp_path / "reference/engine/v4-s48-run.json").write_text('{"gap": {}}')
+    (tmp_path / "reference/engine/v4-s49-run.json").write_text('{"gap": {}}')
     with pytest.raises(ValueError, match="not the pinned"):
         bridge.no1_release(tmp_path)
 
@@ -132,7 +132,7 @@ def test_the_figures_file_names_the_no1_release_it_read(tmp_path):
     out = tmp_path / "figures.json"
     assert main(["figures", "--out", str(out)]) == 0
     doc = json.loads(out.read_text())
-    assert doc["meta"]["no1"] == {"model": "model-gas-counterfactual", "version": "v4-s48",
-                                  "file": "reference/engine/v4-s48-run.json", "sha256": NO1_RUN_SHA256}
+    assert doc["meta"]["no1"] == {"model": "model-gas-counterfactual", "version": "v4-s49",
+                                  "file": "reference/engine/v4-s49-run.json", "sha256": NO1_RUN_SHA256}
     gap24 = bridge.no1_release(ROOT).run["gap"]["2024"]["national_gbp_m_nominal"] * 1e6
     assert doc["figures"]["bridge.no1_extra_cost.2024.cash"] == pytest.approx(gap24, abs=1e-3)
