@@ -1,0 +1,10 @@
+{
+  "scheme": "cfd",
+  "table": "generation",
+  "partition": "full",
+  "source_url": "https://dp.lowcarboncontracts.uk/dataset/actual-cfd-generation-and-avoided-ghg-emissions",
+  "source_date": null,
+  "retrieved_at": "2026-12-22T12:55:08.644864+00:00",
+  "row_count": 124414,
+  "sha256": "4b2aaa7d9832bb8edf75c85e3a10d171c3eee1aa5bc206282959c3c689313d6d"
+}
