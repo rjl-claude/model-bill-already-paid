@@ -3,8 +3,8 @@
   "model": "model-bill-already-paid",
   "version": "1.9.1",
   "format": 1,
-  "commit": "7260baeb6643c41f9a9e38a5248f9714a96e3558",
-  "generated_at": "2026-12-27T12:07:26.402477+00:00"
+  "commit": "f3e46e3d20c63873d9b57a3b713a8c445930a1f8",
+  "generated_at": "2026-12-28T14:51:51.852349+00:00"
  },
  "model": {
   "elexon_first_year": 2024,
@@ -170,22 +170,22 @@
       {
        "technology": "Offshore Wind",
        "cost": 10304283310.329983,
-       "generation_mwh": 145286233.7309993
+       "generation_mwh": 145286233.73099917
       },
       {
        "technology": "Biomass Conversion",
        "cost": 3076518762.3100004,
-       "generation_mwh": 55970593.654
+       "generation_mwh": 55970593.653999984
       },
       {
        "technology": "Dedicated Biomass",
-       "cost": 339108140.3199998,
-       "generation_mwh": 3865363.4379999987
+       "cost": 339108140.31999993,
+       "generation_mwh": 3865363.438000001
       },
       {
        "technology": "Onshore Wind",
-       "cost": 209040243.06000054,
-       "generation_mwh": 11802314.46
+       "cost": 209040243.0600005,
+       "generation_mwh": 11802314.460000014
       },
       {
        "technology": "Advanced Conversion Technology",
@@ -195,12 +195,12 @@
       {
        "technology": "Energy from Waste",
        "cost": -9153169.290000014,
-       "generation_mwh": 788981.8340000001
+       "generation_mwh": 788981.8340000003
       },
       {
        "technology": "Solar PV",
-       "cost": -33941855.19000009,
-       "generation_mwh": 1686531.8420000048
+       "cost": -33941855.19000014,
+       "generation_mwh": 1686531.8420000053
       }
      ],
      "by_recipient": [
@@ -212,12 +212,12 @@
       {
        "unit_name": "Walney Extension Offshore Wind Farm Phase 1",
        "technology": "Offshore Wind",
-       "cost": 1187330822.2700002
+       "cost": 1187330822.27
       },
       {
        "unit_name": "Walney Extension Offshore Wind Farm Phase 2",
        "technology": "Offshore Wind",
-       "cost": 1177157421.1400003
+       "cost": 1177157421.1400006
       },
       {
        "unit_name": "Hornsea Offshore Wind Farm Phase 1",
@@ -227,92 +227,92 @@
       {
        "unit_name": "Lynemouth Power Station",
        "technology": "Biomass Conversion",
-       "cost": 1016576418.89
+       "cost": 1016576418.8900003
       },
       {
        "unit_name": "Burbo Bank Extension Offshore Wind Farm",
        "technology": "Offshore Wind",
-       "cost": 914220660.9500006
+       "cost": 914220660.9500008
       },
       {
        "unit_name": "Hornsea Offshore Wind Farm Phase 2",
        "technology": "Offshore Wind",
-       "cost": 888525464.1800007
+       "cost": 888525464.1799998
       },
       {
        "unit_name": "Dudgeon Phase 2",
        "technology": "Offshore Wind",
-       "cost": 831611014.9399993
+       "cost": 831611014.9399996
       },
       {
        "unit_name": "Beatrice Offshore Wind Farm Limited (Phase 2)",
        "technology": "Offshore Wind",
-       "cost": 805458332.4000001
+       "cost": 805458332.3999999
       },
       {
        "unit_name": "Hornsea Offshore Wind Farm Phase 3",
        "technology": "Offshore Wind",
-       "cost": 676508385.4100001
+       "cost": 676508385.4100006
       },
       {
        "unit_name": "Beatrice Offshore Wind Farm Limited (Phase 1)",
        "technology": "Offshore Wind",
-       "cost": 650012394.42
+       "cost": 650012394.4200001
       },
       {
        "unit_name": "EA 1, Phase 2",
        "technology": "Offshore Wind",
-       "cost": 437684125.3999999
+       "cost": 437684125.39999974
       },
       {
        "unit_name": "Dudgeon Phase 3",
        "technology": "Offshore Wind",
-       "cost": 403482817.66999984
+       "cost": 403482817.6699997
       },
       {
        "unit_name": "Dudgeon Phase 1",
        "technology": "Offshore Wind",
-       "cost": 371053135.7600001
+       "cost": 371053135.76
       },
       {
        "unit_name": "EA 1, Phase 3",
        "technology": "Offshore Wind",
-       "cost": 367967337.9100001
+       "cost": 367967337.90999997
       },
       {
        "unit_name": "Teesside Renewable Energy Project",
        "technology": "Dedicated Biomass",
-       "cost": 339108140.31999993
+       "cost": 339108140.3199998
       },
       {
        "unit_name": "EA 1, Phase 1",
        "technology": "Offshore Wind",
-       "cost": 301961307.97
+       "cost": 301961307.9699999
       },
       {
        "unit_name": "Neart na Gaoithe",
        "technology": "Offshore Wind",
-       "cost": 200683704.24000007
+       "cost": 200683704.23999995
       },
       {
        "unit_name": "Triton Knoll Offshore Wind Farm Phase 3",
        "technology": "Offshore Wind",
-       "cost": 115458125.0
+       "cost": 115458124.99999994
       },
       {
        "unit_name": "Dorenell Wind Farm",
        "technology": "Onshore Wind",
-       "cost": 62649763.560000055
+       "cost": 62649763.56000006
       },
       {
        "unit_name": "Kype Muir Wind Farm",
        "technology": "Onshore Wind",
-       "cost": 34036125.47999996
+       "cost": 34036125.479999945
       },
       {
        "unit_name": "Clocaenog Forest Wind Farm",
        "technology": "Onshore Wind",
-       "cost": 29139621.739999995
+       "cost": 29139621.739999983
       },
       {
        "unit_name": "Middle Muir Wind Farm",
@@ -322,12 +322,12 @@
       {
        "unit_name": "Bad A Cheo Wind Farm",
        "technology": "Onshore Wind",
-       "cost": 13483730.78
+       "cost": 13483730.780000014
       },
       {
        "unit_name": "Brenig Wind Farm",
        "technology": "Onshore Wind",
-       "cost": 13422119.98
+       "cost": 13422119.98000001
       }
      ],
      "by_station": [
@@ -778,7 +778,7 @@
         {
          "q": "2021-Q4",
          "payment_gbp": -28141815.57,
-         "generation_mwh": 1573826.314
+         "generation_mwh": 1573826.3139999998
         },
         {
          "q": "2022-Q1",
@@ -812,8 +812,8 @@
         },
         {
          "q": "2023-Q3",
-         "payment_gbp": 106650535.90000004,
-         "generation_mwh": 932998.7429999998
+         "payment_gbp": 106650535.90000005,
+         "generation_mwh": 932998.7429999992
         },
         {
          "q": "2023-Q4",
@@ -848,7 +848,7 @@
         {
          "q": "2025-Q2",
          "payment_gbp": 125984362.49999991,
-         "generation_mwh": 943827.5419999999
+         "generation_mwh": 943827.542
         },
         {
          "q": "2025-Q3",
@@ -3156,33 +3156,33 @@
        "quarters": [
         {
          "q": "2017-Q2",
-         "payment_gbp": 7704868.869999999,
-         "generation_mwh": 62562.64299999998
+         "payment_gbp": 7704868.87,
+         "generation_mwh": 62562.643
         },
         {
          "q": "2017-Q3",
-         "payment_gbp": 20342444.53000001,
-         "generation_mwh": 169953.18800000002
+         "payment_gbp": 20342444.53,
+         "generation_mwh": 169953.188
         },
         {
          "q": "2017-Q4",
-         "payment_gbp": 64136882.739999995,
-         "generation_mwh": 571196.1799999996
+         "payment_gbp": 64136882.74,
+         "generation_mwh": 571196.18
         },
         {
          "q": "2018-Q1",
          "payment_gbp": 55951929.39,
-         "generation_mwh": 511362.5320000002
+         "generation_mwh": 511362.532
         },
         {
          "q": "2018-Q2",
-         "payment_gbp": 35628024.37999999,
-         "generation_mwh": 307587.28300000005
+         "payment_gbp": 35628024.38,
+         "generation_mwh": 307587.283
         },
         {
          "q": "2018-Q3",
-         "payment_gbp": 30450729.38000001,
-         "generation_mwh": 286733.74199999997
+         "payment_gbp": 30450729.38,
+         "generation_mwh": 286733.742
         },
         {
          "q": "2018-Q4",
@@ -3191,162 +3191,162 @@
         },
         {
          "q": "2019-Q1",
-         "payment_gbp": 50754510.92999999,
-         "generation_mwh": 435685.67899999995
+         "payment_gbp": 50754510.93,
+         "generation_mwh": 435685.679
         },
         {
          "q": "2019-Q2",
-         "payment_gbp": 38722317.480000004,
-         "generation_mwh": 298854.2109999998
+         "payment_gbp": 38722317.48,
+         "generation_mwh": 298854.211
         },
         {
          "q": "2019-Q3",
-         "payment_gbp": 46082620.65999998,
+         "payment_gbp": 46082620.66,
          "generation_mwh": 344307.851
         },
         {
          "q": "2019-Q4",
          "payment_gbp": 66573126.839999996,
-         "generation_mwh": 507971.5449999999
+         "generation_mwh": 507971.545
         },
         {
          "q": "2020-Q1",
-         "payment_gbp": 83270559.79999995,
-         "generation_mwh": 600215.8300000005
+         "payment_gbp": 83270559.8,
+         "generation_mwh": 600215.83
         },
         {
          "q": "2020-Q2",
          "payment_gbp": 46576705.07,
-         "generation_mwh": 304077.95399999997
+         "generation_mwh": 304077.954
         },
         {
          "q": "2020-Q3",
-         "payment_gbp": 45565732.69999998,
+         "payment_gbp": 45565732.7,
          "generation_mwh": 326316.635
         },
         {
          "q": "2020-Q4",
-         "payment_gbp": 66250543.59999999,
-         "generation_mwh": 509470.0029999999
+         "payment_gbp": 66250543.6,
+         "generation_mwh": 509470.003
         },
         {
          "q": "2021-Q1",
-         "payment_gbp": 54984498.28999997,
+         "payment_gbp": 54984498.29,
          "generation_mwh": 474567.244
         },
         {
          "q": "2021-Q2",
-         "payment_gbp": 29304842.06000001,
-         "generation_mwh": 268131.79099999997
+         "payment_gbp": 29304842.06,
+         "generation_mwh": 268131.791
         },
         {
          "q": "2021-Q3",
-         "payment_gbp": 14914621.899999997,
-         "generation_mwh": 271460.32300000003
+         "payment_gbp": 14914621.9,
+         "generation_mwh": 271460.323
         },
         {
          "q": "2021-Q4",
-         "payment_gbp": -3350208.9399999985,
-         "generation_mwh": 520670.17099999974
+         "payment_gbp": -3350208.94,
+         "generation_mwh": 520670.171
         },
         {
          "q": "2022-Q1",
-         "payment_gbp": -5600992.460000001,
-         "generation_mwh": 505952.84200000006
+         "payment_gbp": -5600992.46,
+         "generation_mwh": 505952.842
         },
         {
          "q": "2022-Q2",
-         "payment_gbp": 12836153.200000007,
-         "generation_mwh": 297223.32900000014
+         "payment_gbp": 12836153.2,
+         "generation_mwh": 297223.329
         },
         {
          "q": "2022-Q3",
-         "payment_gbp": -21143416.469999976,
-         "generation_mwh": 233385.27000000022
+         "payment_gbp": -21143416.47,
+         "generation_mwh": 233385.27
         },
         {
          "q": "2022-Q4",
-         "payment_gbp": 24915755.949999996,
-         "generation_mwh": 503846.6729999999
+         "payment_gbp": 24915755.95,
+         "generation_mwh": 503846.673
         },
         {
          "q": "2023-Q1",
-         "payment_gbp": 33652692.89000001,
-         "generation_mwh": 490920.24000000017
+         "payment_gbp": 33652692.89,
+         "generation_mwh": 490920.24
         },
         {
          "q": "2023-Q2",
-         "payment_gbp": 31763696.67000002,
-         "generation_mwh": 283784.10500000004
+         "payment_gbp": 31763696.67,
+         "generation_mwh": 283784.105
         },
         {
          "q": "2023-Q3",
-         "payment_gbp": 37256795.150000006,
-         "generation_mwh": 282488.5800000001
+         "payment_gbp": 37256795.15,
+         "generation_mwh": 282488.58
         },
         {
          "q": "2023-Q4",
-         "payment_gbp": 65987074.87000003,
-         "generation_mwh": 518825.1759999999
+         "payment_gbp": 65987074.87,
+         "generation_mwh": 518825.176
         },
         {
          "q": "2024-Q1",
-         "payment_gbp": 73831853.05999997,
-         "generation_mwh": 534942.2529999999
+         "payment_gbp": 73831853.06,
+         "generation_mwh": 534942.253
         },
         {
          "q": "2024-Q2",
-         "payment_gbp": 53121453.19000002,
-         "generation_mwh": 348765.7130000002
+         "payment_gbp": 53121453.19,
+         "generation_mwh": 348765.713
         },
         {
          "q": "2024-Q3",
-         "payment_gbp": 47047682.50999999,
-         "generation_mwh": 318545.8800000001
+         "payment_gbp": 47047682.51,
+         "generation_mwh": 318545.88
         },
         {
          "q": "2024-Q4",
          "payment_gbp": 59562967.33,
-         "generation_mwh": 464374.97700000013
+         "generation_mwh": 464374.977
         },
         {
          "q": "2025-Q1",
-         "payment_gbp": 46066024.32999998,
-         "generation_mwh": 410052.27899999975
+         "payment_gbp": 46066024.33,
+         "generation_mwh": 410052.279
         },
         {
          "q": "2025-Q2",
-         "payment_gbp": 48118173.579999976,
-         "generation_mwh": 316482.45499999967
+         "payment_gbp": 48118173.58,
+         "generation_mwh": 316482.455
         },
         {
          "q": "2025-Q3",
          "payment_gbp": 49184661.79,
-         "generation_mwh": 320633.68200000015
+         "generation_mwh": 320633.682
         },
         {
          "q": "2025-Q4",
-         "payment_gbp": 81505978.69000003,
-         "generation_mwh": 557583.4709999998
+         "payment_gbp": 81505978.69,
+         "generation_mwh": 557583.471
         },
         {
          "q": "2026-Q1",
          "payment_gbp": 67446390.82,
-         "generation_mwh": 505611.73800000007
+         "generation_mwh": 505611.738
         },
         {
          "q": "2026-Q2",
-         "payment_gbp": 47511303.65000002,
-         "generation_mwh": 352449.44600000023
+         "payment_gbp": 47511303.65,
+         "generation_mwh": 352449.446
         },
         {
          "q": "2026-Q3",
-         "payment_gbp": 31890052.10000002,
-         "generation_mwh": 291175.47300000006
+         "payment_gbp": 31890052.1,
+         "generation_mwh": 291175.473
         },
         {
          "q": "2026-Q4",
-         "payment_gbp": 17341467.16999999,
+         "payment_gbp": 17341467.17,
          "generation_mwh": 282605.392
         }
        ],
@@ -4471,7 +4471,7 @@
         },
         {
          "q": "2025-Q2",
-         "payment_gbp": 69122028.52000001,
+         "payment_gbp": 69122028.52,
          "generation_mwh": 655558.183
         },
         {
@@ -12435,7 +12435,7 @@
         },
         {
          "q": "2021-Q1",
-         "payment_gbp": 849481.1500000001,
+         "payment_gbp": 849481.15,
          "generation_mwh": 22064.18
         },
         {
@@ -12475,7 +12475,7 @@
         },
         {
          "q": "2023-Q1",
-         "payment_gbp": -267803.51,
+         "payment_gbp": -267803.50999999995,
          "generation_mwh": 13502.006999999998
         },
         {
@@ -14229,14 +14229,14 @@
       },
       {
        "year": 2026,
-       "cost_gbp": 276596007.12818724,
-       "cost_gbp_2024": 259174684.00001937
+       "cost_gbp": 280136661.5098197,
+       "cost_gbp_2024": 262492331.24316123
       }
      ]
     },
-    "cumulative_gbp": 2029361509.980129,
-    "runrate_gbp_per_year": 279621899.8178162,
-    "data_to": "2026-12-26",
+    "cumulative_gbp": 2032902164.3617618,
+    "runrate_gbp_per_year": 283164979.30518943,
+    "data_to": "2026-12-27",
     "layer": "direct",
     "attribution_pct": 1.0,
     "attribution_note": "",
@@ -14245,8 +14245,8 @@
      "by_recipient": [
       {
        "lead_party": "SP Renewables (UK) Limited",
-       "cost": 401589234.9281718,
-       "volume_mwh": -6173562.040026018
+       "cost": 401808396.4609278,
+       "volume_mwh": -6177678.923359352
       },
       {
        "lead_party": "Moray Offshore Windfarn East L",
@@ -14255,8 +14255,8 @@
       },
       {
        "lead_party": "Seagreen Wind Energy Limited",
-       "cost": 168214898.50900784,
-       "volume_mwh": -10105388.390418833
+       "cost": 168532886.61799616,
+       "volume_mwh": -10130150.423752166
       },
       {
        "lead_party": "Clyde Windfarm (Scotland) Ltd",
@@ -14265,18 +14265,18 @@
       },
       {
        "lead_party": "SSE Generation Ltd",
-       "cost": 107600605.76841076,
-       "volume_mwh": -1782456.1467422221
+       "cost": 107814085.09426515,
+       "volume_mwh": -1785702.4050755557
       },
       {
        "lead_party": "Statkraft Markets Gmbh",
-       "cost": 104840260.59493569,
-       "volume_mwh": -1378412.0218240293
+       "cost": 105051579.38515094,
+       "volume_mwh": -1381827.317101807
       },
       {
        "lead_party": "Eneco Energy Trade",
-       "cost": 98638896.86680079,
-       "volume_mwh": -1145026.5311667558
+       "cost": 98698713.94314736,
+       "volume_mwh": -1145702.2614445335
       },
       {
        "lead_party": "Moray Offshore Wind West Ltd",
@@ -14285,8 +14285,8 @@
       },
       {
        "lead_party": "Stronelairg Windfarm Limited",
-       "cost": 93224111.55385838,
-       "volume_mwh": -1165232.252801389
+       "cost": 93493928.9400538,
+       "volume_mwh": -1168581.9278013888
       },
       {
        "lead_party": "Beatrice Offshore Windfarm Ltd",
@@ -14295,48 +14295,48 @@
       },
       {
        "lead_party": "Moray Offshore Windfarm East L",
-       "cost": 80024107.78384595,
-       "volume_mwh": -2337399.757522639
+       "cost": 80483336.15145266,
+       "volume_mwh": -2347542.901967083
       },
       {
        "lead_party": "Griffin Wind Farm Ltd",
-       "cost": 65265527.84908286,
-       "volume_mwh": -872079.1163
+       "cost": 65332380.56257966,
+       "volume_mwh": -872878.5913
       },
       {
        "lead_party": "Fallago Rig Wind Farm Limited",
-       "cost": 64169350.569366634,
-       "volume_mwh": -855176.1162111111
+       "cost": 64297926.13361566,
+       "volume_mwh": -856755.4817666666
       },
       {
        "lead_party": "Dorenell Windfarm Limited",
-       "cost": 55323520.14129286,
-       "volume_mwh": -1775402.8140745556
+       "cost": 55393372.62151738,
+       "volume_mwh": -1776865.1890745556
       },
       {
        "lead_party": "Dunmaglass Wind Farm Limited",
-       "cost": 48892462.504540704,
-       "volume_mwh": -649060.7637687986
+       "cost": 48951454.14023002,
+       "volume_mwh": -649730.7137687986
       },
       {
        "lead_party": "Strathy Wind Farm Limited",
-       "cost": 46710693.24132159,
-       "volume_mwh": -665306.8650333333
+       "cost": 46774628.78070898,
+       "volume_mwh": -666131.6567
       },
       {
        "lead_party": "Smartestenergy Limited",
-       "cost": 45454361.18149764,
-       "volume_mwh": -624352.3567
+       "cost": 45533813.24714649,
+       "volume_mwh": -625527.3417
       },
       {
        "lead_party": "EDF Energy Customers Limited",
-       "cost": 43465102.86635903,
-       "volume_mwh": -676784.7231666667
+       "cost": 43604193.69293328,
+       "volume_mwh": -679040.3748333333
       },
       {
        "lead_party": "Viking Energy Wind Farm LLP",
-       "cost": 34247068.21008949,
-       "volume_mwh": -2715350.812116852
+       "cost": 34365309.62815828,
+       "volume_mwh": -2721695.1371168518
       },
       {
        "lead_party": "Corriegarth Wind Energy LTD",
@@ -14350,8 +14350,8 @@
       },
       {
        "lead_party": "Erova Energy Limited",
-       "cost": 23724976.636166032,
-       "volume_mwh": -385776.2404074385
+       "cost": 23794933.636184502,
+       "volume_mwh": -387269.14568521624
       },
       {
        "lead_party": "Neart Na Gaoithe Offshore Wind",
@@ -14360,8 +14360,8 @@
       },
       {
        "lead_party": "AIK2A Sustainable Energy Ltd",
-       "cost": 20767996.93889547,
-       "volume_mwh": -357970.7948440278
+       "cost": 20824771.877516344,
+       "volume_mwh": -359148.2659551389
       },
       {
        "lead_party": "Walney Extension Ltd",
@@ -14369,10 +14369,10 @@
        "volume_mwh": -237927.64157130028
       }
      ],
-     "curtailed_mwh": 52688041.96688592,
+     "curtailed_mwh": 52791425.161882825,
      "history_source_url": "https://www.neso.energy/document/60941/download",
      "held_from": "2015-11-06",
-     "held_to": "2026-12-26",
+     "held_to": "2026-12-27",
      "gross_annual": [
       {
        "year": 2010,
@@ -14440,7 +14440,7 @@
       },
       {
        "year": 2026,
-       "cost": 276596007.12818724
+       "cost": 280136661.5098197
       }
      ],
      "so_share_by_year": {
@@ -15999,8 +15999,8 @@
      "by_fuel_while_wind_constrained": [
       {
        "fuel": "CCGT",
-       "cost": 2686970913.7007813,
-       "volume_mwh": 19231539.19911743
+       "cost": 2686970913.700781,
+       "volume_mwh": 19231539.199117437
       },
       {
        "fuel": "NESO_TRADE",
@@ -16009,7 +16009,7 @@
       },
       {
        "fuel": "BIOMASS",
-       "cost": 94465711.02640894,
+       "cost": 94465711.02640887,
        "volume_mwh": 598682.1288351538
       },
       {
@@ -16020,12 +16020,12 @@
       {
        "fuel": "UNCLASSIFIED",
        "cost": 15123863.922966171,
-       "volume_mwh": 102867.30763127578
+       "volume_mwh": 102867.30763127576
       },
       {
        "fuel": "PS",
-       "cost": 10817695.528741162,
-       "volume_mwh": 72065.71956829654
+       "cost": 10817695.528741164,
+       "volume_mwh": 72065.71956829655
       },
       {
        "fuel": "OCGT",
@@ -16039,13 +16039,13 @@
       },
       {
        "fuel": "OTHER",
-       "cost": 4138837.4789726282,
+       "cost": 4138837.478972629,
        "volume_mwh": 21329.452782676584
       },
       {
        "fuel": "NPSHYD",
-       "cost": 2168208.052167413,
-       "volume_mwh": 15847.194710493557
+       "cost": 2168208.052167412,
+       "volume_mwh": 15847.194710493568
       }
      ],
      "cross_check_cumulative": {
@@ -16318,7 +16318,7 @@
      ]
     },
     "cumulative_gbp": 5421010832.336229,
-    "runrate_gbp_per_year": 1552990831.1942487,
+    "runrate_gbp_per_year": 1549447751.7068753,
     "data_to": "2026-12-16",
     "layer": "indirect",
     "attribution_pct": 0.14102993413834086,
@@ -16697,14 +16697,14 @@
       },
       {
        "year": 2026,
-       "cost_gbp": 101617601.62188405,
-       "cost_gbp_2024": 95217245.04499453
+       "cost_gbp": 101682299.67567354,
+       "cost_gbp_2024": 95277868.10973218
       }
      ]
     },
-    "cumulative_gbp": 3694743799.123957,
+    "cumulative_gbp": 3694808497.177747,
     "runrate_gbp_per_year": 399722319.8489377,
-    "data_to": "2026-12-26",
+    "data_to": "2026-12-27",
     "layer": "indirect",
     "attribution_pct": 1.0,
     "attribution_note": "5% VAT on households' share of the costs counted above (the Climate Change Levy apart, which households do not pay), as Reliable Britain counts it. Households' share is the engine's domestic share of electricity each year.",
@@ -17016,9 +17016,9 @@
   ],
   "perspectives": {
    "renewables": {
-    "cumulative_gbp": 107886402904.98213,
-    "runrate_gbp_per_year": 11565294716.638893,
-    "rate_gbp_per_sec": 366.4820745759783,
+    "cumulative_gbp": 107889943559.36377,
+    "runrate_gbp_per_year": 11568837796.126266,
+    "rate_gbp_per_sec": 366.5943479899063,
     "annual": {
      "schema": {
       "year": "Int64",
@@ -17148,20 +17148,20 @@
       },
       {
        "year": 2026,
-       "cost_gbp": 1990753250.6081872,
-       "cost_gbp_2024": 1865366206.8566022
+       "cost_gbp": 1994293904.9898198,
+       "cost_gbp_2024": 1868683854.099744
       }
      ]
     },
     "since_year": 2002,
-    "cumulative_gbp_2024": 129780105884.06206,
-    "runrate_gbp_per_year_2024": 10673803248.89798,
-    "rate_gbp_per_sec_2024": 338.23241466074666
+    "cumulative_gbp_2024": 129783423531.3052,
+    "runrate_gbp_per_year_2024": 10677073216.008202,
+    "rate_gbp_per_sec_2024": 338.33603366568434
    },
    "low_carbon": {
-    "cumulative_gbp": 107886402904.98213,
-    "runrate_gbp_per_year": 11565294716.638893,
-    "rate_gbp_per_sec": 366.4820745759783,
+    "cumulative_gbp": 107889943559.36377,
+    "runrate_gbp_per_year": 11568837796.126266,
+    "rate_gbp_per_sec": 366.5943479899063,
     "annual": {
      "schema": {
       "year": "Int64",
@@ -17291,21 +17291,21 @@
       },
       {
        "year": 2026,
-       "cost_gbp": 1990753250.6081872,
-       "cost_gbp_2024": 1865366206.8566022
+       "cost_gbp": 1994293904.9898198,
+       "cost_gbp_2024": 1868683854.099744
       }
      ]
     },
     "since_year": 2002,
-    "cumulative_gbp_2024": 129780105884.06206,
-    "runrate_gbp_per_year_2024": 10673803248.89798,
-    "rate_gbp_per_sec_2024": 338.23241466074666
+    "cumulative_gbp_2024": 129783423531.3052,
+    "runrate_gbp_per_year_2024": 10677073216.008202,
+    "rate_gbp_per_sec_2024": 338.33603366568434
    }
   },
   "indirect": {
-   "cumulative_gbp": 107401719515.87651,
-   "runrate_gbp_per_year": 11516336332.341757,
-   "rate_gbp_per_sec": 364.9306769951377,
+   "cumulative_gbp": 107401784213.9303,
+   "runrate_gbp_per_year": 11512793252.854383,
+   "rate_gbp_per_sec": 364.8184035812097,
    "annual": {
     "schema": {
      "year": "Int64",
@@ -17435,15 +17435,15 @@
      },
      {
       "year": 2026,
-      "cost_gbp": 3671971453.312075,
-      "cost_gbp_2024": 3440693345.324382
+      "cost_gbp": 3672036151.3658648,
+      "cost_gbp_2024": 3440753968.3891196
      }
     ]
    },
    "since_year": 2002,
-   "cumulative_gbp_2024": 132589851215.24478,
-   "runrate_gbp_per_year_2024": 10628618740.057081,
-   "rate_gbp_per_sec_2024": 336.8006039767625
+   "cumulative_gbp_2024": 132589911838.30951,
+   "runrate_gbp_per_year_2024": 10625348772.94686,
+   "rate_gbp_per_sec_2024": 336.6969849718248
   }
  },
  "context": {
@@ -17754,34 +17754,34 @@
  },
  "freshness": {
   "cfd": {
-   "retrieved_at": "2026-12-27T11:58:38.733511+00:00",
+   "retrieved_at": "2026-12-28T14:44:23.507769+00:00",
    "source_date": null,
    "source_url": "https://dp.lowcarboncontracts.uk/dataset/actual-cfd-generation-and-avoided-ghg-emissions",
    "row_count": 124879
   },
   "constraints": {
-   "retrieved_at": "2026-12-27T11:59:03.505057+00:00",
-   "source_date": "2026-12-26",
+   "retrieved_at": "2026-12-28T14:44:49.536564+00:00",
+   "source_date": "2026-12-27",
    "source_url": "https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/stack/all/bid",
-   "row_count": 64
+   "row_count": 84
   },
   "capacity_market": {
-   "retrieved_at": "2026-12-27T11:59:12.209483+00:00",
+   "retrieved_at": "2026-12-28T14:44:56.660078+00:00",
    "source_date": null,
    "source_url": "https://dp.lowcarboncontracts.uk/dataset/capacity-obligation-by-auction",
    "row_count": 834
   },
   "bsuos": {
-   "retrieved_at": "2026-12-27T11:59:33.893108+00:00",
+   "retrieved_at": "2026-12-28T14:46:06.894519+00:00",
    "source_date": "2026-2027",
    "source_url": "https://www.neso.energy/data-portal/current-balancing-services-use-of-system-bsuos-data",
    "row_count": 260
   },
   "constraint_turnup": {
-   "retrieved_at": "2026-12-27T11:59:11.324709+00:00",
-   "source_date": "2026-12-26",
+   "retrieved_at": "2026-12-28T14:44:55.651371+00:00",
+   "source_date": "2026-12-27",
    "source_url": "https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/stack/all/offer",
-   "row_count": 10
+   "row_count": 12
   }
  },
  "restatements": [
@@ -32208,29 +32208,39 @@
    "origin": "publisher",
    "scheme": "remit",
    "table": "outages"
+  },
+  {
+   "detected_at": "2026-12-28T14:51:51.375335+00:00",
+   "partition": "full",
+   "previous_version": "20261227T120725.997673",
+   "new_version": "20261228T145151.375335",
+   "cause": "source revision",
+   "origin": "publisher",
+   "scheme": "remit",
+   "table": "outages"
   }
  ],
  "scotland": {
-  "generated_at": "2026-12-27T12:07:26.402477+00:00",
+  "generated_at": "2026-12-28T14:51:51.852349+00:00",
   "window": {
    "from": "2015-11-06",
-   "to": "2026-12-26"
+   "to": "2026-12-27"
   },
-  "gb_cost": 2536114222.14,
-  "scotland_cost": 2369533314.09,
-  "scotland_share": 0.9343,
-  "scotland_mwh": 51083519,
-  "gb_mwh": 52688042,
-  "scotland_last12_cost": 273299190.39,
-  "gb_last12_cost": 279430509.06,
-  "scotland_per_mwh": 46.39,
+  "gb_cost": 2539654876.52,
+  "scotland_cost": 2373073968.47,
+  "scotland_share": 0.9344,
+  "scotland_mwh": 51186902,
+  "gb_mwh": 52791425,
+  "scotland_last12_cost": 276839844.77,
+  "gb_last12_cost": 282971163.44,
+  "scotland_per_mwh": 46.36,
   "unplaced_cost": 0.0,
   "n_farms_paid": 111,
   "farms": [
    {
     "farm": "Moray East",
-    "cost": 284479939.76,
-    "mwh": 7404517,
+    "cost": 284939168.13,
+    "mwh": 7414660,
     "units": [
      "T_MOWEO-1",
      "T_MOWEO-2",
@@ -32239,8 +32249,8 @@
    },
    {
     "farm": "Seagreen",
-    "cost": 168214898.51,
-    "mwh": 10105388,
+    "cost": 168532886.62,
+    "mwh": 10130150,
     "units": [
      "T_SGRWO-1",
      "T_SGRWO-2",
@@ -32261,8 +32271,8 @@
    },
    {
     "farm": "Moray West",
-    "cost": 93754944.53,
-    "mwh": 3334668,
+    "cost": 94019762.8,
+    "mwh": 3352845,
     "units": [
      "T_MOWWO-1",
      "T_MOWWO-2",
@@ -32272,8 +32282,8 @@
    },
    {
     "farm": "Stronelairg",
-    "cost": 93224111.55,
-    "mwh": 1165232,
+    "cost": 93493928.94,
+    "mwh": 1168582,
     "units": [
      "T_STLGW-1",
      "T_STLGW-2",
@@ -32293,24 +32303,24 @@
    },
    {
     "farm": "Kilgallioch",
-    "cost": 78359376.24,
-    "mwh": 1105645,
+    "cost": 78474951.1,
+    "mwh": 1107142,
     "units": [
      "T_KLGLW-1"
     ]
    },
    {
     "farm": "Bhlaraidh",
-    "cost": 67724109.37,
-    "mwh": 922110,
+    "cost": 67841881.29,
+    "mwh": 923573,
     "units": [
      "T_BHLAW-1"
     ]
    },
    {
     "farm": "Griffin",
-    "cost": 65265527.85,
-    "mwh": 872079,
+    "cost": 65332380.56,
+    "mwh": 872879,
     "units": [
      "T_GRIFW-1",
      "T_GRIFW-2"
@@ -32318,8 +32328,8 @@
    },
    {
     "farm": "Fallago Rig",
-    "cost": 64169350.57,
-    "mwh": 855176,
+    "cost": 64297926.13,
+    "mwh": 856755,
     "units": [
      "T_FALGW-1"
     ]
@@ -32334,8 +32344,8 @@
    },
    {
     "farm": "Dorenell",
-    "cost": 55323520.14,
-    "mwh": 1775403,
+    "cost": 55393372.62,
+    "mwh": 1776865,
     "units": [
      "T_DOREW-1",
      "T_DOREW-2"
@@ -32343,8 +32353,8 @@
    },
    {
     "farm": "Dunmaglass",
-    "cost": 48892462.5,
-    "mwh": 649061,
+    "cost": 48951454.14,
+    "mwh": 649731,
     "units": [
      "T_DUNGW-1"
     ]
@@ -32359,8 +32369,8 @@
    },
    {
     "farm": "Strathy North",
-    "cost": 46710693.24,
-    "mwh": 665307,
+    "cost": 46774628.78,
+    "mwh": 666132,
     "units": [
      "T_STRNW-1"
     ]
@@ -33035,7 +33045,7 @@
    },
    {
     "month": "2026-12",
-    "scotland": -4718811,
+    "scotland": -1178157,
     "rest": 187065
    }
   ],
@@ -33043,14 +33053,14 @@
    "scotland_consumption_twh": 21.6573,
    "gb_consumption_twh": 249.2477,
    "scotland_consumption_share": 0.0869,
-   "paid_in_scotland": 205890340.59,
-   "paid_elsewhere": 2163642973.51,
+   "paid_in_scotland": 206197990.42,
+   "paid_elsewhere": 2166875978.05,
    "source": "DESNZ, Subnational electricity consumption statistics, Electricity consumption by Region, 2005 to 2024",
    "source_url": "https://www.gov.uk/government/statistics/regional-and-local-authority-electricity-consumption-statistics"
   },
   "turnup_same_window": {
-   "cost": 6253145563.75,
-   "to": "2026-12-26",
+   "cost": 6267840716.24,
+   "to": "2026-12-27",
    "basis": "replacement_estimate (GB-wide)"
   },
   "zone_source": "reference/bmu_zone.csv (Elexon BM unit register: grid zone per unit)"
