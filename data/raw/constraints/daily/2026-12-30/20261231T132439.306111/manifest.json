@@ -1,0 +1,10 @@
+{
+  "scheme": "constraints",
+  "table": "daily",
+  "partition": "2026-12-30",
+  "source_url": "https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/stack/all/bid",
+  "source_date": "2026-12-30",
+  "retrieved_at": "2026-12-31T13:24:39.306111+00:00",
+  "row_count": 49,
+  "sha256": "118842a0b2e73e11d9c2c9488a89f3600ee878a64177120b468f851da342ec7c"
+}
