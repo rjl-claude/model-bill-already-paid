@@ -1,0 +1,10 @@
+{
+  "scheme": "bsuos",
+  "table": "daily",
+  "partition": "2025-2026",
+  "source_url": "https://www.neso.energy/data-portal/current-balancing-services-use-of-system-bsuos-data",
+  "source_date": "2025-2026",
+  "retrieved_at": "2027-01-01T13:54:38.105036+00:00",
+  "row_count": 365,
+  "sha256": "3cdaa772520d3242b00b5c3b85b38fcfa7217a6e6f5f9474cd9da82d65dbda02"
+}
